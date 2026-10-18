@@ -35,11 +35,20 @@ has_cmd trinity || {
 
 has_cmd trinity || die "trinity is not installed"
 
+# Upstream trinity dropped -l (file logging) and rejects it as an invalid
+# option; builds that predate that still log to files unless told "-l off".
+trinity_logging_opt()
+{
+	trinity -h 2>&1 | grep -q -- --logging && echo "-l off"
+}
+
+logging_opt=$(trinity_logging_opt)
+
 # group format: group-05
 if [ -n "$group" ]; then
 	if [ "${group#*sys_}" != "$group" ]; then
 		# stress test for single syscall
-		cmd="trinity -q -q -l off -s $seed -N $number -c ${group#*sys_}"
+		cmd="trinity -q -q $logging_opt -s $seed -N $number -c ${group#*sys_}"
 	else
 		[ -n "$nr_groups" ] || die "miss nr_groups when group is $group"
 
@@ -56,10 +65,10 @@ if [ -n "$group" ]; then
 			[ group-0$((seed % num % nr_groups)) = "$group" ] && targets="$targets -c $syscall"
 		done
 
-		cmd="trinity -q -q -l off -s $seed -N $number $targets"
+		cmd="trinity -q -q $logging_opt -s $seed -N $number $targets"
 	fi
 else
-	cmd="trinity -q -q -l off -s $seed -x get_robust_list -x remap_file_pages -N $number"
+	cmd="trinity -q -q $logging_opt -s $seed -x get_robust_list -x remap_file_pages -N $number"
 fi
 
 # suppress "Killed" message to stderr
