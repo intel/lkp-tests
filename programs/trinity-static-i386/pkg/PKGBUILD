@@ -28,6 +28,6 @@ package()
 	cd "$srcdir/trinity"
 	make install
 
-	pack_contents /bin/trinity "${pkgdir}/bin"
+	pack_contents /bin/trinity "${pkgdir}/usr/bin"
 	INSTALL_PREFIX=$benchmark_path make install
 }
