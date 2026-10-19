@@ -153,12 +153,13 @@ need_kconfig:
 - TEST_LIVEPATCH: m
 
 % elsif ___.group == "liveupdate"
+# KEXEC_HANDOVER_ENABLE_DEFAULT=y is omitted: this kernel is shared by every group and
+# default-on KHO reserves most RAM as scratch, OOMing the initramfs unpack at boot.
 - BLK_DEV_INITRD: y
 - KEXEC_FILE: y
 - KEXEC_HANDOVER: y
 - KEXEC_HANDOVER_DEBUG: y
 - KEXEC_HANDOVER_DEBUGFS: y
-- KEXEC_HANDOVER_ENABLE_DEFAULT: y
 - LIVEUPDATE: y
 - LIVEUPDATE_TEST: y
 - MEMFD_CREATE: y
