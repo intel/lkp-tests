@@ -47,7 +47,6 @@ kselftests:
     - kmod
     - lib
     - livepatch
-    - liveupdate
     # - lkdtm
     - locking
     - lsm
@@ -162,6 +161,17 @@ kselftests:
     - landlock
 
 kernel_cmdline: lsm=landlock
+
+---
+kselftests:
+  group:
+    - liveupdate
+
+# The Live Update Orchestrator is off by default and is also forced off while
+# KHO is disabled, so the tests all skip without /dev/liveupdate. Enable both,
+# and cap the KHO scratch size, otherwise the default scratch reserves most of
+# the RAM on a 32G host and the initramfs unpack runs out of memory.
+kernel_cmdline: kho=on liveupdate=on kho_scratch=10%
 
 ---
 need_memory: 12G # lkp-icl-2sp5
