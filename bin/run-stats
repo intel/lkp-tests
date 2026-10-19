@@ -195,7 +195,7 @@ dump_stat()
 	local stat_file=$3
 
 	$LKP_SRC/sbin/dump-stat $stats_group $stat_file <$file || {
-		log_error "failed to dump-stat $program" "errno: $?\nfile: $file"
+		log_error "failed to dump-stat $program" "errno: $?\nfile: $file\nrt: $RESULT_ROOT"
 		exit 1
 	}
 	rm $file
@@ -268,12 +268,12 @@ tmpfile=$(mktemp --tmpdir=/tmp lkp-stats.XXXXXXXX)
 if [[ -f "$log" ]]; then
 	# shellcheck disable=SC2094
 	"$program_path" "$log" <"$log" >"$tmpfile" || {
-		log_error "failed to stat $program" "$program_path $log < $log\nerrno: $?\ntmpfile: $tmpfile"
+		log_error "failed to stat $program" "$program_path $log < $log\nerrno: $?\ntmpfile: $tmpfile\nrt: $RESULT_ROOT"
 		is_bad_rt_candidate && exit 1
 	}
 else
 	"$program_path" </dev/null >"$tmpfile" || {
-		log_error "failed to stat $program" "$program_path < /dev/null\nerrno: $?\ntmpfile: $tmpfile"
+		log_error "failed to stat $program" "$program_path < /dev/null\nerrno: $?\ntmpfile: $tmpfile\nrt: $RESULT_ROOT"
 		is_bad_rt_candidate && exit 1
 	}
 fi
