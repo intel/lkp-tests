@@ -78,16 +78,27 @@ start_time=$(date +%s)
 
 cd /tmp || die "fail to cd /tmp"
 if chroot --help 2>&1 | grep -q -- --userspec; then
-	log_cmd chroot --userspec nobody:nogroup / $cmd 2>&1 &
+	run_cmd="chroot --userspec nobody:nogroup / $cmd"
 else
-	log_cmd $cmd -X 2>&1 &
+	run_cmd="$cmd -X"
 fi
+
+# $! has to be trinity itself. Backgrounding the log_cmd function would make it
+# the subshell running that function, and killing that subshell below would
+# leave trinity and its fuzzing children running.
+log_echo $run_cmd
+(exec $run_cmd 2>&1) &
 
 pid=$!
 
 if [ -n "$runtime" ]; then
 	sleep $runtime
-	kill -9 $pid
+
+	# the fuzzing children are reparented once their parent is gone, so list
+	# them first
+	children=
+	has_cmd pgrep && children=$(pgrep -P $pid)
+	kill -9 $pid $children
 else
 	wait $pid
 fi

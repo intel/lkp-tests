@@ -1,5 +1,6 @@
 require 'spec_helper'
 require 'open3'
+require 'timeout'
 require 'tmpdir'
 
 # Regression guard for programs/trinity/run.
@@ -42,5 +43,69 @@ describe 'programs/trinity/run' do
   it 'does not hardcode -l off in any trinity command line' do
     offenders = source.lines.grep(/cmd="trinity .*-l off/)
     expect(offenders).to be_empty
+  end
+
+  # Run the real script with a fake chroot and a fake trinity that, like the
+  # real one, forks a long-lived fuzzing child. Returns the pids it recorded.
+  def run_with_runtime(runtime)
+    Dir.mktmpdir do |dir|
+      write_fake(dir, 'chroot', <<~SH)
+        case "$1" in --help) echo '  --userspec=USER:GROUP'; exit 0 ;; esac
+        shift 3
+        exec "$@"
+      SH
+      write_fake(dir, 'trinity', <<~SH)
+        case "$1" in -h) echo ' --logging,-l'; exit 0 ;; esac
+        sleep 300 &
+        echo $! > "#{dir}/child.pid"
+        echo $$ > "#{dir}/main.pid"
+        wait
+      SH
+      env = { 'PATH' => "#{dir}:/usr/bin:/bin", 'LKP_SRC' => LKP_SRC, 'runtime' => runtime.to_s, 'seed' => '1' }
+      # Output goes to /dev/null so a surviving child holding the pipe open
+      # cannot block the example; whatever it leaves behind is killed below.
+      runner = Process.spawn(env, 'sh', script, %i[out err] => File::NULL)
+      begin
+        Timeout.timeout(30) { Process.wait(runner) }
+      rescue Timeout::Error
+        Process.kill('KILL', runner)
+        Process.wait(runner)
+      end
+      pids = %w[main child].filter_map { |name| File.read("#{dir}/#{name}.pid").to_i if File.exist?("#{dir}/#{name}.pid") }
+      begin
+        yield pids
+      ensure
+        pids.each { |pid| kill_quietly(pid) }
+      end
+    end
+  end
+
+  def kill_quietly(pid)
+    Process.kill('KILL', pid)
+  rescue Errno::ESRCH
+    nil
+  end
+
+  def write_fake(dir, name, body)
+    path = File.join(dir, name)
+    File.write(path, "#!/bin/sh\n#{body}")
+    File.chmod(0o755, path)
+  end
+
+  def alive?(pid)
+    Process.kill(0, pid)
+    true
+  rescue Errno::ESRCH
+    false
+  end
+
+  # "kill -9 $pid" must hit trinity itself, not the subshell that launched it,
+  # and no fuzzing child may outlive the runtime: a survivor keeps fuzzing
+  # while the run is wrapped up and can wedge the guest before it reboots.
+  it 'leaves no trinity process running once the runtime is up' do
+    run_with_runtime(1) do |main_pid, child_pid|
+      sleep 0.5
+      expect([alive?(main_pid), alive?(child_pid)]).to eq([false, false])
+    end
   end
 end
