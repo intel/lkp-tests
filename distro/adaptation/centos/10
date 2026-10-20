@@ -25,6 +25,7 @@ libsystemd0: systemd-libs
 libusb-1.0-0-dev: libusb1-devel
 libusb-1.0-0: libusb1
 mysql-devel: mariadb-connector-c-devel
+ntpdate:
 openjdk:
 python2:
 python3-drgn: drgn
