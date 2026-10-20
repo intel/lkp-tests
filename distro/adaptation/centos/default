@@ -31,6 +31,7 @@ f2fs-tools:
 fdisk: util-linux
 fonts-dejavu-core: dejavu-lgc-sans-fonts dejavu-lgc-sans-mono-fonts dejavu-lgc-serif-fonts dejavu-sans-fonts dejavu-sans-mono-fonts dejavu-serif-fonts
 freeglut3-dev: freeglut-devel
+freeipmi-tools: freeipmi
 fsmark:
 fsverity: fsverity-utils
 g++-multilib:
