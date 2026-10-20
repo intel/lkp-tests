@@ -79,8 +79,16 @@ setup_config()
 	# fxmark's core-count matrix matches this host; otherwise thread counts above
 	# the build host's core count expand to zero test configs and the run produces
 	# no results.
-	./bin/cpu-sequences </proc/cpuinfo | ./bin/gen_corepolicy py >./bin/cpupol.py ||
-		return
+	local cpu_sequences
+	cpu_sequences=$(./bin/cpu-sequences </proc/cpuinfo) || return
+	./bin/gen_corepolicy py <<<"$cpu_sequences" >./bin/cpupol.py || return
+
+	# The fxmark binary has the same build host dependency through its compiled-in
+	# seq_cores[]: with fewer entries than --ncore, workers get bogus cpu ids and
+	# the run spins forever. Hand it this host's cpu order instead.
+	FXMARK_SEQ_CORES=$(sed -n 's/^seq *: *//p' <<<"$cpu_sequences")
+	[ "$FXMARK_SEQ_CORES" ] || return
+	export FXMARK_SEQ_CORES
 
 	# some tests create testfiles on host's device, e.g when we run test
 	# DWTL on ivb44, DWTL creates 24 testfiles on /dev/sdb1, each testfile
