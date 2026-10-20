@@ -10,6 +10,8 @@ gcc-toolset-binutils:
 gcc-toolset:
 inxi:
 isc-dhcp-client:
+libc6-dev-i386:
+libc6-dev:i386:
 libdw1: elfutils-libs
 libgles2-mesa-dev: libglvnd-devel
 libgles2: libglvnd-gles
