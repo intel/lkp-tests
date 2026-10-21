@@ -8,6 +8,7 @@ UDP: inuse 2 mem 0
 UDPLITE: inuse 1
 RAW: inuse 9
 FRAG: inuse 0 memory 0
+Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT
 time: 102
 MemTotal:       1000 kB
 MemFree:        700 kB

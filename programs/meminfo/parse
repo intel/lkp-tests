@@ -17,7 +17,7 @@ $stdin.each_line do |line|
   # /proc/meminfo is replaced as 'test_klp_atomic_replace: this has been live patched'
   # from time to time in kselftests/livepatch testing, or clobbered by
   # /proc/net/sockstat content during syscall fuzzing (e.g. trinity). ignore them.
-  when /^(test_klp_atomic_replace:|entries|sockets:|TCP:|UDP:|UDPLITE:|RAW:|FRAG:)/
+  when /^(test_klp_atomic_replace:|entries|sockets:|TCP:|UDP:|UDPLITE:|RAW:|FRAG:|Iface\s)/
     next
   when /^time:/
     puts line
