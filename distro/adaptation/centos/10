@@ -10,6 +10,7 @@ gcc-toolset-binutils:
 gcc-toolset:
 inxi:
 isc-dhcp-client:
+isc-dhcp-server:
 libc6-dev-i386:
 libc6-dev:i386:
 libdw1: elfutils-libs
@@ -20,6 +21,7 @@ libinih1: inih
 libiscsi-devel:
 libiscsi:
 libjson-c5: json-c
+libmariadb-dev: mariadb-connector-c-devel
 libpcre3-dev:
 libsystemd0: systemd-libs
 libusb-1.0-0-dev: libusb1-devel

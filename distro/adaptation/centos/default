@@ -470,7 +470,7 @@ nfs-kernel-server: nfs-utils
 nilfs-tools:
 ocfs2-tools-dev:
 ocfs2-tools:
-openbsd-inetd: xinetd
+openbsd-inetd:
 openjdk: java-1.8.0-openjdk-devel
 openmpi-bin:
 openvswitch-common:
@@ -508,13 +508,13 @@ qtbase5-dev: qt5-qtbase-devel
 reiserfsprogs:
 rng-tools5: rng-tools
 rpcsvc-proto: rpcgen
-rstatd: rusers-server
+rstatd:
 rt-tests: numactl-devel
 ruby-dev: ruby-devel
 ruby-git:
 ruby-gnuplot:
 rusers:
-rusersd: rusers-server
+rusersd:
 samba-dev: samba-devel
 sendip:
 sg3-utils: sg3_utils
@@ -532,7 +532,7 @@ trinity:
 tshark: wireshark
 udhcpc: busybox
 uidmap: shadow-utils
-update-inetd: xinetd
+update-inetd:
 uuid-dev: libuuid-devel
 uuid-runtime: util-linux
 winpdb:
