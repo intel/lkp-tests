@@ -79,6 +79,10 @@ start_time=$(date +%s)
 cd /tmp || die "fail to cd /tmp"
 if chroot --help 2>&1 | grep -q -- --userspec; then
 	run_cmd="chroot --userspec nobody:nogroup / $cmd"
+elif has_cmd su; then
+	# busybox chroot has no --userspec and trinity -X leaves the fuzzing
+	# children as root, which can then wipe the rootfs under the run
+	run_cmd="su -s /bin/sh nobody -c 'exec $cmd'"
 else
 	run_cmd="$cmd -X"
 fi
@@ -87,7 +91,7 @@ fi
 # the subshell running that function, and killing that subshell below would
 # leave trinity and its fuzzing children running.
 log_echo $run_cmd
-(exec $run_cmd 2>&1) &
+(eval "exec $run_cmd" 2>&1) &
 
 pid=$!
 

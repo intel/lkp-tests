@@ -108,4 +108,28 @@ describe 'programs/trinity/run' do
       expect([alive?(main_pid), alive?(child_pid)]).to eq([false, false])
     end
   end
+
+  # busybox chroot has no --userspec and trinity's own -X leaves the fuzzing
+  # children as root, which then wipe the rootfs under the run. trinity must
+  # still be started as nobody, through su.
+  it 'starts trinity as nobody through su when chroot cannot switch user' do
+    Dir.mktmpdir do |dir|
+      write_fake(dir, 'chroot', "echo 'Usage: chroot NEWROOT [PROG ARGS]'; exit 1\n")
+      write_fake(dir, 'su', <<~SH)
+        echo "$@" > "#{dir}/su.args"
+        while [ "$1" != -c ]; do shift; done
+        exec sh -c "$2"
+      SH
+      write_fake(dir, 'trinity', <<~SH)
+        case "$1" in -h) echo ' --logging,-l'; exit 0 ;; esac
+        echo "$@" > "#{dir}/trinity.args"
+      SH
+      env = { 'PATH' => "#{dir}:/usr/bin:/bin", 'LKP_SRC' => LKP_SRC, 'seed' => '1' }
+      Timeout.timeout(30) { system(env, 'sh', script, %i[out err] => File::NULL) }
+
+      expect(File.read("#{dir}/su.args")).to match(/\bnobody\b.*-c exec trinity /)
+      expect(File.read("#{dir}/trinity.args")).to include('-N 99999')
+      expect(File.read("#{dir}/trinity.args")).not_to include('-X')
+    end
+  end
 end
