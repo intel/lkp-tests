@@ -30,7 +30,7 @@ function f()
 
 	(
 		c_kernel_tests=/c/kernel-tests
-		[[ -d $c_kernel_tests/.git ]] || # @ inn/bee
+		[[ -d $c_kernel_tests/.git ]] || # @ inn
 		c_kernel_tests=/c/repo/0day-kernel-tests
 
 		_cd_git_grep /c/lkp-tests	"$@"
