@@ -31,6 +31,11 @@ echo $$ >$TMP/run-lkp.pid # for use by monitors/watchdog
 
 setup_result_root || fail_job
 
+[ -e "$INSTALL_RPMS_FAILED_FILE" ] && {
+	echo "error: the packages in /opt/rpms were not installed at boot, see the install output above"
+	fail_job
+}
+
 kernel_release=$(uname -r)
 [ ! -d "/lib/modules/$kernel_release" ] && {
 	echo "kernel modules directory missing: /lib/modules/$kernel_release"

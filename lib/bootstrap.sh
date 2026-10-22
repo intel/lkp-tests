@@ -369,7 +369,7 @@ install_deb()
 
 install_rpms()
 {
-	[ -d /opt/rpms ] || return
+	[ -d /opt/rpms ] || return 0
 
 	detect_system
 
@@ -378,6 +378,20 @@ install_rpms()
 	else
 		rpm -ivh --force --ignoresize /opt/rpms/*.rpm
 	fi
+}
+
+INSTALL_RPMS_FAILED_FILE=/tmp/lkp-install-rpms-failed
+
+# A failed rpm install leaves the job without its dependencies, which would
+# only show up later as an unrelated missing command: run-lkp ends the job.
+install_packages()
+{
+	install_deb
+
+	install_rpms || {
+		echo "error: failed to install the packages in /opt/rpms, exit code $?" 1>&2
+		: >"$INSTALL_RPMS_FAILED_FILE"
+	}
 }
 
 try_get_and_set_distro()
@@ -392,9 +406,7 @@ try_get_and_set_distro()
 
 fixup_packages()
 {
-	install_deb
-
-	install_rpms
+	install_packages
 
 	has_cmd ldconfig &&
 		ldconfig
