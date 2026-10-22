@@ -2,7 +2,6 @@ analyze-suspend
 avocado
 blktests
 boot
-cat
 cgroup2-test
 cpu-hotplug
 ext4-frags
