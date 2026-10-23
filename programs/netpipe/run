@@ -15,6 +15,10 @@ cd_benchmark
 [[ -z "$server" ]] && server=127.0.0.1
 server=${server%% *}
 
+# Open MPI's mpicc wrapper aborts in opal_init with "Unable to get the
+# user home directory" when HOME is unset.
+export HOME=${HOME:-/root}
+
 log_cmd make CFLAGS="-fcommon" $test || die "failed to compile $test"
 
 case $test in
