@@ -17,6 +17,7 @@ describe 'install_packages' do
     script = <<~SH
       INSTALL_RPMS_FAILED_FILE=#{@marker}
       install_deb() { :; }
+      keep_newest_rpms() { :; }
       install_rpms() { return #{install_rpms_status}; }
       #{function}
       install_packages

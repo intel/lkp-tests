@@ -380,6 +380,26 @@ install_rpms()
 	fi
 }
 
+# The packs of a job are packed on different days, so /opt/rpms can hold two
+# versions of one package, and dnf rejects a transaction that has both.
+keep_newest_rpms()
+{
+	local dir=${1:-/opt/rpms}
+	local older
+	local rpm_file
+
+	[ -d "$dir" ] || return 0
+
+	older=$(rpm -qp --nosignature --qf '%{NAME}.%{ARCH}\t%|EPOCH?{%{EPOCH}}:{0}|:%{VERSION}-%{RELEASE}\t%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}.rpm\n' "$dir"/*.rpm 2>/dev/null |
+		sort -t "$(printf '\t')" -k1,1 -k2,2V |
+		awk -F '\t' '$1 == name { print file } { name = $1; file = $3 }')
+
+	for rpm_file in $older; do
+		echo "drop $rpm_file from $dir, a newer version of it is there"
+		rm -f "$dir/$rpm_file"
+	done
+}
+
 INSTALL_RPMS_FAILED_FILE=/tmp/lkp-install-rpms-failed
 
 # A failed rpm install leaves the job without its dependencies, which would
@@ -387,6 +407,8 @@ INSTALL_RPMS_FAILED_FILE=/tmp/lkp-install-rpms-failed
 install_packages()
 {
 	install_deb
+
+	keep_newest_rpms /opt/rpms
 
 	install_rpms || {
 		echo "error: failed to install the packages in /opt/rpms, exit code $?" 1>&2
