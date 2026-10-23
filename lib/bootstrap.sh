@@ -161,6 +161,16 @@ add_lkp_user()
 	fi
 }
 
+# Run a step a deployment adds as lib/boot-hooks/<name>.sh, if it has one.
+run_boot_hook()
+{
+	local hook="$LKP_SRC/lib/boot-hooks/$1.sh"
+
+	[ -f "$hook" ] || return 0
+
+	. "$hook"
+}
+
 run_ntpdate()
 {
 	[ -z "$NO_NETWORK" ] || return
@@ -782,6 +792,7 @@ boot_init()
 
 	add_lkp_user
 
+	run_boot_hook pre-packages
 	fixup_packages
 
 	setup_network
