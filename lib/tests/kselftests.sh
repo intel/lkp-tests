@@ -767,8 +767,24 @@ fixup_tc_testing()
 
 	fixup_tc_testing_teql_eth
 	fixup_tc_testing_tc /usr/local/lib/iproute2/tc
+	fixup_tc_testing_no_ipv6
 
 	modprobe netdevsim
+}
+
+fixup_tc_testing_no_ipv6()
+{
+	# Several tests (ife 4e6b, multiq fb6c/1922, taprio 476f/0235) verify
+	# exact packet and byte counters right after sending one packet, so any
+	# extra packet on the device fails them. IPv6 sends one at a random
+	# moment: the MLDv2 report for a joined multicast group (76 bytes of
+	# IPv6 payload, 90 with the Ethernet header) leaves a netdevsim device
+	# inside the test namespace, or arrives from the veth peer that the
+	# nsPlugin leaves in the host namespace. No test needs an IPv6
+	# address, so create new devices with IPv6 disabled. A new namespace
+	# resets its IPv6 settings unless told to inherit them from the host
+	# namespace (it inherits the IPv4 ones already).
+	sysctl -q -w net.core.devconf_inherit_init_net=1 net.ipv6.conf.default.disable_ipv6=1 || die "disable ipv6 for new devices failed"
 }
 
 fixup_tc_testing_tc()
