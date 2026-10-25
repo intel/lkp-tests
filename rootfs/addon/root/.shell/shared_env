@@ -10,7 +10,9 @@ export PAGER=less
 
 [ -z "$USER" ] && export USER="$(id -nu)"
 
-[ -z "$HOME" -o "$HOME" = "/" ] && export HOME="/home/$USER"
+if [ -z "$HOME" ] || [ "$HOME" = "/" ]; then
+	export HOME="/home/$USER"
+fi
 
 export PATH=$HOME/bin:/usr/local/sbin:/usr/local/bin:/usr/lib/git-core:/usr/sbin:/usr/bin:/sbin:/bin:/usr/X11R6/bin:"$PATH":/usr/lib/xscreensaver
 

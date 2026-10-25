@@ -37,7 +37,7 @@ configure_namespace()
 	rmode=$(echo -n $rmode)
 	[ "$rmode" = "$mode" ] && return
 	ndctl create-namespace --reconfig=$bns \
-					--force --mode="$mode" || exit 1
+		--force --mode="$mode" || exit 1
 }
 
 configure_nvdimm()
@@ -45,12 +45,12 @@ configure_nvdimm()
 	for ns in /sys/bus/nd/devices/namespace*; do
 		[ -e "$ns" ] || continue
 
-		configure_namespace $ns $(echo -n $mode)
+		configure_namespace "$ns" "$mode"
 	done
 
 	if [ -n "$ns_id" ]; then
 		echo "ns_id: $ns_id"
 		ns=/sys/bus/nd/devices/namespace$ns_id.0
-		configure_namespace $ns $(echo -n $ns_mode)
+		configure_namespace "$ns" "$ns_mode"
 	fi
 }

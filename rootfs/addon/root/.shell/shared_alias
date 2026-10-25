@@ -3,21 +3,19 @@
 # some system has unusable vi
 setup_vim_alias()
 {
-	local vim
+	vim=$(command -v vim) ||
+		vim=$(command -v vim.basic) ||
+		vim=$(command -v vim.gtk) ||
+		vim=$(command -v vim.gtk3) ||
+		vim=$(command -v vi) ||
+		vim=$(command -v nvi) ||
+		vim=$(command -v levee) || return
 
-	vim=$(command -v vim)		||
-	vim=$(command -v vim.basic)	||
-	vim=$(command -v vim.gtk)	||
-	vim=$(command -v vim.gtk3)	||
-	vim=$(command -v vi)		||
-	vim=$(command -v nvi)		||
-	vim=$(command -v levee)		|| return
-
-	alias e=$vim
-	alias iv=$vim
-	alias vi=$vim
-	alias vs="$vim patches/series"
-	alias t="$vim -t"
+	alias e='$vim'
+	alias iv='$vim'
+	alias vi='$vim'
+	alias vs='$vim patches/series'
+	alias t='$vim -t'
 }
 setup_vim_alias
 
@@ -26,7 +24,7 @@ alias sc='sort | uniq -c | sort -nr | more'
 alias path='echo -e ${PATH//:/\\n}'
 
 nr_cpu=$(nproc)
-alias make="make -j$nr_cpu"
+alias make='make -j$nr_cpu'
 
 alias route="route -n"
 alias iotop="iotop -d10"
@@ -67,16 +65,16 @@ alias arp='arp -n'
 
 alias grep='grep --color --exclude=cscope.out --exclude=tags'
 if [[ -x /usr/bin/glark ]]; then
-        alias g='glark --binary-files=without-match'
-        alias gr='glark -r --binary-files=without-match'
-        alias gi='glark -i --binary-files=without-match'
-        alias gir='glark -ir --binary-files=without-match'
+	alias g='glark --binary-files=without-match'
+	alias gr='glark -r --binary-files=without-match'
+	alias gi='glark -i --binary-files=without-match'
+	alias gir='glark -ir --binary-files=without-match'
 else
-        alias g='grep -E -I'
-        alias gc='grep -E -I -C5'
-        alias gi='grep -E -Ii'
-        alias gr='grep -E -Ir'
-        alias gir='grep -E -Iir'
+	alias g='grep -E -I'
+	alias gc='grep -E -I -C5'
+	alias gi='grep -E -Ii'
+	alias gr='grep -E -Ir'
+	alias gir='grep -E -Iir'
 fi
 
 # grep file
@@ -99,17 +97,17 @@ alias p='ps aux|less'
 alias pse='ps -eo user,pid,tid,class,rtprio,ni,pri,psr,pcpu,vsz,rss,pmem,stat,wchan:28,cmd|less'
 alias pss='processes=`ps aux`; echo "$processes" | head -n1; echo "$processes" |grep -E'
 
-[[ $USER = 'root' ]] && alias ai='apt-get install' \
-                     || alias ai='sudo apt-get install'
-[[ $USER = 'root' ]] && alias au='apt-get update' \
-                     || alias au='sudo apt-get update'
-[[ $USER = 'root' ]] && alias auu='apt-get update && apt-get upgrade' \
-                     || alias auu='sudo apt-get update && sudo apt-get upgrade'
+[[ $USER = 'root' ]] && alias ai='apt-get install' ||
+	alias ai='sudo apt-get install'
+[[ $USER = 'root' ]] && alias au='apt-get update' ||
+	alias au='sudo apt-get update'
+[[ $USER = 'root' ]] && alias auu='apt-get update && apt-get upgrade' ||
+	alias auu='sudo apt-get update && sudo apt-get upgrade'
 alias as='apt-cache search --names-only'
 alias af='apt-file'
 alias dl='dpkg -l'
-[[ -x /usr/bin/dlocate ]] && alias ds='dlocate -S' \
-                          || alias ds='dpkg -S'
+[[ -x /usr/bin/dlocate ]] && alias ds='dlocate -S' ||
+	alias ds='dpkg -S'
 
 alias m='man'
 
@@ -129,8 +127,7 @@ alias rd=rmdir
 alias d='dirs -v'
 alias lo=locate
 
-if [ "$TERM" != dumb ] && [ -x /usr/bin/grc ]
-then
+if [ "$TERM" != dumb ] && [ -x /usr/bin/grc ]; then
 	alias colourify="command grc -es --colour=on"
 	alias configure='colourify ./configure'
 	alias diff='colourify diff'
@@ -150,8 +147,7 @@ then
 	alias lla='colourify ls -Alrth --color=always --time-style=long-iso'
 fi
 
-if [ "$TERM" != dumb ] && [ -x /usr/local/bin/acoc ]
-then
+if [ "$TERM" != dumb ] && [ -x /usr/local/bin/acoc ]; then
 	# Interactive programs do not work well with acoc because its output is line-buffered.
 	# alias top='command stdbuf -o0 -e0 acoc top'
 	# alias apt-get='command stdbuf -o0 -e0 acoc apt-get'

@@ -1,0 +1,139 @@
+#!/usr/bin/env ruby
+
+# lint-files -- the one answer to "which files does the <language> linter check?".
+#
+# Both `rake rubocop|syntax|shfmt|shellcheck|pylint|ruff` and the pre-commit hook
+# (verify-staged) ask this script, so a file is linted by `rake` exactly when
+# the hook would lint it, and no file escapes both. A file is picked by its
+# extension (.rb .rake .py .sh .bash) or, when it has no extension, by its
+# shebang, and skipped when it matches etc/lint-exclude.yml.
+#
+# Run it from inside the repo to check (rake and the hook do): the repo is the
+# git work tree of the working directory, or the working directory itself when
+# there is no git. One copy lives in lkp-tests and every other repo calls it.
+#
+# Usage (paths are printed as given, or relative to the repo root when listing):
+#   lint-files [-0] [--except YAML]... <ruby|python|shell>            # every file in the repo
+#   lint-files [-0] [--except YAML]... <ruby|python|shell> FILE...    # the subset of FILE...
+#
+#   -0            separate the output with NUL, for `xargs -0`
+#   --except YAML also drop the paths that are keys of YAML (a path, or a
+#                 directory prefix ending in /), to skip files for one linter only
+#
+# Without FILE..., the list is the files git tracks plus the untracked ones it
+# does not ignore; when there is no git (the merged lkp-src tree in a docker
+# image) the directory tree is walked and the directories .gitignore names are
+# pruned.
+
+require 'find'
+require 'optparse'
+require 'yaml'
+
+ROOT = begin
+  top = IO.popen(%w[git rev-parse --show-toplevel], err: File::NULL, &:read).strip
+  File.realpath(top.empty? ? Dir.pwd : top)
+end
+LANGUAGES = %w[ruby python shell].freeze
+EXTENSIONS = {
+  'ruby' => %w[.rb .rake .gemspec],
+  'python' => %w[.py],
+  'shell' => %w[.sh .bash]
+}.freeze
+BASENAMES = { 'ruby' => %w[Rakefile Gemfile] }.freeze
+SHEBANGS = {
+  'ruby' => /\bruby\b/,
+  'python' => /\bpython3?\b/,
+  'shell' => /\b(?:ba)?sh\b/
+}.freeze
+# An extension-less file bigger than this is a binary, not a script.
+MAX_SCRIPT_BYTES = 100 * 1024
+# Directories never linted wherever they sit: scratch space, other worktrees,
+# third-party code and caches.
+SKIPPED_DIRS = %w[.git .claude node_modules vendor workspace_tmp __pycache__].freeze
+
+# A repo without the file has nothing excluded.
+def yaml_paths(file)
+  path = File.join(ROOT, file)
+  File.exist?(path) ? YAML.load_file(path).keys : []
+end
+
+def path_listed?(path, listed)
+  listed.any? { |entry| entry.end_with?('/') ? path.start_with?(entry) : path == entry }
+end
+
+def skipped_dir?(path)
+  segments = path.split('/')
+  segments.any? { |dir| SKIPPED_DIRS.include?(dir) || dir.start_with?('.require-order-check-tree.') }
+end
+
+def shebang?(path, language)
+  line = File.open(path, 'rb') { |f| f.gets("\n", 256) }
+  !line.nil? && line.start_with?('#!') && line.match?(SHEBANGS.fetch(language))
+end
+
+def language_matches?(path, language)
+  base = File.basename(path)
+  return true if EXTENSIONS.fetch(language).include?(File.extname(base)) || BASENAMES.fetch(language, []).include?(base)
+
+  base.include?('.') || File.size(path) > MAX_SCRIPT_BYTES ? false : shebang?(path, language)
+end
+
+# `path` as a repo-relative path, or nil when it lies outside the repo.
+def repo_relative(path)
+  full = File.expand_path(path)
+  full.delete_prefix("#{ROOT}/") if full.start_with?("#{ROOT}/")
+end
+
+def lintable?(path, language, listed)
+  rel = repo_relative(path)
+  return false if rel.nil? || skipped_dir?(rel) || path_listed?(rel, listed)
+
+  File.file?(path) && !File.symlink?(path) && language_matches?(path, language)
+end
+
+def ignored_dirs
+  File.readlines(File.join(ROOT, '.gitignore'), chomp: true).filter_map { |line| line[%r{\A/?([\w.-]+)/\z}, 1] }
+rescue Errno::ENOENT
+  []
+end
+
+def walk_repo
+  ignored = ignored_dirs
+  files = []
+  Find.find(ROOT) do |path|
+    Find.prune if File.directory?(path) && path != ROOT && (SKIPPED_DIRS + ignored).include?(File.basename(path))
+    files << path.delete_prefix("#{ROOT}/") if File.file?(path)
+  end
+  files
+end
+
+def repo_files
+  return walk_repo unless system('git', '-C', ROOT, 'rev-parse', '--is-inside-work-tree', out: File::NULL, err: File::NULL)
+
+  IO.popen(['git', '-C', ROOT, 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], &:read).split("\0")
+end
+
+def candidates(files)
+  return files unless files.empty?
+
+  Dir.chdir(ROOT)
+  repo_files
+end
+
+def parse_options
+  options = { separator: "\n", except: [] }
+  parser = OptionParser.new do |o|
+    o.banner = 'Usage: lint-files [-0] [--except YAML]... <ruby|python|shell> [FILE...]'
+    o.on('-0', 'separate the output with NUL') { options[:separator] = "\0" }
+    o.on('--except YAML', 'also drop the paths listed in YAML') { |yaml| options[:except] << yaml }
+  end
+  parser.parse!
+  abort(parser.to_s) unless LANGUAGES.include?(ARGV.first)
+  options
+end
+
+options = parse_options
+language = ARGV.shift
+listed = (yaml_paths('etc/lint-exclude.yml') + options[:except].flat_map { |yaml| yaml_paths(yaml) }).freeze
+selected = candidates(ARGV).select { |path| lintable?(path, language, listed) }
+print(selected.map { |path| "#{path}#{options[:separator]}" }.join)

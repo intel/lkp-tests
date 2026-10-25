@@ -8,8 +8,7 @@ file="/sys/kernel/debug/sched/features"
 
 . "$LKP_SRC"/lib/reproduce-log.sh
 
-for f in $feature
-do
+for f in $feature; do
 	log_eval "echo $f > $file"
 done
 

@@ -23,11 +23,10 @@ do
 done
 '
 
-for cpu_dir in /sys/devices/system/cpu/cpu[0-9]*
-do
+for cpu_dir in /sys/devices/system/cpu/cpu[0-9]*; do
 	online_file="$cpu_dir"/online
 	[ -f "$online_file" ] && [ "$(cat "$online_file")" -eq 0 ] && continue
 
 	file="$cpu_dir"/cpufreq/scaling_governor
-	[ -f "$file" ] && echo "$scaling_governor" > "$file"
+	[ -f "$file" ] && echo "$scaling_governor" >"$file"
 done

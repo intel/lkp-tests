@@ -106,14 +106,14 @@ describe 'lkvs ufs case groups' do
   it 'dies on an unknown group' do
     _, _, out = select_group('nonexistent', tests_file)
 
-    expect(out).to match(/die: lkvs: unknown group nonexistent for ufs/)
+    expect(out).to include('die: lkvs: unknown group nonexistent for ufs')
   end
 
   it 'dies when upstream renamed a case the group lists' do
     renamed = tests_file.sub('check_ufs_elc_low_threshold', 'check_ufs_elc_low')
     _, _, out = select_group('elc-low-threshold', renamed)
 
-    expect(out).to match(/die: lkvs: case check_ufs_elc_low_threshold of group elc-low-threshold is not in ufs\/tests/)
+    expect(out).to include('die: lkvs: case check_ufs_elc_low_threshold of group elc-low-threshold is not in ufs/tests')
   end
 
   it 'leaves the tests file alone when no group is set' do

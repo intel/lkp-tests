@@ -18,33 +18,36 @@ REMOVE=0
 : "${DBFILE:=$BUILDDIR/installed}"
 export PACMAN BUILDDIR PKGEXT DBFILE
 
-have_function() {
+have_function()
+{
 	func_name=$1
 	declare -f "$func_name" >/dev/null
 }
 
-query() {
+query()
+{
 	:
 }
 
-pack_deb() {
+pack_deb()
+{
 	local pkg_name=$1
 	mkdir -p "$INSTALL_DIR/DEBIAN"
 	[ -f "$SRC_DIR/.install/.INSTALL" ] && mv "$SRC_DIR/.install/.INSTALL" "$INSTALL_DIR/DEBIAN/INSTALL"
-	cat > "$INSTALL_DIR/DEBIAN/control" <<-EOF
-	Package: $pkg_name-LKP
-	Version: $(date +%F)
-	Architecture: all
-	Maintainer: LKP
-	Description: LKP dependent packages
+	cat >"$INSTALL_DIR/DEBIAN/control" <<-EOF
+		Package: $pkg_name-LKP
+		Version: $(date +%F)
+		Architecture: all
+		Maintainer: LKP
+		Description: LKP dependent packages
 	EOF
 	if have_function post_install; then
-		cat > "$INSTALL_DIR/DEBIAN/postinst" <<-EOF
-		#!/bin/sh
-		. /var/lib/dpkg/info/$pkg_name-lkp.INSTALL
-		post_install
-	EOF
-	chmod +x $INSTALL_DIR/DEBIAN/postinst
+		cat >"$INSTALL_DIR/DEBIAN/postinst" <<-EOF
+			#!/bin/sh
+			. /var/lib/dpkg/info/$pkg_name-lkp.INSTALL
+			post_install
+		EOF
+		chmod +x $INSTALL_DIR/DEBIAN/postinst
 	fi
 
 	# set dir permission to be exact 0755 (drwxr-xr-x) to avoid error:
@@ -55,43 +58,44 @@ pack_deb() {
 	dpkg-deb --build "$pkg_name-lkp"
 }
 
-pack_rpm() {
+pack_rpm()
+{
 	local pkg_name=$1
 	mkdir -p $RPM_BUILD_DIR/{BUILD,RPMS,S{OURCE,PEC,RPM}S}
-	cat > "$RPM_BUILD_DIR/SPECS/$pkg_name.spec" <<-EOF
-	Name: $pkg_name-LKP
-	Version: 1
-	License: None
-	Packager: LKP
-	Release: 1
-	Summary: LKP dependent packages
+	cat >"$RPM_BUILD_DIR/SPECS/$pkg_name.spec" <<-EOF
+		Name: $pkg_name-LKP
+		Version: 1
+		License: None
+		Packager: LKP
+		Release: 1
+		Summary: LKP dependent packages
 
-	%description
-	LKP benchmarks rpm package
+		%description
+		LKP benchmarks rpm package
 
-	%install
-	# create directories where the files will be located
-	# put the files in the relevant directories
-	cp -a $INSTALL_DIR/* \$RPM_BUILD_ROOT
+		%install
+		# create directories where the files will be located
+		# put the files in the relevant directories
+		cp -a $INSTALL_DIR/* \$RPM_BUILD_ROOT
 
-	%files
-	%defattr(-,root,root)
-	/*
+		%files
+		%defattr(-,root,root)
+		/*
 
 	EOF
 
-	cat > "$RPM_BUILD_DIR/.rpmmacros" <<-EOF
-	%_topdir $RPM_BUILD_DIR
-	%_rpmfilename %%{NAME}.rpm
+	cat >"$RPM_BUILD_DIR/.rpmmacros" <<-EOF
+		%_topdir $RPM_BUILD_DIR
+		%_rpmfilename %%{NAME}.rpm
 	EOF
 
 	if have_function post_install; then
-		cat >> "$RPM_BUILD_DIR/SPECS/$pkg_name.spec" <<-EOF
-		%post
-		. $SRC_DIR/.install/.INSTALL
-		post_install
+		cat >>"$RPM_BUILD_DIR/SPECS/$pkg_name.spec" <<-EOF
+			%post
+			. $SRC_DIR/.install/.INSTALL
+			post_install
 
-	EOF
+		EOF
 	fi
 
 	(
@@ -100,18 +104,23 @@ pack_rpm() {
 	)
 }
 
-distro_pkg_format() {
+distro_pkg_format()
+{
 	case $DISTRO in
-		debian|ubuntu)
-			echo deb;;
-		fedora|centos|amazon_linux)
-			echo rpm;;
-		*)
-			echo other;;
+	debian | ubuntu)
+		echo deb
+		;;
+	fedora | centos | amazon_linux)
+		echo rpm
+		;;
+	*)
+		echo other
+		;;
 	esac
 }
 
-upgrade() {
+upgrade()
+{
 	local SRC_DIR
 	SRC_DIR=$(pwd)
 
@@ -128,27 +137,30 @@ upgrade() {
 	(
 		[ -f "$SRC_DIR/.install/.INSTALL" ] && source "$SRC_DIR/.install/.INSTALL"
 		case $(distro_pkg_format) in
-			deb)
-				pack_deb "$pkg_name"
-				dpkg -i "$pkg_name-lkp.deb" 2>/tmp/dpkg_error || {
-					grep -v "dpkg: warning: files list file for package '.*' missing;" /tmp/dpkg_error
-					exit 1
-				}
-				;;
-			rpm)
-				RPM_BUILD_DIR="$SRC_DIR/rpm_build"
-				pack_rpm "$pkg_name"
-				rpm -ivh --replacepkgs --force  "$RPM_BUILD_DIR/RPMS/$pkg_name-LKP.rpm" || exit 1 ;;
-			*)
-				cp -r "$INSTALL_DIR"/* / || exit 1 ;;
+		deb)
+			pack_deb "$pkg_name"
+			dpkg -i "$pkg_name-lkp.deb" 2>/tmp/dpkg_error || {
+				grep -v "dpkg: warning: files list file for package '.*' missing;" /tmp/dpkg_error
+				exit 1
+			}
+			;;
+		rpm)
+			RPM_BUILD_DIR="$SRC_DIR/rpm_build"
+			pack_rpm "$pkg_name"
+			rpm -ivh --replacepkgs --force "$RPM_BUILD_DIR/RPMS/$pkg_name-LKP.rpm" || exit 1
+			;;
+		*)
+			cp -r "$INSTALL_DIR"/* / || exit 1
+			;;
 		esac
 
-		echo "$pkg_name" >> "$DBFILE"
+		echo "$pkg_name" >>"$DBFILE"
 		echo install succeed
 	)
 }
 
-deptest() {
+deptest()
+{
 	pkg=$1
 	if ! grep -q -s "\b$pkg\b" "$DBFILE"; then
 		echo "$pkg"
@@ -158,33 +170,37 @@ deptest() {
 	fi
 }
 
-sync() {
+sync()
+{
 	local pkg=$1
 
 	local pkg_dir="$(get_pkg_dir $pkg)"
 
 	if [ -d "$pkg_dir" ]; then
 		(
-			cd "$pkg_dir" && \
-			"$LKP_SRC/sbin/makepkg" --config "$(lkp_src)/etc/makepkg.conf" -s -i --skippgpcheck
+			cd "$pkg_dir" &&
+				"$LKP_SRC/sbin/makepkg" --config "$(lkp_src)/etc/makepkg.conf" -s -i --skippgpcheck
 		)
 	fi
-	echo "$pkg" >> "$DBFILE"
+	echo "$pkg" >>"$DBFILE"
 }
 
-remove() {
+remove()
+{
 	:
 }
 
 case "$1" in
 # Pacman Options
-	-Qq)
-		QUERY=1;;
-	-U)			UPGRADE=1;;
-	-T)			DEPTEST=1;;
-	-S)			SYNC=1;;
-	-Rn)
-		REMOVE=1;;
+-Qq)
+	QUERY=1
+	;;
+-U) UPGRADE=1 ;;
+-T) DEPTEST=1 ;;
+-S) SYNC=1 ;;
+-Rn)
+	REMOVE=1
+	;;
 esac
 shift
 

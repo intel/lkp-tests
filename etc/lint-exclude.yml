@@ -1,0 +1,5 @@
+# Files the linters never see, whichever way they are started (`rake`, the pre-commit hook).
+# A key ending in / is a directory prefix. Read by tools/verify/lint-files.
+spec/fixtures/: 'recorded outputs the specs compare against'
+sbin/makepkg: 'generated from makepkg.sh.in, not edited by hand'
+tools/pt-call-summary: 'third-party script under its own licence, kept in its upstream style'

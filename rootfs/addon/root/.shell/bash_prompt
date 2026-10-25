@@ -3,7 +3,7 @@
 . ~/bin/colors.sh
 
 # My Color Scheme
-if [ $UID -eq 0 ] ; then
+if [ $UID -eq 0 ]; then
 	Prompt="#"
 	UserColor="\[$LIGHT_RED\]"
 	BackColor="\[$LIGHT_RED_BG\]"
@@ -16,7 +16,7 @@ else
 	PromptColor="\[$LIGHT_BLACK\]"
 fi
 
-if [ -n "$SSH_CONNECTION" ] ; then
+if [ -n "$SSH_CONNECTION" ]; then
 	XTermTitleUser="\u@"
 	XTermTitleHost="\h:"
 fi
@@ -28,19 +28,19 @@ PathColor="\[$WHITE$UNDERLINE\]"
 CommandColor="\[$WHITE\]"
 
 case $TERM in
-    xterm*|rxvt*)
-		XTermTitle="\[\033]0;$XTermTitleUser$XTermTitleHost\W\007\]"
-		#XTermTitle="\e[11;0]\e]2;\[$XTermTitleUser$XTermTitleHost\W\]\007\e[11]"
-		#export PROMPT_COMMAND='echo -ne "\033]0;${USER}@${HOSTNAME}: ${PWD}\007"'
-        ;;
-    screen*)
-		#XTermTitle='\ek\e\\\e_\[SCREEN:$XTermTitleUser$XTermTitleHost\W\]\e\\'
-		XTermTitle='\[\ek\e\\\]'
-		#export PROMPT_COMMAND='echo -n -e "\033k\033\134"'
-		;;
-    *)
-		XTermTitle=''
-        ;;
+xterm* | rxvt*)
+	XTermTitle="\[\033]0;$XTermTitleUser$XTermTitleHost\W\007\]"
+	#XTermTitle="\e[11;0]\e]2;\[$XTermTitleUser$XTermTitleHost\W\]\007\e[11]"
+	#export PROMPT_COMMAND='echo -ne "\033]0;${USER}@${HOSTNAME}: ${PWD}\007"'
+	;;
+screen*)
+	#XTermTitle='\ek\e\\\e_\[SCREEN:$XTermTitleUser$XTermTitleHost\W\]\e\\'
+	XTermTitle='\[\ek\e\\\]'
+	#export PROMPT_COMMAND='echo -n -e "\033k\033\134"'
+	;;
+*)
+	XTermTitle=''
+	;;
 esac
 
 #XTermTitle=''

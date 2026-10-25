@@ -6,7 +6,7 @@
 DEST=$1
 GCDA=/sys/kernel/debug/gcov
 
-if [ -z "$DEST" ] ; then
+if [ -z "$DEST" ]; then
 	echo "Usage: $0 <output.tar.gz>" >&2
 	exit 1
 fi

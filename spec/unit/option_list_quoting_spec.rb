@@ -1,8 +1,6 @@
 require 'spec_helper'
 require 'json'
 require 'open3'
-require 'yaml'
-require "#{LKP_SRC}/lib/lkp_path"
 
 # Guards against the "quote everything" shell mistake: opt_* variables (and a
 # few named option/count holders) carry whitespace-separated command options
@@ -187,17 +185,6 @@ describe 'option-list variable quoting' do
     'programs/disk/setup' => %w[ssd_partitions hdd_partitions]
   }.freeze
 
-  # Known shfmt parser limitations, confirmed as valid bash via
-  # `bash -n` -- not a defect in the script itself. Read from the paired
-  # infrastructure repo's etc/ file (this repo has none of its own yet,
-  # hence the ENOENT rescue) so `rake shfmt` and this check share one
-  # list instead of two.
-  unparseable_by_shfmt = begin
-    YAML.load_file(LKP::Path.src('etc/shfmt-unparseable.yml'))
-  rescue Errno::ENOENT
-    {}
-  end.freeze
-
   files = Dir.glob("#{LKP_SRC}/programs/**/*") + Dir.glob("#{LKP_SRC}/lib/**/*.sh")
   files = files.select do |f|
     next false unless File.file?(f) && !File.symlink?(f)
@@ -215,25 +202,19 @@ describe 'option-list variable quoting' do
       relative_path = file_path.sub("#{LKP_SRC}/", '')
 
       describe relative_path do
-        if unparseable_by_shfmt.key?(relative_path)
-          it 'is skipped (known shfmt parser limitation)' do
-            skip "shfmt cannot parse this file: #{unparseable_by_shfmt[relative_path]}"
-          end
-        else
-          it 'does not quote word-split option/count variables' do
-            json, status = Open3.capture2('shfmt', '-ln=bash', '--to-json', stdin_data: File.read(file_path))
+        it 'does not quote word-split option/count variables' do
+          json, status = Open3.capture2('shfmt', '-ln=bash', '--to-json', stdin_data: File.read(file_path))
 
-            expect(status).to be_success, "shfmt failed to parse #{relative_path}"
+          expect(status).to be_success, "shfmt failed to parse #{relative_path}"
 
-            exceptions = safe_quoted_uses[relative_path] || []
-            offenders = OptionListQuotingAst.offenders_in(JSON.parse(json), named, allow_commands)
-                                            .reject { |_line, var| exceptions.include?(var) }
-                                            .map { |line, var| "#{line}: #{var}" }
+          exceptions = safe_quoted_uses[relative_path] || []
+          offenders = OptionListQuotingAst.offenders_in(JSON.parse(json), named, allow_commands)
+                                          .reject { |_line, var| exceptions.include?(var) }
+                                          .map { |line, var| "#{line}: #{var}" }
 
-            expect(offenders).to be_empty,
-                                 'quoted option/count variables must be left unquoted so the ' \
-                                 "shell word-splits them:\n  #{offenders.join("\n  ")}"
-          end
+          expect(offenders).to be_empty,
+                               'quoted option/count variables must be left unquoted so the ' \
+                               "shell word-splits them:\n  #{offenders.join("\n  ")}"
         end
       end
     end

@@ -152,9 +152,12 @@ is_rt()
 	local path=$1
 	local bn="$(basename "$path")"
 	local dn="$(dirname "$path")"
-	[[ $bn =~ ^[0-9]{1,5}$ ]] &&
-		[[ -f "$path/job.yaml" ]] &&
-		[[ -f "$dn/stddev.json" ]]
+	case $bn in
+	'' | *[!0-9]*) return 1 ;;
+	esac
+	[ ${#bn} -le 5 ] &&
+		[ -f "$path/job.yaml" ] &&
+		[ -f "$dn/stddev.json" ]
 }
 
 is_dir_empty()

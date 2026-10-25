@@ -5,6 +5,7 @@ require 'rspec/core/rake_task'
 require 'fileutils'
 require 'rubocop/rake_task'
 require 'English'
+require 'open3'
 require 'term/ansicolor'
 
 class String
@@ -15,12 +16,25 @@ def tool_available?(cmd)
   system("which #{cmd} >/dev/null 2>&1")
 end
 
-GIT_SCANNABLE_FILES = 'git ls-files -z --cached --others --exclude-standard -- . ":!workspace_tmp"'.freeze
+LINT_FILES = File.expand_path('tools/verify/lint-files', __dir__).freeze
 
-# Same file set, narrowed to executables under 100k, matching the `find
-# -type f -executable ! -size +100k` filter every lint task used to repeat.
-def scannable_executables_cmd
-  "#{GIT_SCANNABLE_FILES} | xargs -0 -I{} find \"{}\" -maxdepth 0 -type f -executable ! -size +100k 2>/dev/null"
+# The files a language's linters check, decided in one place so every lint task
+# agrees about a file.
+def lint_files_cmd(language)
+  "ruby #{LINT_FILES} -0 #{language}"
+end
+
+# An empty or failed list must stop the task: shfmt with no file arguments reads stdin
+# and rubocop or ruff with none lint the whole tree, so "nothing to lint" is never OK.
+# A task that has its own answer for "no files" (this repo has no python) passes allow_empty.
+def lint_files(language, allow_empty: false)
+  out, status = Open3.capture2(lint_files_cmd(language))
+  abort "lint-files #{language} failed (exit #{status.exitstatus})" unless status.success?
+
+  files = out.split("\0")
+  abort "lint-files #{language} listed no files" if files.empty? && !allow_empty
+
+  files
 end
 
 desc 'Show help'
@@ -77,7 +91,7 @@ RuboCop::RakeTask.new(:rubocop) do |t|
 
   t.options = ['-D', "-c#{rubocop_config_file}"]
   t.options.unshift('-a') if ENV['fix'] == '1'
-  t.patterns = [ENV['file']] if ENV['file']
+  t.patterns = ENV['file'] ? [ENV['file']] : lint_files('ruby')
 
   version = `rubocop --version 2>&1`.strip
   puts "rubocop (#{version}) start...".yellow
@@ -96,18 +110,15 @@ end
 desc 'Run syntax check'
 task :syntax do
   puts 'syntax start...'.yellow
-  executables = `#{scannable_executables_cmd}`.split("\n").join(' ')
+  ruby = lint_files('ruby')
+  posix, bash = lint_files('shell').partition { |file| File.foreach(file).first.to_s.match?(%r{\A#!\s*/bin/sh\s*\z}) }
 
-  sh "grep -s -l '^#!/.*ruby$' #{executables} | xargs -P$(nproc) -n1 ruby -c >/dev/null", verbose: false do |ok, res|
-    exit res.exitstatus unless ok
-  end
+  { 'ruby -c >/dev/null' => ruby, 'bash -n' => bash, 'dash -n' => posix }.each do |cmd, files|
+    next if files.empty?
 
-  sh "grep -s -l '^#!/.*bash$' #{executables} | xargs -P$(nproc) -n1 bash -n", verbose: false do |ok, res|
-    exit res.exitstatus unless ok
-  end
-
-  sh "grep -s -l '^#!/bin/sh$' #{executables} | xargs -P$(nproc) -n1 dash -n", verbose: false do |ok, res|
-    exit res.exitstatus unless ok
+    sh "printf '%s\\0' #{files.shelljoin} | xargs -0 -P$(nproc) -n1 #{cmd}", verbose: false do |ok, res|
+      exit res.exitstatus unless ok
+    end
   end
 
   puts 'syntax OK'.green
@@ -120,21 +131,7 @@ task :shfmt do
     next
   end
 
-  executables = if ENV['file']
-                  ENV['file']
-                else
-                  dir = ENV['dir'] || '.'
-                  find_opts = '-type f -executable ' \
-                              '! -path "*/node_modules/*" ' \
-                              '! -path "*/sbin/makepkg" ' \
-                              '! -path "*/sbin/pacman-LKP" ' \
-                              '! -path "*/workspace_tmp/*" ' \
-                              '! -path "*/.claude/worktrees/*" ' \
-                              '! -path "./.git*" ' \
-                              '! -path "./vendor*" ' \
-                              '! -size +100k'
-                  `find #{dir} #{find_opts} | xargs -P$(nproc) grep -s -l -e '^#!/.*bash$' -e '^#!/bin/sh$'`.split("\n").join(' ')
-                end
+  executables = ENV['file'] || lint_files('shell').shelljoin
 
   version = `shfmt --version 2>&1`.strip.delete_prefix('v')
   puts "shfmt (#{version}) start...".yellow
@@ -159,12 +156,7 @@ task :shellcheck do
     next
   end
 
-  list_cmd =
-    if ENV['file']
-      "printf '%s\\n' #{ENV['file']}"
-    else
-      "#{scannable_executables_cmd} | xargs -P$(nproc) grep -s -l -e '^#!/.*bash$' -e '^#!/bin/sh$'"
-    end
+  list_cmd = "printf '%s\\0' #{ENV['file'] || lint_files('shell').shelljoin}"
 
   format = ENV['format'] || 'tty'
 
@@ -176,7 +168,7 @@ task :shellcheck do
 
   # Bound each shellcheck in batch size, time (300s) and address space (8G) so
   # one pathological script can't exhaust memory and OOM the linting host.
-  sh %(#{list_cmd} | xargs -r -n 50 -P 1 sh -c 'ulimit -v 8388608; exec timeout 300 #{base_cmd} "$@"' _),
+  sh %(#{list_cmd} | xargs -0 -r -n 50 -P 1 sh -c 'ulimit -v 8388608; exec timeout 300 #{base_cmd} "$@"' _),
      verbose: false do |ok, res|
     if ok
       puts "shellcheck (#{version}) OK".green
@@ -218,7 +210,13 @@ task :ruff do
 
   fix_flag = ENV['fix'] == '1' ? '--fix' : ''
   format_flag = ENV['fix'] == '1' ? '' : '--check'
-  sh "python3 -m ruff check #{fix_flag} #{ENV['file'] || '.'} && python3 -m ruff format #{format_flag} #{ENV['file'] || '.'}", verbose: false do |ok, res|
+  targets = ENV['file'] || lint_files('python', allow_empty: true).shelljoin
+  if targets.empty?
+    puts 'no python files, skipping'.yellow
+    next
+  end
+
+  sh "python3 -m ruff check #{fix_flag} #{targets} && python3 -m ruff format #{format_flag} #{targets}", verbose: false do |ok, res|
     if ok
       puts "ruff (#{version}) OK".green
     else
@@ -237,7 +235,13 @@ task :pylint do
   version = `pylint --version 2>&1`.split[1]
   puts "pylint (#{version}) start...".yellow
 
-  sh "pylint --recursive y #{ENV['file'] || '.'}", verbose: false do |ok, res|
+  targets = ENV['file'] || lint_files('python', allow_empty: true).shelljoin
+  if targets.empty?
+    puts 'no python files, skipping'.yellow
+    next
+  end
+
+  sh "pylint #{targets}", verbose: false do |ok, res|
     if ok
       puts "pylint (#{version}) OK".green
     else

@@ -20,7 +20,7 @@ describe 'PKGBUILDs using Maven' do
   pkgbuilds.each do |pkgbuild|
     it "#{pkgbuild.delete_prefix("#{LKP_SRC}/")} configures the JVM proxy before calling mvn" do
       content = File.read(pkgbuild)
-      expect(content).to match(/\.proxyHost/)
+      expect(content).to include('.proxyHost')
     end
   end
 
