@@ -8,6 +8,7 @@ dump:
 fscrypt:
 gcc-toolset-binutils:
 gcc-toolset:
+grub-common: grub2-common grub2-tools-minimal
 inxi:
 isc-dhcp-client:
 isc-dhcp-server:
