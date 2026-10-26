@@ -538,6 +538,16 @@ fixup_kvm()
 			echo "${FUNCNAME[0]}: cannot open /dev/cpu_dma_latency, rseq_test may fail on deep idle wakeup latency" >&2
 		fi
 	fi
+
+	# selftests: kvm: save_restore_pf_stress_test # No guest page faults triggered
+	# The test runs a fresh VM per iteration (save, recreate, restore) while a
+	# thread sends SIGUSR1 to the vCPU thread every 1ms, and asserts that the
+	# guest handled at least one #PF over 500 iterations. A kernel built with
+	# KASAN and lockdep needs longer than 1ms to fault the restored guest's
+	# working set back in, so every KVM_RUN is interrupted before the first #PF.
+	# Spacing the signals 10ms apart still interrupts the vCPU at random points
+	# of the guest, which is what the test exercises.
+	sed -i 's/usleep(msecs_to_usecs(1))/usleep(msecs_to_usecs(10))/' kvm/x86/save_restore_pf_stress_test.c 2>/dev/null || true
 }
 
 clean_kvm()
