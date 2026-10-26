@@ -29,6 +29,7 @@ describe 'kselftests kvm group ARCH handling' do
     script = <<~BASH
       set -e
       kselftests_make() { echo "CALL: $*"; }
+      wrap_kvm_hyperv_clock() { echo "WRAP"; }
       #{extract_function('make_run_tests')}
       group=#{group}
       arch=#{arch}
@@ -41,6 +42,13 @@ describe 'kselftests kvm group ARCH handling' do
     output = run_make_run_tests('kvm', 'x86_64')
 
     expect(output).to match(/^CALL: ARCH=x86_64 TARGETS=kvm run_tests$/)
+  end
+
+  it 'builds the kvm group, wraps hyperv_clock, then runs the tests' do
+    output = run_make_run_tests('kvm', 'x86_64')
+
+    expect(output.lines.map(&:strip)).to eq(['CALL: ARCH=x86_64 TARGETS=kvm', 'WRAP',
+                                             'CALL: ARCH=x86_64 TARGETS=kvm run_tests'])
   end
 
   it 'derives ARCH from the job arch, not a hardcoded value' do
