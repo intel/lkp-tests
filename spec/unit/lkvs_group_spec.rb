@@ -121,4 +121,13 @@ describe 'lkvs ufs case groups' do
 
     expect(cases).to eq(all_cases)
   end
+
+  # A parameter missing from the run header is not expanded into one job per
+  # value, so a list reaches the script as one newline-joined string.
+  it 'declares every lkvs parameter of the job yaml in the run header' do
+    used = YAML.load_stream(File.read("#{LKP_SRC}/jobs/lkvs/lkvs.yaml")).flat_map { |doc| (doc['lkvs'] || {}).keys }.uniq
+    declared = File.readlines("#{LKP_SRC}/programs/lkvs/run").filter_map { |line| line[/^# - (\w+)/, 1] }
+
+    expect(used - declared).to be_empty
+  end
 end
