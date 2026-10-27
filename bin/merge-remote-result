@@ -75,6 +75,7 @@ begin
           ret = 1
           break
         end
+
         FileUtils.rm_rf(target)
       end
       FileUtils.mkdir_p(File.dirname(target))

@@ -105,6 +105,7 @@ class Programs
           log_error "Conflict names #{programs[file]} and #{path}"
           next
         end
+
         programs[file] = path
       end
       programs.freeze
@@ -611,6 +612,7 @@ class Job
         path += '-'
         next
       end
+
       next unless v
 
       path += v.to_s[0..30]

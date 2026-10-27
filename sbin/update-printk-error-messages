@@ -176,6 +176,7 @@ Bash.safe_grep("git grep -A1 -E '(#{PRINTK_PATTERNS})' #{options[:kernel]} -- #{
       nr_line_short += 1 if line.size < MIN_MSG_LEN
       next
     end
+
     next if str.remove(/[^a-zA-Z]/).size <= MIN_MSG_LEN / 2
     next unless kmsg_denylist.grep(str).empty?
 

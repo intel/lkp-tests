@@ -71,6 +71,7 @@ def normlize_event_data(event, event_data, records)
       record = {}
       next
     end
+
     k, v = line.split(': ')
     record[k] = v
   end

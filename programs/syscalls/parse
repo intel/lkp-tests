@@ -45,6 +45,7 @@ def parse_process_lines(process_lines, time)
         last_line = line
         next
       end
+
       c = b[2].split('(')
       syscall1 = c[0]
       syscall_start = b[1].to_i
@@ -56,6 +57,7 @@ def parse_process_lines(process_lines, time)
         last_line = line
         next
       end
+
       syscall2 = b[2]
       if syscall2 != syscall1
         log_warn "not the same syscall\\n#{last_line}#{line}" if DEBUG
@@ -63,6 +65,7 @@ def parse_process_lines(process_lines, time)
         last_line = line
         next
       end
+
       syscall_end = b[1].to_i
       syscall_time = syscall_end - syscall_start
       time[syscall2] = [] if time[syscall2].nil?

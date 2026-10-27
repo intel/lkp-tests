@@ -60,6 +60,7 @@ module LKP
           log_warn "#{base_matrix_file} doesn't exist."
           return
         end
+
         load_release_matrix(base_matrix_file)
       end
 

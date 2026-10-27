@@ -45,12 +45,14 @@ def parse_fio_output(fn)
     log_error "#{fn}: maybe it is not a json format file"
     return nil
   end
+
   contents = contents[idx..] # contents should start with '{'
   res = JSON.parse(contents)
   unless res
     log_error 'Invalid/empty fio output'
     return nil
   end
+
   res_job = res['jobs'].first
 
   stats = {}

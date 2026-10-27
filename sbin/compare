@@ -483,6 +483,7 @@ class Compare
           @all_changed_stats.push record
           next
         end
+
         @changed_stats[stat][k] = v
         @stat_records[stat] << record
       end
@@ -565,6 +566,7 @@ class Compare
         puts "#{dim}(#{dim_name(dim)}) already exists in compare list"
         next
       end
+
       @dims[dim] = dim_name(dim)
       @first_dim ||= dim
     end

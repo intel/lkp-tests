@@ -230,6 +230,7 @@ def sort_kconfig_via_tool(file, check:)
     warn stderr unless stderr.empty?
     return false
   end
+
   return true if sorted_output == original
 
   puts "would sort: #{file}"
