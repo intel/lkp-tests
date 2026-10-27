@@ -312,29 +312,31 @@ module THP
   PR_SET_THP_DISABLE = 41
   PR_GET_THP_DISABLE = 42
 
-  def self.__prctl
-    libc = Fiddle.dlopen(nil)
-    # Import the prctl function
-    Fiddle::Function.new(
-      libc['prctl'],
-      [Fiddle::TYPE_INT, Fiddle::TYPE_LONG, Fiddle::TYPE_LONG, Fiddle::TYPE_LONG, Fiddle::TYPE_LONG],
-      Fiddle::TYPE_INT
-    )
-  end
+  class << self
+    def __prctl
+      libc = Fiddle.dlopen(nil)
+      # Import the prctl function
+      Fiddle::Function.new(
+        libc['prctl'],
+        [Fiddle::TYPE_INT, Fiddle::TYPE_LONG, Fiddle::TYPE_LONG, Fiddle::TYPE_LONG, Fiddle::TYPE_LONG],
+        Fiddle::TYPE_INT
+      )
+    end
 
-  def self.prctl
-    @prctl ||= __prctl
-  end
+    def prctl
+      @prctl ||= __prctl
+    end
 
-  def self.disable
-    thp_disable = prctl.call PR_GET_THP_DISABLE, 0, 0, 0, 0
-    return 0 if thp_disable == -1
+    def disable
+      thp_disable = prctl.call PR_GET_THP_DISABLE, 0, 0, 0, 0
+      return 0 if thp_disable == -1
 
-    thp_disable
-  end
+      thp_disable
+    end
 
-  def self.disable=(disable)
-    prctl.call PR_SET_THP_DISABLE, disable, 0, 0, 0
+    def disable=(disable)
+      prctl.call PR_SET_THP_DISABLE, disable, 0, 0, 0
+    end
   end
 end
 

@@ -41,20 +41,6 @@ class SymbolSize
     @compiler = compiler || DEFAULT_COMPILER
   end
 
-  def self.readable_symbol_name(symbol)
-    if SYMBOL_NAME_MAP.include? symbol
-      SYMBOL_NAME_MAP[symbol]
-    elsif symbol =~ /^nm\.(.)\.(.*)$/
-      if $1 == 't' || $1 == 'T'
-        "#{$2}()"
-      else
-        $2
-      end
-    else
-      symbol.sub(/^vmlinux\.|built-in\.(a|o)$/, '')
-    end
-  end
-
   def diff_commits(commits)
     @commits = commits
     @diff = {}
@@ -274,5 +260,21 @@ class SymbolSize
     show_dense_changes
     sort_sparse_changes
     show_sparse_changes
+  end
+
+  class << self
+    def readable_symbol_name(symbol)
+      if SYMBOL_NAME_MAP.include? symbol
+        SYMBOL_NAME_MAP[symbol]
+      elsif symbol =~ /^nm\.(.)\.(.*)$/
+        if $1 == 't' || $1 == 'T'
+          "#{$2}()"
+        else
+          $2
+        end
+      else
+        symbol.sub(/^vmlinux\.|built-in\.(a|o)$/, '')
+      end
+    end
   end
 end

@@ -719,538 +719,540 @@ module Compare
     end
   end
 
-  ## Stat load/store functions
+  class << self
+    ## Stat load/store functions
 
-  def self.stats_to_data(stats)
-    stats.map do |stat|
-      ns = stat.clone
-      ns.delete GROUP
-      ns
-    end
-  end
-
-  def self.stats_from_data(stats, group)
-    stats.each { |stat| stat[GROUP] = group }
-  end
-
-  ## Stat Calculation Functions
-
-  def self.calc_failure_fail(stat)
-    return unless stat[FAILURE]
-
-    stat[FAILS] = stat[VALUES].map do |v|
-      v ? v.sum : 0
-    end
-  end
-
-  def self.calc_failure_change(stat)
-    return unless stat[FAILURE]
-
-    fs = stat[FAILS]
-    runs = stat[RUNS]
-    reproduce0 = fs[0].to_f / runs[0]
-    stat[CHANGES] = fs.drop(1).each_with_index.map do |f, i|
-      100 * ((f.to_f / runs[i]) - reproduce0)
-    end
-  end
-
-  def self.calc_avg_stddev(stat)
-    return if stat[FAILURE]
-
-    vs = stat[VALUES]
-    stat[AVGS] = vs.map { |v| v && !v.empty? ? v.average : 0 }
-    stat[STDDEVS] = vs.map { |v| v && v.many? ? v.standard_deviation : -1 }
-  end
-
-  def self.calc_min_max(stat)
-    return if stat[FAILURE]
-
-    vs = stat[VALUES]
-    stat[MIN] = vs.map { |v| v && !v.empty? ? v.min : 0 }
-    stat[MAX] = vs.map { |v| v && !v.empty? ? v.max : 0 }
-  end
-
-  def self.use_absolute_changes?(key)
-    STAT_ABSOLUTE_CHANGES.any? { |p| key =~ p }
-  end
-
-  def self.calc_perf_change(stat)
-    return if stat[FAILURE]
-
-    key = stat[STAT_KEY]
-    avgs = stat[AVGS]
-    avg0 = avgs[0]
-    if use_absolute_changes? key
-      stat[CHANGES] = avgs.drop(1).map do |avg|
-        avg - avg0
-      end
-      stat[ABS_CHANGES] = true
-    else
-      # To avoid divide 0 problem
-      avg0 = 1e-100 if avg0.zero?
-      stat[CHANGES] = avgs.drop(1).map do |avg|
-        100.0 * (avg - avg0) / avg0
-      end
-    end
-  end
-
-  def self.calc_stat_change(stat)
-    calc_failure_fail stat
-    calc_failure_change stat
-    calc_avg_stddev stat
-    calc_min_max stat
-    calc_perf_change stat
-  end
-
-  ## Compare result renderer
-
-  def self.sort_group(compare_result)
-    compare_result.sort_by! { |gd| -gd.score }
-  end
-
-  def self.stat_sort_key(key, base)
-    number = STAT_SORT_KEY_NUMBER[base]
-    if number
-      key.split('.')[0, number].join '.'
-    else
-      key
-    end
-  end
-
-  def self.sort_stats(stat_enum)
-    stats = stat_enum.to_a
-    stat_base_map = {}
-    stats.each do |stat|
-      base = stat_key_base stat[STAT_KEY]
-      stat[STAT_BASE] = base
-      stat_base_map[base] ||= stat[FAILURE] ? -10_000 : 0
-      stat_base_map[base] += 1
-    end
-    LKP::Programs.all_tests_set.each do |test|
-      c = stat_base_map[test]
-      stat_base_map[test] = 0 if c&.positive?
-    end
-    stats.sort_by! do |stat|
-      [
-        stat_base_map[stat[STAT_BASE]],
-        stat_sort_key(stat[STAT_KEY], stat[STAT_BASE]),
-        stat[CHANGES]
-      ]
-    end
-    stats.each
-  end
-
-  def self.show_failure_change(stat)
-    return unless stat[FAILURE]
-
-    fails = stat[FAILS]
-    changes = stat[CHANGES]
-    abs_changes = stat[ABS_CHANGES]
-    runs = stat[RUNS]
-    fails.each_with_index do |f, i|
-      unless i.zero?
-        if abs_changes
-          printf "%#{REL_WIDTH}.0f  ", changes[i - 1]
-        else
-          printf "%#{REL_WIDTH}.0f%% ", changes[i - 1]
-        end
-      end
-      if f.zero?
-        printf "%#{ABS_WIDTH + 1}s", ' '
-      else
-        printf "%#{ABS_WIDTH + 1}d", f
-      end
-      printf ":%-#{ERR_WIDTH - 2}d", runs[i]
-    end
-  end
-
-  def self.show_perf_change(stat)
-    return if stat[FAILURE]
-
-    avgs = stat[AVGS]
-    stddevs = stat[STDDEVS]
-    changes = stat[CHANGES]
-    abs_changes = stat[ABS_CHANGES]
-    avgs.each_with_index do |avg, i|
-      unless i.zero?
-        p = changes[i - 1]
-        fmt = p.abs < 100_000 ? '.1f' : '.2g'
-        if abs_changes
-          printf "%+#{REL_WIDTH}#{fmt}  ", p
-        else
-          printf "%+#{REL_WIDTH}#{fmt}%% ", p
-        end
-      end
-      fmt = if avg.abs < 1000
-              '.2f'
-            elsif avg.abs > 100_000_000
-              '.4g'
-            else
-              'd'
-            end
-      printf "%#{ABS_WIDTH}#{fmt}", avg
-      stddev = stddevs[i]
-      stddev = 100 * stddev / avg if avg != 0
-      if stddev > 2
-        printf " ±%#{ERR_WIDTH - 3}d%%", stddev
-      else
-        printf ' ' * ERR_WIDTH
-      end
-    end
-  end
-
-  def self.show_stat(stat)
-    printf "  %s\n", stat[STAT_KEY]
-  end
-
-  def self.axes_format(axes)
-    naxes = {}
-    axes.each do |k, v|
-      nk, nv = axis_format k, v
-      naxes[nk] = nv
-    end
-    naxes
-  end
-
-  def self.show_group_header(group)
-    common_axes = axes_format group.axes
-    compare_axeses = group.compare_axeses.map do |axes|
-      axes_format axes
-    end
-    puts '========================================================================================='
-    if common_axes.empty?
-      group.mresult_roots.each do |rt|
-        printf "%s:\n", rt.axes.keys.join('/')
-        printf "  %s\n\n", rt.axes.values.join('/')
-      end
-    else
-      printf "%s:\n", common_axes.keys.join('/')
-      printf "  %s\n\n", common_axes.values.join('/')
-    end
-    printf "%s: \n", compare_axeses[0].keys.join('/')
-    compare_axeses.each do |compare_axes|
-      printf "  %s\n", compare_axes.values.join('/')
-    end
-    puts
-    first_width = ABS_WIDTH + ERR_WIDTH
-    width = first_width + REL_WIDTH + 1
-    printf "%#{first_width}s ", compare_axeses[0].values.join('/')[0...first_width]
-    compare_axeses.drop(1).each do |compare_axes|
-      printf "%#{width}s ", compare_axes.values.join('/')[0...width]
-    end
-    puts
-    printf "#{'-' * first_width} "
-    compare_axeses.drop(1).size.times do
-      printf "#{'-' * width} "
-    end
-    puts
-  end
-
-  def self.compact_show_group_header(group)
-    common_axes = group.axes
-    puts common_axes.map { |k, v| "#{k}=#{v}" }.join('/')
-  end
-
-  def self.show_perf_header(n = 1)
-    # (ABS_WIDTH + ERR_WIDTH)   (2 + REL_WIDTH + ABS_WIDTH + ERR_WIDTH)
-    #      |<-------------->|   |<--------------------------->|
-    printf "         %%stddev#{'     %%change         %%stddev' * n}\n"
-    printf "             \\  #{'        |                \  ' * n}\n"
-  end
-
-  def self.show_failure_header(n = 1)
-    printf "       fail:runs#{'  %%reproduction    fail:runs' * n}\n"
-    printf "           |    #{'         |             |    ' * n}\n"
-  end
-
-  def self.show_group(group, stat_enum)
-    compact_show = group.comparer.compact_show
-
-    failure, perf = stat_enum.partition { |stat| stat[FAILURE] }
-
-    return if failure.empty? && perf.empty? && !group.comparer.show_empty_group
-
-    if compact_show
-      compact_show_group_header group
-    else
-      show_group_header group
-    end
-    nr_header = group.mresult_roots.size - 1
-
-    unless failure.empty?
-      show_failure_header(nr_header) unless compact_show
-      failure.each do |stat|
-        show_failure_change stat
-        show_stat stat
+    def stats_to_data(stats)
+      stats.map do |stat|
+        ns = stat.clone
+        ns.delete GROUP
+        ns
       end
     end
 
-    unless perf.empty?
-      show_perf_header(nr_header) unless compact_show
-      perf.each do |stat|
-        show_perf_change stat
-        show_stat stat
+    def stats_from_data(stats, group)
+      stats.each { |stat| stat[GROUP] = group }
+    end
+
+    ## Stat Calculation Functions
+
+    def calc_failure_fail(stat)
+      return unless stat[FAILURE]
+
+      stat[FAILS] = stat[VALUES].map do |v|
+        v ? v.sum : 0
       end
     end
 
-    puts
-  end
+    def calc_failure_change(stat)
+      return unless stat[FAILURE]
 
-  def self.show_by_group(compare_result)
-    compare_result.each do |gd|
-      show_group gd.group, gd.stat_enum
+      fs = stat[FAILS]
+      runs = stat[RUNS]
+      reproduce0 = fs[0].to_f / runs[0]
+      stat[CHANGES] = fs.drop(1).each_with_index.map do |f, i|
+        100 * ((f.to_f / runs[i]) - reproduce0)
+      end
     end
-  end
 
-  def self.group_by_stat(stat_enum)
-    stat_map = {}
-    stat_enum.each do |stat|
+    def calc_avg_stddev(stat)
+      return if stat[FAILURE]
+
+      vs = stat[VALUES]
+      stat[AVGS] = vs.map { |v| v && !v.empty? ? v.average : 0 }
+      stat[STDDEVS] = vs.map { |v| v && v.many? ? v.standard_deviation : -1 }
+    end
+
+    def calc_min_max(stat)
+      return if stat[FAILURE]
+
+      vs = stat[VALUES]
+      stat[MIN] = vs.map { |v| v && !v.empty? ? v.min : 0 }
+      stat[MAX] = vs.map { |v| v && !v.empty? ? v.max : 0 }
+    end
+
+    def use_absolute_changes?(key)
+      STAT_ABSOLUTE_CHANGES.any? { |p| key =~ p }
+    end
+
+    def calc_perf_change(stat)
+      return if stat[FAILURE]
+
       key = stat[STAT_KEY]
-      stat_map[key] ||= []
-      stat_map[key] << stat
+      avgs = stat[AVGS]
+      avg0 = avgs[0]
+      if use_absolute_changes? key
+        stat[CHANGES] = avgs.drop(1).map do |avg|
+          avg - avg0
+        end
+        stat[ABS_CHANGES] = true
+      else
+        # To avoid divide 0 problem
+        avg0 = 1e-100 if avg0.zero?
+        stat[CHANGES] = avgs.drop(1).map do |avg|
+          100.0 * (avg - avg0) / avg0
+        end
+      end
     end
-    stat_map
-  end
 
-  def self.show_by_stats(compare_result)
-    stat_enums = compare_result.map do |d|
-      sort_stats d.stat_enum
+    def calc_stat_change(stat)
+      calc_failure_fail stat
+      calc_failure_change stat
+      calc_avg_stddev stat
+      calc_min_max stat
+      calc_perf_change stat
     end
-    stat_enum = EnumeratorCollection.new(*stat_enums)
-    stat_map = group_by_stat(stat_enum)
-    stat_map.each do |stat_key, stats|
-      puts "#{stat_key}:"
+
+    ## Compare result renderer
+
+    def sort_group(compare_result)
+      compare_result.sort_by! { |gd| -gd.score }
+    end
+
+    def stat_sort_key(key, base)
+      number = STAT_SORT_KEY_NUMBER[base]
+      if number
+        key.split('.')[0, number].join '.'
+      else
+        key
+      end
+    end
+
+    def sort_stats(stat_enum)
+      stats = stat_enum.to_a
+      stat_base_map = {}
       stats.each do |stat|
-        if stat[FAILURE]
-          show_failure_change stat
+        base = stat_key_base stat[STAT_KEY]
+        stat[STAT_BASE] = base
+        stat_base_map[base] ||= stat[FAILURE] ? -10_000 : 0
+        stat_base_map[base] += 1
+      end
+      LKP::Programs.all_tests_set.each do |test|
+        c = stat_base_map[test]
+        stat_base_map[test] = 0 if c&.positive?
+      end
+      stats.sort_by! do |stat|
+        [
+          stat_base_map[stat[STAT_BASE]],
+          stat_sort_key(stat[STAT_KEY], stat[STAT_BASE]),
+          stat[CHANGES]
+        ]
+      end
+      stats.each
+    end
+
+    def show_failure_change(stat)
+      return unless stat[FAILURE]
+
+      fails = stat[FAILS]
+      changes = stat[CHANGES]
+      abs_changes = stat[ABS_CHANGES]
+      runs = stat[RUNS]
+      fails.each_with_index do |f, i|
+        unless i.zero?
+          if abs_changes
+            printf "%#{REL_WIDTH}.0f  ", changes[i - 1]
+          else
+            printf "%#{REL_WIDTH}.0f%% ", changes[i - 1]
+          end
+        end
+        if f.zero?
+          printf "%#{ABS_WIDTH + 1}s", ' '
         else
+          printf "%#{ABS_WIDTH + 1}d", f
+        end
+        printf ":%-#{ERR_WIDTH - 2}d", runs[i]
+      end
+    end
+
+    def show_perf_change(stat)
+      return if stat[FAILURE]
+
+      avgs = stat[AVGS]
+      stddevs = stat[STDDEVS]
+      changes = stat[CHANGES]
+      abs_changes = stat[ABS_CHANGES]
+      avgs.each_with_index do |avg, i|
+        unless i.zero?
+          p = changes[i - 1]
+          fmt = p.abs < 100_000 ? '.1f' : '.2g'
+          if abs_changes
+            printf "%+#{REL_WIDTH}#{fmt}  ", p
+          else
+            printf "%+#{REL_WIDTH}#{fmt}%% ", p
+          end
+        end
+        fmt = if avg.abs < 1000
+                '.2f'
+              elsif avg.abs > 100_000_000
+                '.4g'
+              else
+                'd'
+              end
+        printf "%#{ABS_WIDTH}#{fmt}", avg
+        stddev = stddevs[i]
+        stddev = 100 * stddev / avg if avg != 0
+        if stddev > 2
+          printf " ±%#{ERR_WIDTH - 3}d%%", stddev
+        else
+          printf ' ' * ERR_WIDTH
+        end
+      end
+    end
+
+    def show_stat(stat)
+      printf "  %s\n", stat[STAT_KEY]
+    end
+
+    def axes_format(axes)
+      naxes = {}
+      axes.each do |k, v|
+        nk, nv = axis_format k, v
+        naxes[nk] = nv
+      end
+      naxes
+    end
+
+    def show_group_header(group)
+      common_axes = axes_format group.axes
+      compare_axeses = group.compare_axeses.map do |axes|
+        axes_format axes
+      end
+      puts '========================================================================================='
+      if common_axes.empty?
+        group.mresult_roots.each do |rt|
+          printf "%s:\n", rt.axes.keys.join('/')
+          printf "  %s\n\n", rt.axes.values.join('/')
+        end
+      else
+        printf "%s:\n", common_axes.keys.join('/')
+        printf "  %s\n\n", common_axes.values.join('/')
+      end
+      printf "%s: \n", compare_axeses[0].keys.join('/')
+      compare_axeses.each do |compare_axes|
+        printf "  %s\n", compare_axes.values.join('/')
+      end
+      puts
+      first_width = ABS_WIDTH + ERR_WIDTH
+      width = first_width + REL_WIDTH + 1
+      printf "%#{first_width}s ", compare_axeses[0].values.join('/')[0...first_width]
+      compare_axeses.drop(1).each do |compare_axes|
+        printf "%#{width}s ", compare_axes.values.join('/')[0...width]
+      end
+      puts
+      printf "#{'-' * first_width} "
+      compare_axeses.drop(1).size.times do
+        printf "#{'-' * width} "
+      end
+      puts
+    end
+
+    def compact_show_group_header(group)
+      common_axes = group.axes
+      puts common_axes.map { |k, v| "#{k}=#{v}" }.join('/')
+    end
+
+    def show_perf_header(n = 1)
+      # (ABS_WIDTH + ERR_WIDTH)   (2 + REL_WIDTH + ABS_WIDTH + ERR_WIDTH)
+      #      |<-------------->|   |<--------------------------->|
+      printf "         %%stddev#{'     %%change         %%stddev' * n}\n"
+      printf "             \\  #{'        |                \  ' * n}\n"
+    end
+
+    def show_failure_header(n = 1)
+      printf "       fail:runs#{'  %%reproduction    fail:runs' * n}\n"
+      printf "           |    #{'         |             |    ' * n}\n"
+    end
+
+    def show_group(group, stat_enum)
+      compact_show = group.comparer.compact_show
+
+      failure, perf = stat_enum.partition { |stat| stat[FAILURE] }
+
+      return if failure.empty? && perf.empty? && !group.comparer.show_empty_group
+
+      if compact_show
+        compact_show_group_header group
+      else
+        show_group_header group
+      end
+      nr_header = group.mresult_roots.size - 1
+
+      unless failure.empty?
+        show_failure_header(nr_header) unless compact_show
+        failure.each do |stat|
+          show_failure_change stat
+          show_stat stat
+        end
+      end
+
+      unless perf.empty?
+        show_perf_header(nr_header) unless compact_show
+        perf.each do |stat|
           show_perf_change stat
+          show_stat stat
         end
-        printf "  %s\n", stat[GROUP].axes.values.join('/')
+      end
+
+      puts
+    end
+
+    def show_by_group(compare_result)
+      compare_result.each do |gd|
+        show_group gd.group, gd.stat_enum
       end
     end
-  end
 
-  ## Helper functions
-
-  def self.commits_comparer(commits, params = nil)
-    git = axis_key_git COMMIT_AXIS_KEY
-    commits = git.sort_commits commits
-    _result_roots = commits.map do |c|
-      MResultRootCollection.new(COMMIT_AXIS_KEY => c.to_s).to_a
-    end.flatten
-    compare_axis_keys = [COMMIT_AXIS_KEY]
-    comparer = Comparer.new
-    comparer.set_mresult_roots(_result_roots)
-            .set_sort_mresult_roots(false)
-            .set_compare_axis_keys(compare_axis_keys)
-            .apply_params(params)
-  end
-
-  def self.compare_commits(commits, params = nil)
-    comparer = commits_comparer commits, params
-    comparer.compare
-  end
-
-  def self.ncommits_comparer(commits, params = nil)
-    git = axis_key_git COMMIT_AXIS_KEY
-    commits = git.sort_commits commits
-    _rts = commits.map do |c|
-      NMResultRootCollection.new(COMMIT_AXIS_KEY => c.to_s).to_a
-    end.flatten
-    compare_axis_keys = [COMMIT_AXIS_KEY]
-    comparer = Comparer.new
-    comparer.set_mresult_roots(_rts)
-            .set_sort_mresult_roots(false)
-            .set_compare_axis_keys(compare_axis_keys)
-            .apply_params(params)
-  end
-
-  def self.ncompare_commits(commits, params = nil)
-    comparer = ncommits_comparer commits, params
-    comparer.compare
-  end
-
-  def self.perf_comparer(commits, strict: false)
-    ignored_testcases = Set.new %w[xfstests pts]
-    git = axis_key_git COMMIT_AXIS_KEY
-    commits = git.sort_commits commits
-    _rts = commits.map do |c|
-      DataStore::Collection.new(MResultRootTableSet.instance.linux_perf_table, 'commit' => c.to_s).to_a
-    end.flatten
-    _rts.select! do |_rt|
-      axes = _rt.axes
-      testcase = axes[TESTCASE_AXIS_KEY]
-      next false if ignored_testcases.member?(testcase)
-
-      tbox = axes[TBOX_GROUP_AXIS_KEY]
-      next false if tbox.start_with? 'vm-'
-
-      true
+    def group_by_stat(stat_enum)
+      stat_map = {}
+      stat_enum.each do |stat|
+        key = stat[STAT_KEY]
+        stat_map[key] ||= []
+        stat_map[key] << stat
+      end
+      stat_map
     end
-    compare_axis_keys = [COMMIT_AXIS_KEY]
-    comparer = Comparer.new
-    comparer.set_mresult_roots(_rts)
-            .set_sort_mresult_roots(false)
-            .set_compare_axis_keys(compare_axis_keys)
-            .set_sort_by_group(true)
-            .set_compact_show(true)
-    if strict
-      comparer.set_filter_kpi_stat_strict_keys(true)
-    else
-      comparer.set_filter_kpi_stat_keys(true)
+
+    def show_by_stats(compare_result)
+      stat_enums = compare_result.map do |d|
+        sort_stats d.stat_enum
+      end
+      stat_enum = EnumeratorCollection.new(*stat_enums)
+      stat_map = group_by_stat(stat_enum)
+      stat_map.each do |stat_key, stats|
+        puts "#{stat_key}:"
+        stats.each do |stat|
+          if stat[FAILURE]
+            show_failure_change stat
+          else
+            show_perf_change stat
+          end
+          printf "  %s\n", stat[GROUP].axes.values.join('/')
+        end
+      end
     end
-  end
 
-  def self.perf_compare(commits)
-    comparer = perf_comparer commits
-    comparer.compare
-  end
+    ## Helper functions
 
-  def self.parse_argv(argv)
-    options = {
-      compare_axis_keys: [COMMIT_AXIS_KEY]
-    }
-    msearch_axes = []
-    job_dirs = []
-    opt_parser = OptionParser.new do |opts|
-      opts.banner = 'Usage: ncompare [options] <commit>...
+    def commits_comparer(commits, params = nil)
+      git = axis_key_git COMMIT_AXIS_KEY
+      commits = git.sort_commits commits
+      _result_roots = commits.map do |c|
+        MResultRootCollection.new(COMMIT_AXIS_KEY => c.to_s).to_a
+      end.flatten
+      compare_axis_keys = [COMMIT_AXIS_KEY]
+      comparer = Comparer.new
+      comparer.set_mresult_roots(_result_roots)
+              .set_sort_mresult_roots(false)
+              .set_compare_axis_keys(compare_axis_keys)
+              .apply_params(params)
+    end
+
+    def compare_commits(commits, params = nil)
+      comparer = commits_comparer commits, params
+      comparer.compare
+    end
+
+    def ncommits_comparer(commits, params = nil)
+      git = axis_key_git COMMIT_AXIS_KEY
+      commits = git.sort_commits commits
+      _rts = commits.map do |c|
+        NMResultRootCollection.new(COMMIT_AXIS_KEY => c.to_s).to_a
+      end.flatten
+      compare_axis_keys = [COMMIT_AXIS_KEY]
+      comparer = Comparer.new
+      comparer.set_mresult_roots(_rts)
+              .set_sort_mresult_roots(false)
+              .set_compare_axis_keys(compare_axis_keys)
+              .apply_params(params)
+    end
+
+    def ncompare_commits(commits, params = nil)
+      comparer = ncommits_comparer commits, params
+      comparer.compare
+    end
+
+    def perf_comparer(commits, strict: false)
+      ignored_testcases = Set.new %w[xfstests pts]
+      git = axis_key_git COMMIT_AXIS_KEY
+      commits = git.sort_commits commits
+      _rts = commits.map do |c|
+        DataStore::Collection.new(MResultRootTableSet.instance.linux_perf_table, 'commit' => c.to_s).to_a
+      end.flatten
+      _rts.select! do |_rt|
+        axes = _rt.axes
+        testcase = axes[TESTCASE_AXIS_KEY]
+        next false if ignored_testcases.member?(testcase)
+
+        tbox = axes[TBOX_GROUP_AXIS_KEY]
+        next false if tbox.start_with? 'vm-'
+
+        true
+      end
+      compare_axis_keys = [COMMIT_AXIS_KEY]
+      comparer = Comparer.new
+      comparer.set_mresult_roots(_rts)
+              .set_sort_mresult_roots(false)
+              .set_compare_axis_keys(compare_axis_keys)
+              .set_sort_by_group(true)
+              .set_compact_show(true)
+      if strict
+        comparer.set_filter_kpi_stat_strict_keys(true)
+      else
+        comparer.set_filter_kpi_stat_keys(true)
+      end
+    end
+
+    def perf_compare(commits)
+      comparer = perf_comparer commits
+      comparer.compare
+    end
+
+    def parse_argv(argv)
+      options = {
+        compare_axis_keys: [COMMIT_AXIS_KEY]
+      }
+      msearch_axes = []
+      job_dirs = []
+      opt_parser = OptionParser.new do |opts|
+        opts.banner = 'Usage: ncompare [options] <commit>...
        ncompare [options] -s <axes> [-s <axes>] [-o <axes>]'
-      opts.separator ''
-      opts.separator 'options:'
+        opts.separator ''
+        opts.separator 'options:'
 
-      opts.on('-c <compare_axis_keys>',
-              '--compare-axis-keys <compare_axis_keys>',
-              'Compare Axis keys') do |compare_axis_keys|
-        options[:compare_axis_keys] = compare_axis_keys.split(',')
-      end
+        opts.on('-c <compare_axis_keys>',
+                '--compare-axis-keys <compare_axis_keys>',
+                'Compare Axis keys') do |compare_axis_keys|
+          options[:compare_axis_keys] = compare_axis_keys.split(',')
+        end
 
-      opts.on('-s <search-axes>', '--search <search-axes>',
-              'Search Axes') do |search_axes|
-        msearch_axes << DataStore::Layout.axes_from_string(search_axes)
-      end
+        opts.on('-s <search-axes>', '--search <search-axes>',
+                'Search Axes') do |search_axes|
+          msearch_axes << DataStore::Layout.axes_from_string(search_axes)
+        end
 
-      opts.on('-o <search-axes>', '--override-search <search-axes>',
-              'Search Axes') do |search_axes|
-        search_axes = DataStore::Layout.axes_from_string(search_axes)
-        options[:compare_different_rts] = true if search_axes.many?
-        prev_axes = msearch_axes[-1] || {}
-        msearch_axes << prev_axes.merge(search_axes)
-      end
+        opts.on('-o <search-axes>', '--override-search <search-axes>',
+                'Search Axes') do |search_axes|
+          search_axes = DataStore::Layout.axes_from_string(search_axes)
+          options[:compare_different_rts] = true if search_axes.many?
+          prev_axes = msearch_axes[-1] || {}
+          msearch_axes << prev_axes.merge(search_axes)
+        end
 
-      opts.on('-j <job dir>', '--job-dir <job dir>', 'Job Directory') do |jd|
-        job_dirs << jd
-      end
+        opts.on('-j <job dir>', '--job-dir <job dir>', 'Job Directory') do |jd|
+          job_dirs << jd
+        end
 
-      opts.on('-m', '--more', 'more stats as compare result') do
-        options[:more_stats] = true
-      end
+        opts.on('-m', '--more', 'more stats as compare result') do
+          options[:more_stats] = true
+        end
 
-      opts.on('-p <value>', '--perf-profile-threshold=<value>', 'perf-profile compare threshold') do |val|
-        options[:perf_profile_threshold] = val.to_f
-      end
+        opts.on('-p <value>', '--perf-profile-threshold=<value>', 'perf-profile compare threshold') do |val|
+          options[:perf_profile_threshold] = val.to_f
+        end
 
-      opts.on('-a', '--all', 'compare all stats') do
-        options[:use_all_stat_keys] = true
-      end
+        opts.on('-a', '--all', 'compare all stats') do
+          options[:use_all_stat_keys] = true
+        end
 
-      opts.on('-k', '--kpi', 'compare kpi stats only') do
-        options[:filter_kpi_stat_keys] = true
-      end
+        opts.on('-k', '--kpi', 'compare kpi stats only') do
+          options[:filter_kpi_stat_keys] = true
+        end
 
-      opts.on_tail('-h', '--help', 'Show this message') do
-        puts opts
-        return nil
-      end
-    end
-    argv = ['-h'] if argv.empty?
-    argv = opt_parser.parse(argv)
-
-    if job_dirs.empty?
-      if msearch_axes.empty?
-        msearch_axes = argv.map do |c|
-          { COMMIT_AXIS_KEY => c.to_s }
+        opts.on_tail('-h', '--help', 'Show this message') do
+          puts opts
+          return nil
         end
       end
-      _rts = msearch_axes.map do |axes|
-        axes = axes_gcommit axes
-        NMResultRootCollection.new(axes).to_a
-      end.flatten
-    else
-      job_name = '*.yaml'
-      if job_dirs.many?
-        options[:compare_different_rts] = true
-        job_name = 'job.yaml'
-      end
-      _rts = job_dirs.map do |job_dir|
-        each_job_in_dir(job_dir, job_name).map do |job|
-          MResultRootTableSet.instance.open_node job.axes
+      argv = ['-h'] if argv.empty?
+      argv = opt_parser.parse(argv)
+
+      if job_dirs.empty?
+        if msearch_axes.empty?
+          msearch_axes = argv.map do |c|
+            { COMMIT_AXIS_KEY => c.to_s }
+          end
         end
-      end.flatten
-      _rts.select!(&:exist?)
+        _rts = msearch_axes.map do |axes|
+          axes = axes_gcommit axes
+          NMResultRootCollection.new(axes).to_a
+        end.flatten
+      else
+        job_name = '*.yaml'
+        if job_dirs.many?
+          options[:compare_different_rts] = true
+          job_name = 'job.yaml'
+        end
+        _rts = job_dirs.map do |job_dir|
+          each_job_in_dir(job_dir, job_name).map do |job|
+            MResultRootTableSet.instance.open_node job.axes
+          end
+        end.flatten
+        _rts.select!(&:exist?)
 
-      if _rts.uniq.size == 1
-        path = _rts.first.mresult_root_path
-        options[:compare_runs] = job_dirs.filter_map do |job_dir|
-          dir = job_dir.sub(/\/$/, '')
-          "#{path}/#{dir.split('/').last}" == File.realpath(dir) ? dir.split('/').last : nil
+        if _rts.uniq.size == 1
+          path = _rts.first.mresult_root_path
+          options[:compare_runs] = job_dirs.filter_map do |job_dir|
+            dir = job_dir.sub(/\/$/, '')
+            "#{path}/#{dir.split('/').last}" == File.realpath(dir) ? dir.split('/').last : nil
+          end
         end
       end
+      options[:mresult_roots] = _rts
+      options
     end
-    options[:mresult_roots] = _rts
-    options
-  end
 
-  def self.compare(argv)
-    options = parse_argv argv
-    return unless options
+    def compare(argv)
+      options = parse_argv argv
+      return unless options
 
-    comparer = Comparer.new options
-    comparer.compare
-  end
-
-  ## Test functions
-
-  def self.test_compare_commits
-    commits = %w[f5c0a122800c301eecef93275b0c5d58bb4c15d9 3a8b36f378060d20062a0918e99fae39ff077bf0]
-    comparer = commits_comparer commits
-    comparer.set_compare_axis_keys([COMMIT_AXIS_KEY, 'rwmode'])
-            .set_use_all_stats(false)
-            .set_group_by_stat(false)
-
-    pager do
+      comparer = Comparer.new options
       comparer.compare
     end
-  end
 
-  def self.test_incomplete_run
-    _rt = "#{RESULT_ROOT_DIR}/lkp-sb02/sysbench-fileio/performance-600s-100%-1HDD-ext4-64G-1024f-seqrd-sync/debian-x86_64-2015-02-07.cgz/x86_64-rhel/"
-    _rts = %w[9eccca0843205f87c00404b663188b88eb248051 06e5801b8cb3fc057d88cb4dc03c0b64b2744cda]
-           .map { |c| MResultRoot.new(_rt + c) }
-    _rts.each do |_rt|
-      puts _rt.runs
-    end
-    comparer = Comparer.new
-    comparer.set_mresult_roots(_rts)
-            .set_compare_axis_keys([COMMIT_AXIS_KEY])
-            .set_use_all_stats(false)
-    page do
-      comparer.compare
-    end
-  end
+    ## Test functions
 
-  def self.test_compare_aim7
-    _result_roots = MResultRootCollection.new(
-      COMMIT_AXIS_KEY => '39a8804455fb23f09157341d3ba7db6d7ae6ee76',
-      'tbox_group' => 'grantley',
-      'test' => 'ram_copy'
-    ).to_a
-    compare_axis_keys = ['load']
-    comparer = Comparer.new
-    comparer.set_mresult_roots(_result_roots)
-            .set_compare_axis_keys(compare_axis_keys)
-    pager do
-      comparer.compare
+    def test_compare_commits
+      commits = %w[f5c0a122800c301eecef93275b0c5d58bb4c15d9 3a8b36f378060d20062a0918e99fae39ff077bf0]
+      comparer = commits_comparer commits
+      comparer.set_compare_axis_keys([COMMIT_AXIS_KEY, 'rwmode'])
+              .set_use_all_stats(false)
+              .set_group_by_stat(false)
+
+      pager do
+        comparer.compare
+      end
+    end
+
+    def test_incomplete_run
+      _rt = "#{RESULT_ROOT_DIR}/lkp-sb02/sysbench-fileio/performance-600s-100%-1HDD-ext4-64G-1024f-seqrd-sync/debian-x86_64-2015-02-07.cgz/x86_64-rhel/"
+      _rts = %w[9eccca0843205f87c00404b663188b88eb248051 06e5801b8cb3fc057d88cb4dc03c0b64b2744cda]
+             .map { |c| MResultRoot.new(_rt + c) }
+      _rts.each do |_rt|
+        puts _rt.runs
+      end
+      comparer = Comparer.new
+      comparer.set_mresult_roots(_rts)
+              .set_compare_axis_keys([COMMIT_AXIS_KEY])
+              .set_use_all_stats(false)
+      page do
+        comparer.compare
+      end
+    end
+
+    def test_compare_aim7
+      _result_roots = MResultRootCollection.new(
+        COMMIT_AXIS_KEY => '39a8804455fb23f09157341d3ba7db6d7ae6ee76',
+        'tbox_group' => 'grantley',
+        'test' => 'ram_copy'
+      ).to_a
+      compare_axis_keys = ['load']
+      comparer = Comparer.new
+      comparer.set_mresult_roots(_result_roots)
+              .set_compare_axis_keys(compare_axis_keys)
+      pager do
+        comparer.compare
+      end
     end
   end
 end

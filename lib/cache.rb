@@ -3,8 +3,10 @@ LKP_SRC ||= ENV['LKP_SRC'] || File.dirname(__dir__)
 require 'ostruct'
 
 module Cacheable
-  def self.included(mod)
-    class << mod; include ClassMethods; end
+  class << self
+    def included(mod)
+      class << mod; include ClassMethods; end
+    end
   end
 
   module ClassMethods

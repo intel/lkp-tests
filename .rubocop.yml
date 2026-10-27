@@ -58,6 +58,7 @@ Metrics/BlockLength:
 Metrics/ClassLength:
   Max: 250
   Exclude:
+    - lib/compare.rb
     - lib/job.rb
     - sbin/compare
 

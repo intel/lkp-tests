@@ -10,14 +10,6 @@ require "#{LKP_SRC}/lib/yaml"
 module DataStore
   CREATE_TIME = 'create_time'.freeze
 
-  def self.normalize_axes(axes)
-    naxes = {}
-    axes.each do |k, v|
-      naxes[k.to_s] = v.to_s
-    end
-    naxes
-  end
-
   class Map
     NAME = :name
     AXIS_KEYS = :axis_keys
@@ -843,45 +835,55 @@ module DataStore
     end
   end
 
-  def self.test
-    tbl_path = File.join(Dir.home, 'tbl1')
-    FileUtils.rm_rf tbl_path
-    layout = Layout.create_new tbl_path
-    layout.add_map(Map::NAME => 'default',
-                   Map::AXIS_KEYS => ['a', 'b', Map::ALL_OTHERS_KEY],
-                   Map::SUPPRESS_LAST => true)
-    layout.add_map(Map::NAME => 'c',
-                   Map::AXIS_KEYS => ['c'])
-    layout.save
-    layout.add_index DateIndex
-    layout.add_index(AxisIndex, 'a') do |index|
-      index.set_axis_keys ['a']
-    end
-    tbl = Table.open tbl_path
-    %w[
-      1c163f4c7b3f621efff9b28a47abb36f7378d783
-      e93c9c99a629c61837d5a7fc2120cd2b6c70dbdd
-      0ecfebd2b52404ae0c54a878c872bb93363ada36
-      4d856f72c10ecb060868ed10ff1b1453943fc6c8
-    ].each do |a|
-      'h'.upto('k') do |b|
-        n = tbl.new_node('a' => a, 'b' => b, 'c' => 2)
-        m = n.matrix
-        m['s1'] = [1, 2, 3]
-        m['s2'] = [4, a, b]
-        n.save_matrix m
-        n.index
+  class << self
+    def normalize_axes(axes)
+      naxes = {}
+      axes.each do |k, v|
+        naxes[k.to_s] = v.to_s
       end
+      naxes
     end
-    puts 'all nodes:'
-    tbl.collection.each do |n|
-      puts "  node: #{n.axes}: #{n.matrix}"
+
+    def test
+      tbl_path = File.join(Dir.home, 'tbl1')
+      FileUtils.rm_rf tbl_path
+      layout = Layout.create_new tbl_path
+      layout.add_map(Map::NAME => 'default',
+                     Map::AXIS_KEYS => ['a', 'b', Map::ALL_OTHERS_KEY],
+                     Map::SUPPRESS_LAST => true)
+      layout.add_map(Map::NAME => 'c',
+                     Map::AXIS_KEYS => ['c'])
+      layout.save
+      layout.add_index DateIndex
+      layout.add_index(AxisIndex, 'a') do |index|
+        index.set_axis_keys ['a']
+      end
+      tbl = Table.open tbl_path
+      %w[
+        1c163f4c7b3f621efff9b28a47abb36f7378d783
+        e93c9c99a629c61837d5a7fc2120cd2b6c70dbdd
+        0ecfebd2b52404ae0c54a878c872bb93363ada36
+        4d856f72c10ecb060868ed10ff1b1453943fc6c8
+      ].each do |a|
+        'h'.upto('k') do |b|
+          n = tbl.new_node('a' => a, 'b' => b, 'c' => 2)
+          m = n.matrix
+          m['s1'] = [1, 2, 3]
+          m['s2'] = [4, a, b]
+          n.save_matrix m
+          n.index
+        end
+      end
+      puts 'all nodes:'
+      tbl.collection.each do |n|
+        puts "  node: #{n.axes}: #{n.matrix}"
+      end
+      puts "collection: 'b' => 'i'"
+      coll = Collection.new tbl, 'b' => 'i'
+      coll.each_stat do |s|
+        puts "  stat: #{s}"
+      end
+      tbl
     end
-    puts "collection: 'b' => 'i'"
-    coll = Collection.new tbl, 'b' => 'i'
-    coll.each_stat do |s|
-      puts "  stat: #{s}"
-    end
-    tbl
   end
 end
