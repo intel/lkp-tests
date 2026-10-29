@@ -357,6 +357,7 @@ mariadb-server:
 mcelog:
 mesa-utils: mesa-demos
 mpi-default-bin: mpich
+mpi-default-dev: mpich-devel
 msr-tools:
 multipath-tools: device-mapper-multipath
 nbd-client:

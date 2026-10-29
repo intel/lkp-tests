@@ -321,6 +321,7 @@ mariadb-server: mariadb
 mesa-utils: Mesa-demo-x
 mount: util-linux
 mpi-default-bin: openmpi
+mpi-default-dev: openmpi-devel
 mysql-server:
 nbd-client: nbd
 nbd-server: nbd

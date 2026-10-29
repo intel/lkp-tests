@@ -379,6 +379,7 @@ locales: glibc-common
 mesa-utils: mesa-demos
 mount: util-linux
 mpi-default-bin: mpich
+mpi-default-dev: mpich-devel
 multipath-tools: device-mapper-multipath
 mysql-server: mariadb
 nbd-client: nbd
