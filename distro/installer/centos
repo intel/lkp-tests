@@ -27,7 +27,15 @@ fi
 
 if ! rpm -q epel-release >/dev/null; then
 	${package_manager} install -y epel-release
-	${package_manager} makecache
+
+	# EPEL mirrors can lag the metalink and 404 on freshly published
+	# repodata for a while, or throttle, so refetch the metadata a few times.
+	for attempt in 1 2 3; do
+		${package_manager} makecache && break
+		((attempt < 3)) || break
+		${package_manager} clean metadata
+		sleep 60
+	done
 fi
 
 # shellcheck disable=SC2048
