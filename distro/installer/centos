@@ -25,8 +25,22 @@ else
 	package_manager=yum
 fi
 
+# The metalink can pick a throttled mirror or one that lags the published
+# metadata. Set EPEL_MIRROR (e.g. in a local, unversioned etc/distro/centos-mirror)
+# to the base of an EPEL tree laid out as <base>/<major>/Everything/<arch>/ to use it instead.
+use_epel_mirror()
+{
+	local mirror_conf=$LKP_SRC/etc/distro/centos-mirror
+	[[ -f $mirror_conf ]] && . "$mirror_conf"
+
+	[[ -n $EPEL_MIRROR ]] || return 0
+
+	sed -i "/^\[epel\]/,/^\[/{s#^metalink=.*#baseurl=$EPEL_MIRROR/\$releasever_major/Everything/\$basearch/#}" /etc/yum.repos.d/epel.repo
+}
+
 if ! rpm -q epel-release >/dev/null; then
 	${package_manager} install -y epel-release
+	use_epel_mirror
 
 	# EPEL mirrors can lag the metalink and 404 on freshly published
 	# repodata for a while, or throttle, so refetch the metadata a few times.
@@ -36,6 +50,8 @@ if ! rpm -q epel-release >/dev/null; then
 		${package_manager} clean metadata
 		sleep 60
 	done
+else
+	use_epel_mirror
 fi
 
 # shellcheck disable=SC2048
