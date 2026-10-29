@@ -3,25 +3,66 @@ LKP_SRC ||= ENV['LKP_SRC'] || File.dirname(__dir__)
 require 'fileutils'
 
 module LKP
+  # Queries on a directory that a class names with +path+: include it for an
+  # instance per directory, extend it for the class's own directory. It does
+  # not define to_s, so extending a class keeps its own to_s and inspect.
   module Dirable
-    def exist?
-      Dir.exist?(path)
+    # with no names, whether the directory itself exists
+    def exist?(*names)
+      File.exist?(content_path(*names))
     end
 
     def content_path(*names)
       File.join(path, *names)
     end
 
-    def content_size?(*names)
+    # the size of a non-empty entry, nil if it is missing or empty
+    def size?(*names)
       File.size?(content_path(*names))
     end
 
-    def content_exist?(*names)
-      File.exist?(content_path(*names))
+    def directory?(*names)
+      File.directory?(content_path(*names))
     end
 
-    def to_s
-      path
+    def file?(*names)
+      File.file?(content_path(*names))
+    end
+
+    def symlink?(*names)
+      File.symlink?(content_path(*names))
+    end
+
+    # true if the directory has nothing in it; raises Errno::ENOENT if it is gone
+    def empty?(*names)
+      Dir.empty?(content_path(*names))
+    end
+
+    def mtime(*names)
+      File.mtime(content_path(*names))
+    end
+
+    def read(*names)
+      File.read(content_path(*names))
+    end
+
+    def write(name, content)
+      File.write(content_path(name), content)
+    end
+
+    # the names in the directory, none if it does not exist
+    def children
+      Dir.children(path)
+    rescue Errno::ENOENT
+      []
+    end
+
+    # the names of the real subdirectories (symlinks are skipped), only the empty
+    # ones with +empty+; none if the directory does not exist
+    def child_dirs(empty: false)
+      children.select do |name|
+        directory?(name) && !symlink?(name) && (!empty || empty?(name))
+      end
     end
 
     def chmod(mode)
@@ -30,6 +71,18 @@ module LKP
 
     def touch(*names)
       FileUtils.touch(content_path(*names))
+    end
+
+    # create the directory, or the directories +names+ below it, with their parents;
+    # +options+ are those of FileUtils.mkdir_p, e.g. verbose: true
+    def mkdir_p(*names, **options)
+      FileUtils.mkdir_p(content_path(*names), **options)
+    end
+
+    # remove the directory, or the entries +names+ in it, with their content;
+    # +options+ are those of FileUtils.rm_rf, e.g. verbose: true
+    def remove(*names, **options)
+      FileUtils.rm_rf(content_path(*names), **options)
     end
 
     def glob(*patterns)

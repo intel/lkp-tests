@@ -64,7 +64,7 @@ module LKP
 
       @result_path = ResultPath.new
 
-      is_local_run = if content_size?('job.yaml')
+      is_local_run = if size?('job.yaml')
                        job_yaml = YAML.unsafe_load_file content_path('job.yaml')
                        job_yaml['LKP_LOCAL_RUN'] == 1
                      end
@@ -78,7 +78,7 @@ module LKP
     def spec
       return @spec if @spec
 
-      @spec = YAML.unsafe_load_file(content_path('job.yaml')) if content_size?('job.yaml')
+      @spec = YAML.unsafe_load_file(content_path('job.yaml')) if size?('job.yaml')
       @spec ||= {}
     end
 
