@@ -66,6 +66,9 @@ class StatClassifier
       return false if stat.index('.time.')
       return false if stat.index('.timestamp:')
       return false if stat.index('.bootstage:')
+      return false if stat.index('.callbottom:')
+      return false if stat.index('.calltop:')
+      return false if stat.index('.signature_version')
 
       failure_stat?(stat) || pass_stat?(stat) || skip_stat?(stat)
     end

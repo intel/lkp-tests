@@ -15,6 +15,8 @@ Kernel_panic-not_syncing:Fatal_exception_in_interrupt: 1
 message:Kernel_panic-not_syncing:Fatal_exception_in_interrupt: [    0.420007] Kernel panic - not syncing: Fatal exception in interrupt
 pattern:Kernel_panic-not_syncing:Fatal_exception_in_interrupt: Kernel panic - not syncing: Fatal exception in interrupt
 
+signature_version: 1
+
 timestamp:last: 0.420007
 timestamp:general_protection_fault:#[##]: 0.410012
 timestamp:RIP:find_busiest_group: 0.412324

@@ -20,6 +20,8 @@ Kernel_panic-not_syncing:Fatal_exception: 1
 message:Kernel_panic-not_syncing:Fatal_exception: [   17.129242] Kernel panic - not syncing: Fatal exception
 pattern:Kernel_panic-not_syncing:Fatal_exception: Kernel panic - not syncing: Fatal exception
 
+signature_version: 1
+
 timestamp:last: 17.129242
 timestamp:general_protection_fault:#[##]: 17.070650
 timestamp:RIP:init_real_cpu_mask: 17.075591

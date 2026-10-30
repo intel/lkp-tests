@@ -10,6 +10,8 @@ invalid_opcode:#[##]: 1
 message:invalid_opcode:#[##]: [   17.709231] invalid opcode: 0000 [#1] SMP 
 pattern:invalid_opcode:#[##]: invalid opcode:
 
+signature_version: 1
+
 timestamp:last: 17.709231
 timestamp:WARNING:at_kernel/sched/core.c:#__might_sleep(): 17.709231
 timestamp:invalid_opcode:#[##]: 17.709231

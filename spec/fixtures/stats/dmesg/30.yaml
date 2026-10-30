@@ -20,6 +20,8 @@ Kernel_panic-not_syncing:Fatal_exception: 1
 message:Kernel_panic-not_syncing:Fatal_exception: [   40.711101] Kernel panic - not syncing: Fatal exception
 pattern:Kernel_panic-not_syncing:Fatal_exception: Kernel panic - not syncing: Fatal exception
 
+signature_version: 1
+
 timestamp:last: 40.711101
 timestamp:general_protection_fault:#[##]: 40.594570
 timestamp:EIP_is_at_native_flush_tlb_global: 40.600933

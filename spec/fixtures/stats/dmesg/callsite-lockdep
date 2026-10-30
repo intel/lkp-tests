@@ -1,0 +1,112 @@
+[    9.737902][    T1] WARNING: include/linux/cpumask.h:139 at init_real_cpu_mask+0xe8/0x140, CPU#2: swapper/0/1
+[    9.751409][    T1] RIP: 0010:init_real_cpu_mask+0xe8/0x140
+[    9.793384][    T1] Call Trace:
+[    9.795341][    T1]  node_affinity_init+0x9d/0x200
+[    9.800285][    T1]  hfi1_mod_init+0x25/0x2c0
+[    9.801711][    T1]  do_one_initcall+0x44/0x240
+[    9.807178][    T1]  do_initcalls+0x1ba/0x200
+[    9.808603][    T1]  kernel_init_freeable+0x121/0x1c0
+[    9.811799][    T1]  kernel_init+0x20/0x180
+[    9.814777][    T1]  ret_from_fork+0x3c/0x400
+[    9.817709][    T1]  ret_from_fork_asm+0x22/0x80
+[    9.960787][    T1] 8021q: 802.1Q VLAN Support v1.8
+[    9.962595][    T1] sctp: Hash tables configured (bind 32/56)
+[   10.003757][    T1]
+[   10.004570][    T1] ================================
+[   10.006119][    T1] WARNING: inconsistent lock state
+[   10.007660][    T1] 7.3.0-rc1+ #1 Tainted: G        W
+[   10.007660][    T1] --------------------------------
+[   10.007660][    T1] inconsistent {IN-HARDIRQ-W} -> {HARDIRQ-ON-W} usage.
+[   10.007660][    T1] swapper/0/1 [HC0[0]:SC0[0]:HE1:SE1] takes:
+[   10.007660][    T1] ffff888120c7b540 (rds_info_srcu_srcu_usage.lock){?...}-{2:2}, at: touch_wq_lockdep_map+0x54/0xc0
+[   10.007660][    T1] {IN-HARDIRQ-W} state was registered at:
+[   10.007660][    T1]   mark_usage+0x90/0x140
+[   10.007660][    T1]   __lock_acquire+0x42f/0x780
+[   10.007660][    T1]   lock_acquire+0xa7/0x200
+[   10.007660][    T1]   lock_acquire+0xf5/0x140
+[   10.007660][    T1]   _raw_spin_lock_irqsave+0x3f/0x80
+[   10.007660][    T1]   srcu_irq_work+0x22/0xc0
+[   10.007660][    T1]   irq_work_single+0x85/0x100
+[   10.007660][    T1]   irq_work_run_list+0x69/0x80
+[   10.007660][    T1]   irq_work_run+0x46/0xc0
+[   10.007660][    T1]   __sysvec_irq_work+0xf6/0x200
+[   10.007660][    T1]   sysvec_irq_work+0x95/0x100
+[   10.007660][    T1]   asm_sysvec_irq_work+0x1b/0x40
+[   10.007660][    T1]   _raw_spin_unlock_irqrestore+0x47/0x80
+[   10.007660][    T1]   srcu_funnel_gp_start+0x275/0x2c0
+[   10.007660][    T1]   srcu_gp_start_if_needed+0x175/0x200
+[   10.007660][    T1]   __call_srcu+0x4f/0x80
+[   10.007660][    T1]   __synchronize_srcu+0x10e/0x180
+[   10.007660][    T1]   synchronize_srcu_expedited+0x1a/0x40
+[   10.007660][    T1]   synchronize_srcu+0x19/0x40
+[   10.007660][    T1]   rds_info_deregister_func+0xaa/0xc0
+[   10.007660][    T1]   rds_conn_exit+0x4a/0x80
+[   10.007660][    T1]   rds_init+0x155/0x180
+[   10.007660][    T1]   do_one_initcall+0x44/0x240
+[   10.007660][    T1]   do_initcalls+0x1ba/0x200
+[   10.007660][    T1]   kernel_init_freeable+0x121/0x1c0
+[   10.007660][    T1]   kernel_init+0x20/0x180
+[   10.007660][    T1]   ret_from_fork+0x3c/0x400
+[   10.007660][    T1]   ret_from_fork_asm+0x22/0x80
+[   10.007660][    T1] irq event stamp: 601537
+[   10.007660][    T1] hardirqs last  enabled at (601537): [<ffffffff85475422>] _raw_spin_unlock_irq+0x22/0x80
+[   10.007660][    T1] hardirqs last disabled at (601536): [<ffffffff85474e16>] _raw_spin_lock_irq+0x16/0x80
+[   10.007660][    T1] softirqs last  enabled at (601226): [<ffffffff81416ad5>] local_bh_enable+0x15/0x40
+[   10.007660][    T1] softirqs last disabled at (601224): [<ffffffff81416a55>] local_bh_disable+0x15/0x40
+[   10.007660][    T1]
+[   10.007660][    T1] other info that might help us debug this:
+[   10.007660][    T1]  Possible unsafe locking scenario:
+[   10.007660][    T1]
+[   10.007660][    T1]        CPU0
+[   10.007660][    T1]        ----
+[   10.007660][    T1]   lock(rds_info_srcu_srcu_usage.lock);
+[   10.007660][    T1]   <Interrupt>
+[   10.007660][    T1]     lock(rds_info_srcu_srcu_usage.lock);
+[   10.007660][    T1]
+[   10.007660][    T1]  *** DEADLOCK ***
+[   10.007660][    T1]
+[   10.007660][    T1] locks held by swapper/0/1: 0, last CPU#2
+[   10.007660][    T1]
+[   10.007660][    T1] stack backtrace:
+[   10.007660][    T1] CPU: 2 UID: 0 PID: 1 Comm: swapper/0 Tainted: G        W           7.3.0-rc1+ #1 PREEMPT
+[   10.007660][    T1] Tainted: [W]=WARN
+[   10.007660][    T1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   10.007660][    T1] Call Trace:
+[   10.007660][    T1]  <TASK>
+[   10.007660][    T1]  dump_stack_lvl+0xab/0x140
+[   10.007660][    T1]  dump_stack+0x15/0x40
+[   10.007660][    T1]  print_usage_bug+0x20b/0x240
+[   10.007660][    T1]  print_usage_bug+0x3b/0x80
+[   10.007660][    T1]  valid_state+0x64/0x80
+[   10.007660][    T1]  mark_lock_irq+0x32/0x240
+[   10.007660][    T1]  ? save_trace+0xa6/0x200
+[   10.007660][    T1]  mark_lock+0xd2/0x180
+[   10.007660][    T1]  mark_usage+0xe3/0x140
+[   10.007660][    T1]  __lock_acquire+0x42f/0x780
+[   10.007660][    T1]  lock_acquire+0xa7/0x200
+[   10.007660][    T1]  ? touch_wq_lockdep_map+0x54/0xc0
+[   10.007660][    T1]  lock_acquire+0xf5/0x140
+[   10.007660][    T1]  ? touch_wq_lockdep_map+0x54/0xc0
+[   10.007660][    T1]  touch_wq_lockdep_map+0x66/0xc0
+[   10.007660][    T1]  ? touch_wq_lockdep_map+0x54/0xc0
+[   10.007660][    T1]  __flush_workqueue+0x69/0x480
+[   10.007660][    T1]  ? irq_entries_start+0x40/0x680
+[   10.007660][    T1]  ? __pfx_rds_rdma_init+0x40/0x40
+[   10.007660][    T1]  rds_ib_unregister_client+0x21/0x40
+[   10.007660][    T1]  rds_ib_init+0x9c/0xc0
+[   10.007660][    T1]  rds_rdma_init+0x15/0x140
+[   10.007660][    T1]  ? trace_initcall_start+0xc2/0x100
+[   10.007660][    T1]  do_one_initcall+0x44/0x240
+[   10.007660][    T1]  ? debug_smp_processor_id+0x17/0x40
+[   10.007660][    T1]  ? rcu_is_watching+0x14/0x80
+[   10.007660][    T1]  do_initcalls+0x1ba/0x200
+[   10.007660][    T1]  kernel_init_freeable+0x121/0x1c0
+[   10.007660][    T1]  ? __pfx_kernel_init+0x40/0x40
+[   10.007660][    T1]  kernel_init+0x20/0x180
+[   10.007660][    T1]  ? __pfx_kernel_init+0x40/0x40
+[   10.007660][    T1]  ret_from_fork+0x3c/0x400
+[   10.007660][    T1]  ? __pfx_kernel_init+0x40/0x40
+[   10.007660][    T1]  ret_from_fork_asm+0x22/0x80
+[   10.007660][    T1]  </TASK>
+[   10.221595][    T1] smc: adding smcd device lo without pnetid
+[   10.223813][    T1] NET: Registered PF_SMC protocol family

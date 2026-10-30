@@ -1,0 +1,14 @@
+[    9.737902][    T1] WARNING: include/linux/cpumask.h:139 at init_real_cpu_mask+0xe8/0x140, CPU#2: swapper/0/1
+[    9.751409][    T1] RIP: 0010:init_real_cpu_mask+0xe8/0x140
+[    9.793384][    T1] Call Trace:
+[    9.795341][    T1]  node_affinity_init+0x9d/0x200
+[    9.800285][    T1]  hfi1_mod_init+0x25/0x2c0
+[    9.801711][    T1]  do_one_initcall+0x44/0x240
+[    9.807178][    T1]  do_initcalls+0x1ba/0x200
+[    9.808603][    T1]  kernel_init_freeable+0x121/0x1c0
+[    9.811799][    T1]  kernel_init+0x20/0x180
+[    9.814777][    T1]  ret_from_fork+0x3c/0x400
+[    9.817709][    T1]  ret_from_fork_asm+0x22/0x80
+[    9.960787][    T1] 8021q: 802.1Q VLAN Support v1.8
+[    9.962595][    T1] sctp: Hash tables configured (bind 32/56)
+[   10.221595][    T1] smc: adding smcd device lo without pnetid

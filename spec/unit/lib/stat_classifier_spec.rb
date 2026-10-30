@@ -21,6 +21,18 @@ describe StatClassifier do
       expect(described_class.function_stat?('foo.timestamp:bar')).to be false
       expect(described_class.function_stat?('foo.bootstage:bar')).to be false
     end
+
+    it 'does not treat a dmesg bottom call chain as a function stat' do
+      expect(described_class.function_stat?('dmesg.callbottom:Oops@rds_rdma_init/rds_ib_init/rds_ib_unregister_client')).to be false
+    end
+
+    it 'does not treat a dmesg top frame as a function stat' do
+      expect(described_class.function_stat?('dmesg.calltop:Oops@rds_ib_unregister_client')).to be false
+    end
+
+    it 'does not treat the dmesg signature version as a function stat' do
+      expect(described_class.function_stat?('dmesg.signature_version')).to be false
+    end
   end
 
   describe '.latency_stat?' do

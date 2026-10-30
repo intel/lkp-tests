@@ -15,6 +15,8 @@ calltrace:devtmpfsd: 1
 message:calltrace:devtmpfsd: [    1.318561]  [<ffffffffba095975>] devtmpfsd+0x55/0x160
 pattern:calltrace:devtmpfsd: devtmpfsd+0x
 
+signature_version: 1
+
 timestamp:last: 1.368103
 timestamp:BUG:KASAN:slab-out-of-bounds_in_memdup_user: 1.229363
 timestamp:calltrace:SyS_mount: 1.315931

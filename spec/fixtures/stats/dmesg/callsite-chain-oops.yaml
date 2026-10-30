@@ -1,0 +1,69 @@
+boot_failures: 1
+
+# WARNING:.* at .* __mutex_lock+0x
+WARNING:at_kernel/locking/mutex.c:#__mutex_lock: 1
+message:WARNING:at_kernel/locking/mutex.c:#__mutex_lock: [   11.896042][    T1] WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0x7e/0x540, CPU#0: swapper/0/1
+pattern:WARNING:at_kernel/locking/mutex.c:#__mutex_lock: WARNING:.* at .* __mutex_lock+0x
+
+# RIP: __mutex_lock+0x
+RIP:__mutex_lock: 1
+message:RIP:__mutex_lock: [   11.915329][    T1] RIP: 0010:__mutex_lock+0x85/0x540
+pattern:RIP:__mutex_lock: RIP: __mutex_lock+0x
+
+# WARNING:.* at .* __flush_workqueue+0x
+WARNING:at_kernel/workqueue.c:#__flush_workqueue: 1
+message:WARNING:at_kernel/workqueue.c:#__flush_workqueue: [   12.003081][    T1] WARNING: kernel/workqueue.c:4168 at __flush_workqueue+0xb9/0x480, CPU#0: swapper/0/1
+pattern:WARNING:at_kernel/workqueue.c:#__flush_workqueue: WARNING:.* at .* __flush_workqueue+0x
+
+# RIP: __flush_workqueue+0x
+RIP:__flush_workqueue: 1
+message:RIP:__flush_workqueue: [   12.016200][    T1] RIP: 0010:__flush_workqueue+0xb9/0x480
+pattern:RIP:__flush_workqueue: RIP: __flush_workqueue+0x
+
+# BUG: unable to handle page fault for address:
+BUG:unable_to_handle_page_fault_for_address: 1
+message:BUG:unable_to_handle_page_fault_for_address: [   12.110428][    T1] BUG: unable to handle page fault for address: ffffffffffffff78
+pattern:BUG:unable_to_handle_page_fault_for_address: BUG: unable to handle page fault for address:
+
+# Oops
+Oops: 1
+message:Oops: [   12.114264][    T1] Oops: Oops: 0000 [#1] SMP
+pattern:Oops: Oops
+
+# RIP: flush_workqueue_prep_pwqs+0x
+RIP:flush_workqueue_prep_pwqs: 1
+message:RIP:flush_workqueue_prep_pwqs: [   12.114264][    T1] RIP: 0010:flush_workqueue_prep_pwqs+0xad/0x240
+pattern:RIP:flush_workqueue_prep_pwqs: RIP: flush_workqueue_prep_pwqs+0x
+
+# Kernel panic - not syncing: Fatal exception
+Kernel_panic-not_syncing:Fatal_exception: 1
+message:Kernel_panic-not_syncing:Fatal_exception: [   12.114264][    T1] Kernel panic - not syncing: Fatal exception
+pattern:Kernel_panic-not_syncing:Fatal_exception: Kernel panic - not syncing: Fatal exception
+
+signature_version: 1
+callbottom:WARNING:at_kernel/locking/mutex.c:#__mutex_lock@rds_rdma_init/rds_ib_init/rds_ib_unregister_client: 1
+callbottom:RIP:__mutex_lock@rds_rdma_init/rds_ib_init/rds_ib_unregister_client: 1
+callbottom:WARNING:at_kernel/workqueue.c:#__flush_workqueue@rds_rdma_init/rds_ib_init/rds_ib_unregister_client: 1
+callbottom:RIP:__flush_workqueue@rds_rdma_init/rds_ib_init/rds_ib_unregister_client: 1
+callbottom:BUG:unable_to_handle_page_fault_for_address@rds_rdma_init/rds_ib_init/rds_ib_unregister_client: 1
+callbottom:Oops@rds_rdma_init/rds_ib_init/rds_ib_unregister_client: 1
+callbottom:RIP:flush_workqueue_prep_pwqs@rds_rdma_init/rds_ib_init/rds_ib_unregister_client: 1
+callbottom:Kernel_panic-not_syncing:Fatal_exception@rds_rdma_init/rds_ib_init/rds_ib_unregister_client: 1
+calltop:WARNING:at_kernel/locking/mutex.c:#__mutex_lock@rds_ib_unregister_client: 1
+calltop:RIP:__mutex_lock@rds_ib_unregister_client: 1
+calltop:WARNING:at_kernel/workqueue.c:#__flush_workqueue@rds_ib_unregister_client: 1
+calltop:RIP:__flush_workqueue@rds_ib_unregister_client: 1
+calltop:BUG:unable_to_handle_page_fault_for_address@rds_ib_unregister_client: 1
+calltop:Oops@rds_ib_unregister_client: 1
+calltop:RIP:flush_workqueue_prep_pwqs@rds_ib_unregister_client: 1
+calltop:Kernel_panic-not_syncing:Fatal_exception@rds_ib_unregister_client: 1
+
+timestamp:last: 12.114264
+timestamp:WARNING:at_kernel/locking/mutex.c:#__mutex_lock: 11.896042
+timestamp:RIP:__mutex_lock: 11.915329
+timestamp:WARNING:at_kernel/workqueue.c:#__flush_workqueue: 12.003081
+timestamp:RIP:__flush_workqueue: 12.016200
+timestamp:BUG:unable_to_handle_page_fault_for_address: 12.110428
+timestamp:Oops: 12.114264
+timestamp:RIP:flush_workqueue_prep_pwqs: 12.114264
+timestamp:Kernel_panic-not_syncing:Fatal_exception: 12.114264

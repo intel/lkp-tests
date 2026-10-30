@@ -5,5 +5,7 @@ WARNING:lkp_next_download_broken: 1
 message:WARNING:lkp_next_download_broken: [  452.733269][  T447] WARNING: lkp next download broken!
 pattern:WARNING:lkp_next_download_broken: WARNING: lkp next download broken!
 
+signature_version: 1
+
 timestamp:last: 452.733289
 timestamp:WARNING:lkp_next_download_broken: 452.733269

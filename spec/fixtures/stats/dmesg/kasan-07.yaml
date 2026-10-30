@@ -10,6 +10,8 @@ calltrace:init: 1
 message:calltrace:init: [    4.563627]  [<ffffffff82c6b7d5>] init+0x18e/0x1cd
 pattern:calltrace:init: init+0x
 
+signature_version: 1
+
 timestamp:last: 4.629431
 timestamp:BUG:KASAN:use-after-free_in_kobj_kset_leave: 4.538069
 timestamp:calltrace:init: 4.563627

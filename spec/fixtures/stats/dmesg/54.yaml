@@ -20,6 +20,8 @@ Kernel_panic-not_syncing:Fatal_exception: 1
 message:Kernel_panic-not_syncing:Fatal_exception: [  123.818650] Kernel panic - not syncing: Fatal exception
 pattern:Kernel_panic-not_syncing:Fatal_exception: Kernel panic - not syncing: Fatal exception
 
+signature_version: 1
+
 timestamp:last: 123.818650
 timestamp:general_protection_fault:#[##]: 123.727307
 timestamp:RIP:setup_udp_tunnel_sock: 123.730428

@@ -1,0 +1,39 @@
+boot_failures: 1
+
+# WARNING:.* at .* init_real_cpu_mask+0x
+WARNING:at_include/linux/cpumask.h:#init_real_cpu_mask: 1
+message:WARNING:at_include/linux/cpumask.h:#init_real_cpu_mask: [    9.737902][    T1] WARNING: include/linux/cpumask.h:139 at init_real_cpu_mask+0xe8/0x140, CPU#2: swapper/0/1
+pattern:WARNING:at_include/linux/cpumask.h:#init_real_cpu_mask: WARNING:.* at .* init_real_cpu_mask+0x
+
+# RIP: init_real_cpu_mask+0x
+RIP:init_real_cpu_mask: 1
+message:RIP:init_real_cpu_mask: [    9.751409][    T1] RIP: 0010:init_real_cpu_mask+0xe8/0x140
+pattern:RIP:init_real_cpu_mask: RIP: init_real_cpu_mask+0x
+
+# WARNING: inconsistent lock state
+WARNING:inconsistent_lock_state: 1
+message:WARNING:inconsistent_lock_state: [   10.006119][    T1] WARNING: inconsistent lock state
+pattern:WARNING:inconsistent_lock_state: WARNING: inconsistent lock state
+
+# inconsistent .* usage.
+inconsistent{IN-HARDIRQ-W}->{HARDIRQ-ON-W}usage: 1
+message:inconsistent{IN-HARDIRQ-W}->{HARDIRQ-ON-W}usage: [   10.007660][    T1] inconsistent {IN-HARDIRQ-W} -> {HARDIRQ-ON-W} usage.
+pattern:inconsistent{IN-HARDIRQ-W}->{HARDIRQ-ON-W}usage: inconsistent .* usage.
+
+signature_version: 1
+callbottom:WARNING:at_include/linux/cpumask.h:#init_real_cpu_mask@hfi1_mod_init/node_affinity_init: 1
+callbottom:RIP:init_real_cpu_mask@hfi1_mod_init/node_affinity_init: 1
+callbottom:WARNING:inconsistent_lock_state@rds_init/rds_conn_exit/rds_info_deregister_func: 1
+callbottom:WARNING:inconsistent_lock_state@rds_rdma_init/rds_ib_init/rds_ib_unregister_client: 1
+callbottom:inconsistent{IN-HARDIRQ-W}->{HARDIRQ-ON-W}usage@rds_init/rds_conn_exit/rds_info_deregister_func: 1
+callbottom:inconsistent{IN-HARDIRQ-W}->{HARDIRQ-ON-W}usage@rds_rdma_init/rds_ib_init/rds_ib_unregister_client: 1
+calltop:WARNING:at_include/linux/cpumask.h:#init_real_cpu_mask@node_affinity_init: 1
+calltop:RIP:init_real_cpu_mask@node_affinity_init: 1
+calltop:WARNING:inconsistent_lock_state@srcu_irq_work: 1
+calltop:inconsistent{IN-HARDIRQ-W}->{HARDIRQ-ON-W}usage@srcu_irq_work: 1
+
+timestamp:last: 10.223813
+timestamp:WARNING:at_include/linux/cpumask.h:#init_real_cpu_mask: 9.737902
+timestamp:RIP:init_real_cpu_mask: 9.751409
+timestamp:WARNING:inconsistent_lock_state: 10.006119
+timestamp:inconsistent{IN-HARDIRQ-W}->{HARDIRQ-ON-W}usage: 10.007660

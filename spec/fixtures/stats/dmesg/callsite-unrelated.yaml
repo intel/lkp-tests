@@ -1,0 +1,21 @@
+boot_failures: 1
+
+# WARNING:.* at .* init_real_cpu_mask+0x
+WARNING:at_include/linux/cpumask.h:#init_real_cpu_mask: 1
+message:WARNING:at_include/linux/cpumask.h:#init_real_cpu_mask: [    9.737902][    T1] WARNING: include/linux/cpumask.h:139 at init_real_cpu_mask+0xe8/0x140, CPU#2: swapper/0/1
+pattern:WARNING:at_include/linux/cpumask.h:#init_real_cpu_mask: WARNING:.* at .* init_real_cpu_mask+0x
+
+# RIP: init_real_cpu_mask+0x
+RIP:init_real_cpu_mask: 1
+message:RIP:init_real_cpu_mask: [    9.751409][    T1] RIP: 0010:init_real_cpu_mask+0xe8/0x140
+pattern:RIP:init_real_cpu_mask: RIP: init_real_cpu_mask+0x
+
+signature_version: 1
+callbottom:WARNING:at_include/linux/cpumask.h:#init_real_cpu_mask@hfi1_mod_init/node_affinity_init: 1
+callbottom:RIP:init_real_cpu_mask@hfi1_mod_init/node_affinity_init: 1
+calltop:WARNING:at_include/linux/cpumask.h:#init_real_cpu_mask@node_affinity_init: 1
+calltop:RIP:init_real_cpu_mask@node_affinity_init: 1
+
+timestamp:last: 10.221595
+timestamp:WARNING:at_include/linux/cpumask.h:#init_real_cpu_mask: 9.737902
+timestamp:RIP:init_real_cpu_mask: 9.751409

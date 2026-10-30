@@ -15,6 +15,8 @@ WARNING:at_kernel/trace/ftrace.c:#ftrace_bug: 1
 message:WARNING:at_kernel/trace/ftrace.c:#ftrace_bug: [   16.238279] WARNING: CPU: 0 PID: 546 at kernel/trace/ftrace.c:2006 ftrace_bug+0x216/0x330
 pattern:WARNING:at_kernel/trace/ftrace.c:#ftrace_bug: WARNING:.* at .* ftrace_bug+0x
 
+signature_version: 1
+
 timestamp:last: 16.259149
 timestamp:invoked_oom-killer:gfp_mask=0x: 8.458154
 timestamp:Mem-Info: 8.489561

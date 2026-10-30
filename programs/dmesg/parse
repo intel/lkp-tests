@@ -153,4 +153,5 @@ error_ids.each do |error_id, line|
   puts "pattern:#{error_id}: #{line}"
 end
 
+put_dmesg_signatures(error_stamps, grep_crash_signatures(lines)) if $PROGRAM_NAME =~ /dmesg/
 put_dmesg_stamps(error_stamps)

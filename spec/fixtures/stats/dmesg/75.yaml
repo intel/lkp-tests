@@ -10,6 +10,8 @@ WARNING:possible_recursive_locking_detected_swapper_is_trying_to_acquire_lock:at
 message:WARNING:possible_recursive_locking_detected_swapper_is_trying_to_acquire_lock:at:llvm_gcov_init_but_task_is_already_holding_lock:at:llvm_gcov_init: [    0.368302][    T1] WARNING: possible recursive locking detected swapper/1 is trying to acquire lock: at: llvm_gcov_init+0x3d/0xc2 but task is already holding lock: at: llvm_gcov_init+0x3d/0xc2
 pattern:WARNING:possible_recursive_locking_detected_swapper_is_trying_to_acquire_lock:at:llvm_gcov_init_but_task_is_already_holding_lock:at:llvm_gcov_init: WARNING: possible recursive locking detected .* is trying to acquire lock: at: llvm_gcov_init+0x
 
+signature_version: 1
+
 timestamp:last: 0.368633
 timestamp:WARNING:possible_recursive_locking_detected: 0.368302
 timestamp:WARNING:possible_recursive_locking_detected_swapper_is_trying_to_acquire_lock:at:llvm_gcov_init_but_task_is_already_holding_lock:at:llvm_gcov_init: 0.368302

@@ -1,0 +1,154 @@
+[   11.826315][    T1] Key type rxrpc registered
+[   11.827720][    T1] Key type rxrpc_s registered
+[   11.830354][    T1] NET: Registered PF_KCM protocol family
+[   11.832585][    T1] l2tp_core: L2TP core driver, V2.0
+[   11.834274][    T1] l2tp_ppp: PPPoL2TP kernel driver, V2.0
+[   11.836058][    T1] l2tp_debugfs: L2TP debugfs support
+[   11.839033][    T1] 8021q: 802.1Q VLAN Support v1.8
+[   11.840879][    T1] sctp: Hash tables configured (bind 32/56)
+[   11.894288][    T1] ------------[ cut here ]------------
+[   11.896033][    T1] DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+[   11.896042][    T1] WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0x7e/0x540, CPU#0: swapper/0/1
+[   11.906469][    T1] Modules linked in:
+[   11.907674][    T1] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Tainted: G        W           7.3.0-rc6 #1 PREEMPT
+[   11.910865][    T1] Tainted: [W]=WARN
+[   11.912010][    T1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   11.915329][    T1] RIP: 0010:__mutex_lock+0x85/0x540
+[   11.916973][    T1] Code: 75 2e 4d 3b 64 24 58 74 27 90 e8 d6 27 09 fd 85 c0 74 1c 83 3d 6b 62 b3 02 00 75 13 48 8d 3d a2 03 b5 02 48 c7 c6 67 29 d2 86 <67> 48 0f b9 3a 90 bf 01 00 00 00 e8 ab b5 0d fc 49 8d 44 24 60 49
+[   11.924490][    T1] RSP: 0018:ffffc90000013c20 EFLAGS: 00010246
+[   11.926429][    T1] RAX: 0000000000000001 RBX: 0000000000000000 RCX: 0000000000000000
+[   11.928872][    T1] RDX: 0000000000000000 RSI: ffffffff86d22967 RDI: ffffffff87fcdae0
+[   11.931386][    T1] RBP: ffffc90000013cc0 R08: 0000000000000000 R09: 0000000000000000
+[   11.933878][    T1] R10: ffffc90000013ce0 R11: 0000000000000000 R12: ffff88811df7b820
+[   11.936303][    T1] R13: 0000000000000000 R14: 00000000000005fe R15: 0000000000000007
+[   11.938842][    T1] FS:  0000000000000000(0000) GS:ffff8884a6e5d000(0000) knlGS:0000000000000000
+[   11.941628][    T1] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   11.943622][    T1] CR2: 00007f82ff32c0ac CR3: 0000000007497001 CR4: 00000000001706f0
+[   11.946108][    T1] Call Trace:
+[   11.947088][    T1]  <TASK>
+[   11.947964][    T1]  ? __this_cpu_preempt_check+0x13/0x40
+[   11.949681][    T1]  ? __flush_workqueue+0x7b/0x480
+[   11.951205][    T1]  ? lockdep_init_map_type+0xb5/0x240
+[   11.953074][    T1]  mutex_lock_nested+0x16/0x40
+[   11.954713][    T1]  ? mutex_lock_nested+0x16/0x40
+[   11.956188][    T1]  __flush_workqueue+0x7b/0x480
+[   11.957709][    T1]  ? irq_entries_start+0x40/0x680
+[   11.959241][    T1]  ? __pfx_rds_rdma_init+0x40/0x40
+[   11.960810][    T1]  rds_ib_unregister_client+0x21/0x40
+[   11.962526][    T1]  rds_ib_init+0x9c/0xc0
+[   11.963797][    T1]  rds_rdma_init+0x15/0x140
+[   11.965162][    T1]  ? trace_initcall_start+0xc2/0x100
+[   11.966782][    T1]  do_one_initcall+0x44/0x240
+[   11.968165][    T1]  do_initcalls+0x1ba/0x200
+[   11.969562][    T1]  kernel_init_freeable+0x121/0x1c0
+[   11.971142][    T1]  ? __pfx_kernel_init+0x40/0x40
+[   11.972637][    T1]  kernel_init+0x20/0x180
+[   11.974011][    T1]  ? __pfx_kernel_init+0x40/0x40
+[   11.975490][    T1]  ret_from_fork+0x3c/0x400
+[   11.976875][    T1]  ? __pfx_kernel_init+0x40/0x40
+[   11.978426][    T1]  ret_from_fork_asm+0x22/0x80
+[   11.979914][    T1]  </TASK>
+[   11.980851][    T1] irq event stamp: 601879
+[   11.982199][    T1] hardirqs last  enabled at (601879): [<ffffffff854854a2>] _raw_spin_unlock_irq+0x22/0x80
+[   11.990619][    T1] hardirqs last disabled at (601878): [<ffffffff85484e96>] _raw_spin_lock_irq+0x16/0x80
+[   11.993666][    T1] softirqs last  enabled at (601566): [<ffffffff81417095>] local_bh_enable+0x15/0x40
+[   11.996599][    T1] softirqs last disabled at (601564): [<ffffffff81417015>] local_bh_disable+0x15/0x40
+[   11.999563][    T1] ---[ end trace 0000000000000000 ]---
+[   12.001346][    T1] ------------[ cut here ]------------
+[   12.003081][    T1] WARNING: kernel/workqueue.c:4168 at __flush_workqueue+0xb9/0x480, CPU#0: swapper/0/1
+[   12.006087][    T1] Modules linked in:
+[   12.007262][    T1] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Tainted: G        W           7.3.0-rc6 #1 PREEMPT
+[   12.011761][    T1] Tainted: [W]=WARN
+[   12.012964][    T1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   12.016200][    T1] RIP: 0010:__flush_workqueue+0xb9/0x480
+[   12.017999][    T1] Code: 8d 47 01 99 f7 f9 41 39 d6 89 54 24 08 0f 84 d8 00 00 00 e8 99 7d 19 00 48 8b 83 d0 00 00 00 4c 39 e8 74 09 e8 88 7d 19 00 90 <0f> 0b 90 e8 7f 7d 19 00 8b 44 24 08 48 83 bb b8 00 00 00 00 44 89
+[   12.024078][    T1] RSP: 0018:ffffc90000013cf0 EFLAGS: 00010246
+[   12.025984][    T1] RAX: 0000000000000000 RBX: ffff88811df7b800 RCX: 0000000000000000
+[   12.028390][    T1] RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+[   12.030874][    T1] RBP: ffffc90000013d98 R08: 0000000000000000 R09: 0000000000000000
+[   12.033304][    T1] R10: 0000000000000000 R11: 0000000000000000 R12: ffffc90000013d00
+[   12.035808][    T1] R13: ffff88811df7b8d0 R14: 0000000000000000 R15: 0000000000000000
+[   12.038256][    T1] FS:  0000000000000000(0000) GS:ffff8884a6e5d000(0000) knlGS:0000000000000000
+[   12.040980][    T1] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   12.042993][    T1] CR2: 00007f82ff32c0ac CR3: 0000000007497001 CR4: 00000000001706f0
+[   12.045413][    T1] Call Trace:
+[   12.046422][    T1]  <TASK>
+[   12.047298][    T1]  ? irq_entries_start+0x40/0x680
+[   12.048972][    T1]  ? __pfx_rds_rdma_init+0x40/0x40
+[   12.050543][    T1]  rds_ib_unregister_client+0x21/0x40
+[   12.052147][    T1]  rds_ib_init+0x9c/0xc0
+[   12.053447][    T1]  rds_rdma_init+0x15/0x140
+[   12.054844][    T1]  ? trace_initcall_start+0xc2/0x100
+[   12.056422][    T1]  do_one_initcall+0x44/0x240
+[   12.059368][    T1]  do_initcalls+0x1ba/0x200
+[   12.060790][    T1]  kernel_init_freeable+0x121/0x1c0
+[   12.062517][    T1]  ? __pfx_kernel_init+0x40/0x40
+[   12.064063][    T1]  kernel_init+0x20/0x180
+[   12.065409][    T1]  ? __pfx_kernel_init+0x40/0x40
+[   12.066954][    T1]  ret_from_fork+0x3c/0x400
+[   12.068322][    T1]  ? __pfx_kernel_init+0x40/0x40
+[   12.071155][    T1]  ret_from_fork_asm+0x22/0x80
+[   12.086280][    T1]  </TASK>
+[   12.087199][    T1] irq event stamp: 601879
+[   12.088473][    T1] hardirqs last  enabled at (601879): [<ffffffff854854a2>] _raw_spin_unlock_irq+0x22/0x80
+[   12.094074][    T1] hardirqs last disabled at (601878): [<ffffffff85484e96>] _raw_spin_lock_irq+0x16/0x80
+[   12.097083][    T1] softirqs last  enabled at (601566): [<ffffffff81417095>] local_bh_enable+0x15/0x40
+[   12.100032][    T1] softirqs last disabled at (601564): [<ffffffff81417015>] local_bh_disable+0x15/0x40
+[   12.103132][    T1] ---[ end trace 0000000000000000 ]---
+[   12.110428][    T1] BUG: unable to handle page fault for address: ffffffffffffff78
+[   12.112792][    T1] #PF: supervisor read access in kernel mode
+[   12.114264][    T1] #PF: error_code(0x0000) - not-present page
+[   12.114264][    T1] PGD 7499067 P4D 7499067 PUD 749b067 PMD 0
+[   12.114264][    T1] Oops: Oops: 0000 [#1] SMP
+[   12.114264][    T1] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Tainted: G        W           7.3.0-rc6 #1 PREEMPT
+[   12.114264][    T1] Tainted: [W]=WARN
+[   12.114264][    T1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   12.114264][    T1] RIP: 0010:flush_workqueue_prep_pwqs+0xad/0x240
+[   12.114264][    T1] Code: 00 48 89 45 d0 45 31 f6 49 81 ec 88 00 00 00 e8 e9 ad 19 00 49 8d 84 24 88 00 00 00 48 39 c3 0f 84 f2 00 00 00 e8 d3 ad 19 00 <4d> 39 34 24 74 28 e8 c8 ad 19 00 4d 85 f6 74 0d e8 be ad 19 00 4c
+[   12.114264][    T1] RSP: 0018:ffffc90000013ca8 EFLAGS: 00010246
+[   12.114264][    T1] RAX: 0000000000000000 RBX: ffff88811df7b800 RCX: 0000000000000000
+[   12.114264][    T1] RDX: 0000000000000000 RSI: 0000000000000000 RDI: ffff88811df7b800
+[   12.114264][    T1] RBP: ffffc90000013ce0 R08: 0000000000000000 R09: 0000000000000000
+[   12.114264][    T1] R10: 0000000000000000 R11: 0000000000000000 R12: ffffffffffffff78
+[   12.114264][    T1] R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000001
+[   12.114264][    T1] FS:  0000000000000000(0000) GS:ffff8884a6e5d000(0000) knlGS:0000000000000000
+[   12.114264][    T1] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   12.114264][    T1] CR2: ffffffffffffff78 CR3: 0000000007497001 CR4: 00000000001706f0
+[   12.114264][    T1] Call Trace:
+[   12.114264][    T1]  <TASK>
+[   12.114264][    T1]  __flush_workqueue+0x108/0x480
+[   12.114264][    T1]  ? irq_entries_start+0x40/0x680
+[   12.114264][    T1]  ? __pfx_rds_rdma_init+0x40/0x40
+[   12.114264][    T1]  rds_ib_unregister_client+0x21/0x40
+[   12.114264][    T1]  rds_ib_init+0x9c/0xc0
+[   12.114264][    T1]  rds_rdma_init+0x15/0x140
+[   12.114264][    T1]  ? trace_initcall_start+0xc2/0x100
+[   12.114264][    T1]  do_one_initcall+0x44/0x240
+[   12.114264][    T1]  do_initcalls+0x1ba/0x200
+[   12.114264][    T1]  kernel_init_freeable+0x121/0x1c0
+[   12.114264][    T1]  ? __pfx_kernel_init+0x40/0x40
+[   12.114264][    T1]  kernel_init+0x20/0x180
+[   12.114264][    T1]  ? __pfx_kernel_init+0x40/0x40
+[   12.114264][    T1]  ret_from_fork+0x3c/0x400
+[   12.114264][    T1]  ? __pfx_kernel_init+0x40/0x40
+[   12.114264][    T1]  ret_from_fork_asm+0x22/0x80
+[   12.114264][    T1]  </TASK>
+[   12.114264][    T1] Modules linked in:
+[   12.114264][    T1] CR2: ffffffffffffff78
+[   12.114264][    T1] ---[ end trace 0000000000000000 ]---
+[   12.114264][    T1] RIP: 0010:flush_workqueue_prep_pwqs+0xad/0x240
+[   12.114264][    T1] Code: 00 48 89 45 d0 45 31 f6 49 81 ec 88 00 00 00 e8 e9 ad 19 00 49 8d 84 24 88 00 00 00 48 39 c3 0f 84 f2 00 00 00 e8 d3 ad 19 00 <4d> 39 34 24 74 28 e8 c8 ad 19 00 4d 85 f6 74 0d e8 be ad 19 00 4c
+[   12.114264][    T1] RSP: 0018:ffffc90000013ca8 EFLAGS: 00010246
+[   12.114264][    T1] RAX: 0000000000000000 RBX: ffff88811df7b800 RCX: 0000000000000000
+[   12.114264][    T1] RDX: 0000000000000000 RSI: 0000000000000000 RDI: ffff88811df7b800
+[   12.114264][    T1] RBP: ffffc90000013ce0 R08: 0000000000000000 R09: 0000000000000000
+[   12.114264][    T1] R10: 0000000000000000 R11: 0000000000000000 R12: ffffffffffffff78
+[   12.114264][    T1] R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000001
+[   12.114264][    T1] FS:  0000000000000000(0000) GS:ffff8884a6e5d000(0000) knlGS:0000000000000000
+[   12.114264][    T1] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   12.114264][    T1] CR2: ffffffffffffff78 CR3: 0000000007497001 CR4: 00000000001706f0
+[   12.114264][    T1] Kernel panic - not syncing: Fatal exception
+[   12.114264][    T1] Kernel Offset: disabled
+[   12.114264][    T1] Rebooting in 30 seconds..
+
+Elapsed time: 60

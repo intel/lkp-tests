@@ -82,6 +82,31 @@ CALLTRACE_IGNORE_PATTERN = /(
 
 OOM_PATTERN = /invoked oom-killer: gfp_mask=|Out of memory and no killable processes.../
 
+# "[   10.007660][    T1]  rds_init+0x155/0x180", a "? " in front marks a stale stack word
+CALLSITE_FRAME = /^(?:<[0-9]+>|....  :......: )?\[ *\d{1,6}\.\d{6}\](?:\[ *[TC]\d+\])? +(?<stale>\? +)?(?<function>[a-zA-Z0-9_.]+)\+0x[0-9a-f]+\/0x[0-9a-f]+/
+
+# how many frames from the entry function a callbottom: stat keeps
+CALLBOTTOM_DEPTH = 3
+
+# Version of the callbottom: and calltop: stats, printed as signature_version:
+# so that a consumer can tell a result parsed before they existed, or with
+# other depth or ignore rules, from one that is current. Bump it when
+# CALLBOTTOM_DEPTH, CALLTOP_IGNORE, the generic frames (CALLTRACE_IGNORE_PATTERN)
+# or the way they are derived change.
+SIGNATURE_VERSION = 1
+
+# frames that print the report, not code that caused it
+CALLSITE_REPORT_HELPER = /\A(dump_stack(_lvl)?|__dump_stack|show_stack|panic|oops_end|die|__die_body)\z/
+
+# frames the top frame of a report skips: reporting, locking and sleeping
+# helpers that sit above the code that caused the report, the way syzkaller
+# looks for the innermost frame that is not in its ignore list
+CALLTOP_IGNORE = /\A(
+  print_\w+|lockdep\w*|_raw_\w+|__?lock_\w+|\w*spin_\w+|lock_acquire\w*|lock_release|mark_\w+|check_\w+|
+  __warn\w*|report_bug|handle_bug|exc_invalid_op|asm_exc_\w+|__?might_\w+|warn_slowpath\w*|
+  mutex_lock\w*|__mutex_\w+|__flush_workqueue|flush_workqueue|__schedule|schedule\w*
+)\z/x
+
 def grep_cmd(dmesg_file)
   if dmesg_file =~ /\.xz$/
     'xzgrep'
@@ -146,6 +171,68 @@ def grep_crash_head(dmesg_file)
   end
 
   oops_map
+end
+
+# The chain of the entry function (the function that calls the generic boot and
+# kthread frames at the bottom of each trace of a crash report, e.g.
+# rds_rdma_init for "rds_rdma_init -> do_one_initcall -> do_initcalls") and the
+# CALLBOTTOM_DEPTH - 1 functions it calls towards the crash, e.g.
+# "rds_rdma_init>rds_ib_init>rds_ib_unregister_client".
+#
+# One defect can print a different message in another kernel (a lockdep splat
+# in one build, an Oops in the next, depending on what the corrupted memory
+# holds), but the code that runs it stays the same, so this tells whether two
+# runs have the same defect where the error ids cannot. The frames near the
+# entry are the real call path, so they stay the same in every printed form of
+# one defect, while the top frames depend on the reporter.
+#
+# The top frame (:top), the innermost frame of the first trace that is not in
+# CALLTOP_IGNORE, is kept next to it: it is what syzkaller names a bug by, but
+# it changes with the printed form, so it tells two runs apart rather than
+# together.
+#
+# Returns one entry per report: the timestamps of its head lines, the bottom
+# chains (:bottoms) found in its traces, in order, and its top frame.
+def grep_crash_signatures(lines)
+  reports = []
+  report = nil
+  path = []
+  generic = false
+
+  lines.each do |line|
+    frame = CALLSITE_FRAME.match(line)
+    if frame
+      report[:traced] = true if report
+      next if frame[:stale] || generic
+
+      next if frame[:function].match?(CALLSITE_REPORT_HELPER)
+
+      if "#{frame[:function]}+0x".match?(CALLTRACE_IGNORE_PATTERN)
+        report[:bottoms] |= [path.last(CALLBOTTOM_DEPTH).reverse.join('/')] if report && !path.empty?
+        generic = true
+      elsif path.last != frame[:function]
+        path << frame[:function]
+        report[:top] ||= frame[:function] if report && !frame[:function].match?(CALLTOP_IGNORE)
+      end
+      next
+    end
+
+    # a line that is not a frame ends the trace
+    path = []
+    generic = false
+    next unless line.match?(LKP::OopsPattern.instance.regexp)
+
+    # a head after a trace starts the next report
+    if report.nil? || report[:traced]
+      report = { stamps: [], bottoms: [], top: nil, traced: false }
+      reports << report
+    end
+
+    stamp = line[/\[ *(\d{1,6}\.\d{6})\]/, 1]
+    report[:stamps] << stamp if stamp
+  end
+
+  reports
 end
 
 def grep_printk_errors(kmsg_file, kmsg)
@@ -556,6 +643,24 @@ def get_crash_calltraces(dmesg_file)
   end
 
   calltraces
+end
+
+# signature_version: SIGNATURE_VERSION when there is an error id, then
+# callbottom:<error id>@<function>/<callee>...: 1 for each chain of the report
+# which printed the error id, then calltop:<error id>@<function>: 1 for its top
+# frame (see grep_crash_signatures)
+def put_dmesg_signatures(error_stamps, reports)
+  return if error_stamps.except('last').empty?
+
+  signatures = { callbottom: :bottoms, calltop: :top }.flat_map do |prefix, kind|
+    error_stamps.except('last').flat_map do |error_id, stamp|
+      found = reports.find { |report| report[:stamps].include?(stamp) }&.fetch(kind)
+      Array(found).map { |name| "#{prefix}:#{error_id}@#{name}: 1" }
+    end
+  end
+  puts
+  puts "signature_version: #{SIGNATURE_VERSION}"
+  puts signatures
 end
 
 def put_dmesg_stamps(error_stamps)
