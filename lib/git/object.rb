@@ -146,7 +146,7 @@ module Git
       end
 
       def linux_next_version
-        show('localversion-next').first.sub(/^-/, '')
+        show('localversion-next').first&.sub(/^-/, '')
       rescue Git::Error
         # ignore error to return nil
         nil
