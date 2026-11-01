@@ -15,7 +15,7 @@ calltrace:SyS_mount: 1
 message:calltrace:SyS_mount: [   13.056674]  [<ffffffff811aad10>] SyS_mount+0x90/0xc0
 pattern:calltrace:SyS_mount: SyS_mount+0x
 
-signature_version: 1
+signature_version: 2
 
 timestamp:last: 13.058694
 timestamp:BUG:KASAN:slab-out-of-bounds_in_kernfs_fop_write: 12.974916

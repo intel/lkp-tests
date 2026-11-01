@@ -93,10 +93,22 @@ CALLBOTTOM_DEPTH = 3
 # other depth or ignore rules, from one that is current. Bump it when
 # CALLBOTTOM_DEPTH, CALLTOP_IGNORE, the generic frames (CALLTRACE_IGNORE_PATTERN)
 # or the way they are derived change.
-SIGNATURE_VERSION = 1
+SIGNATURE_VERSION = 2
 
 # frames that print the report, not code that caused it
 CALLSITE_REPORT_HELPER = /\A(dump_stack(_lvl)?|__dump_stack|show_stack|panic|oops_end|die|__die_body)\z/
+
+# The interrupt entry frames at the bottom of an <IRQ> section (only there: a
+# stack saved by lockdep ends in the same frames but is not the crash). A
+# report raised in a handler has no initcall or kthread frame below it, the
+# interrupted task is a different stack, and where it was interrupted
+# (identify_cpu, native_cpuid) changes from boot to boot, so the handler
+# frames above these are the chain.
+CALLSITE_IRQ_ENTRY = /\A(
+  asm_(common_interrupt|sysvec_\w+|exc_\w+)|
+  (__)?common_interrupt|(__)?sysvec_\w+|(__)?handle_irq|
+  call_on_irq_stack|run_sysvec_on_irqstack_cond|irqentry_\w+
+)\z/x
 
 # frames the top frame of a report skips: reporting, locking and sleeping
 # helpers that sit above the code that caused the report, the way syzkaller
@@ -104,7 +116,8 @@ CALLSITE_REPORT_HELPER = /\A(dump_stack(_lvl)?|__dump_stack|show_stack|panic|oop
 CALLTOP_IGNORE = /\A(
   print_\w+|lockdep\w*|_raw_\w+|__?lock_\w+|\w*spin_\w+|lock_acquire\w*|lock_release|mark_\w+|check_\w+|
   __warn\w*|report_bug|handle_bug|exc_invalid_op|asm_exc_\w+|__?might_\w+|warn_slowpath\w*|
-  mutex_lock\w*|__mutex_\w+|__flush_workqueue|flush_workqueue|__schedule|schedule\w*
+  mutex_lock\w*|__mutex_\w+|__flush_workqueue|flush_workqueue|__schedule|schedule\w*|
+  _*k[ac]san_\w+
 )\z/x
 
 def grep_cmd(dmesg_file)
@@ -198,6 +211,7 @@ def grep_crash_signatures(lines)
   report = nil
   path = []
   generic = false
+  in_irq = false
 
   lines.each do |line|
     frame = CALLSITE_FRAME.match(line)
@@ -207,7 +221,9 @@ def grep_crash_signatures(lines)
 
       next if frame[:function].match?(CALLSITE_REPORT_HELPER)
 
-      if "#{frame[:function]}+0x".match?(CALLTRACE_IGNORE_PATTERN)
+      generic_frame = "#{frame[:function]}+0x".match?(CALLTRACE_IGNORE_PATTERN)
+      generic_frame ||= in_irq && frame[:function].match?(CALLSITE_IRQ_ENTRY)
+      if generic_frame
         report[:bottoms] |= [path.last(CALLBOTTOM_DEPTH).reverse.join('/')] if report && !path.empty?
         generic = true
       elsif path.last != frame[:function]
@@ -220,6 +236,8 @@ def grep_crash_signatures(lines)
     # a line that is not a frame ends the trace
     path = []
     generic = false
+    in_irq = true if line.match?(/ <IRQ>\s*$/)
+    in_irq = false if line.include?('</IRQ>')
     next unless line.match?(LKP::OopsPattern.instance.regexp)
 
     # a head after a trace starts the next report

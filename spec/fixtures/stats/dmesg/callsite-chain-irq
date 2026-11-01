@@ -1,0 +1,47 @@
+[   15.472757][    T0] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2c947dfb23a, max_idle_ns: 440795364985 ns
+[   15.477584][    T0] Calibrating delay loop (skipped) preset value.. 6185.48 BogoMIPS (lpj=3092740)
+[   15.480628][    C0] ==================================================================
+[   15.481559][    C0] BUG: KASAN: wild-memory-access in do_raw_spin_trylock+0x2e/0x1b0
+[   15.481559][    C0] Read of size 4 at addr ff110001021670a8 by task swapper/0/0
+[   15.481559][    C0] 
+[   15.481559][    C0] CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 7.3.0-rc6 #1 PREEMPT(full) 
+[   15.481559][    C0] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   15.481559][    C0] Call Trace:
+[   15.481559][    C0]  <IRQ>
+[   15.481559][    C0]  __dump_stack+0x19/0x40
+[   15.481559][    C0]  dump_stack_lvl+0xa4/0xf8
+[   15.481559][    C0]  print_report+0x4e/0x80
+[   15.481559][    C0]  kasan_report+0x150/0x1b0
+[   15.481559][    C0]  ? do_raw_spin_trylock+0x2e/0x1b0
+[   15.481559][    C0]  ? handle_edge_irq+0x37/0x830
+[   15.481559][    C0]  kasan_check_range+0x286/0x2f0
+[   15.481559][    C0]  ? handle_edge_irq+0x37/0x830
+[   15.481559][    C0]  __kasan_check_read+0x15/0x30
+[   15.481559][    C0]  do_raw_spin_trylock+0x2e/0x1b0
+[   15.481559][    C0]  ? handle_edge_irq+0x37/0x830
+[   15.481559][    C0]  _raw_spin_lock+0x4c/0xb0
+[   15.481559][    C0]  handle_edge_irq+0x37/0x830
+[   15.481559][    C0]  ? irqtime_account_irq+0x74/0x270
+[   15.481559][    C0]  __common_interrupt+0xf1/0x1b0
+[   15.481559][    C0]  common_interrupt+0xab/0xf0
+[   15.481559][    C0]  </IRQ>
+[   15.481559][    C0]  <TASK>
+[   15.481559][    C0]  asm_common_interrupt+0x2b/0x40
+[   15.481559][    C0] RIP: 0010:identify_cpu+0x544/0x2a80
+[   15.481559][    C0] Code: 84 00 00 00 00 00 49 ff c4 49 83 c5 08 49 83 fc 0c 48 8b 55 d0 48 be 00 00 00 00 00 fc ff df 0f 84 f6 00 00 00 42 80 3c 23 00 <74> 16 4c 89 ef e8 82 f1 9f 00 48 be 00 00 00 00 00 fc ff df 48 8b
+[   15.481559][    C0] RSP: 0000:ffffffff85807da8 EFLAGS: 00000246
+[   15.481559][    C0] RAX: ffffffff8697161c RBX: fffffbfff0ded3ec RCX: 0000000000000000
+[   15.481559][    C0] RDX: ffffffff869714d8 RSI: dffffc0000000000 RDI: ffffffff86971604
+[   15.481559][    C0] RBP: ffffffff85807e90 R08: ffffffff86971610 R09: ffffffff8697160c
+[   15.481559][    C0] R10: ffffffff86971614 R11: fffffbfff0d2e2c3 R12: 0000000000000000
+[   15.481559][    C0] R13: ffffffff86f69f60 R14: 0000000000080600 R15: ffffffff8697160c
+[   15.481559][    C0]  ? identify_cpu+0x40e/0x2a80
+[   15.481559][    C0]  identify_boot_cpu+0x13/0x140
+[   15.481559][    C0]  arch_cpu_finalize_init+0x54/0x238
+[   15.481559][    C0]  start_kernel+0x413/0x4b8
+[   15.481559][    C0]  x86_64_start_reservations+0x28/0x38
+[   15.481559][    C0]  x86_64_start_kernel+0x11f/0x1b8
+[   15.481559][    C0]  common_startup_64+0x13e/0x147
+[   15.481559][    C0]  </TASK>
+[   15.481559][    C0] ==================================================================
+[   15.481559][    C0] Disabling lock debugging due to kernel taint

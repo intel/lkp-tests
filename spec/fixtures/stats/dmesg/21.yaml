@@ -10,7 +10,7 @@ calltrace:i915_init: 1
 message:calltrace:i915_init: [   24.925879]  [<ffffffffa03dc05b>] i915_init+0x5b/0x62 [i915]
 pattern:calltrace:i915_init: i915_init+0x
 
-signature_version: 1
+signature_version: 2
 
 timestamp:last: 24.925901
 timestamp:WARNING:at_drivers/gpu/drm/i915/intel_display.c:#intel_modeset_init#: 24.925604

@@ -25,7 +25,7 @@ Kernel_panic-not_syncing:Fatal_exception: 1
 message:Kernel_panic-not_syncing:Fatal_exception: [   21.889319] Kernel panic - not syncing: Fatal exception
 pattern:Kernel_panic-not_syncing:Fatal_exception: Kernel panic - not syncing: Fatal exception
 
-signature_version: 1
+signature_version: 2
 
 timestamp:last: 21.889319
 timestamp:BUG:unable_to_handle_kernel: 21.734461

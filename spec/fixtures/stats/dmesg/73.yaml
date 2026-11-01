@@ -5,7 +5,7 @@ BUG:Bad_page_cache_in_process: 1
 message:BUG:Bad_page_cache_in_process: [   14.880449] BUG: Bad page cache in process systemd-journal  pfn:11ca9c
 pattern:BUG:Bad_page_cache_in_process: BUG: Bad page cache in process
 
-signature_version: 1
+signature_version: 2
 calltop:BUG:Bad_page_cache_in_process@unaccount_page_cache_page.cold: 1
 
 timestamp:last: 15.838475

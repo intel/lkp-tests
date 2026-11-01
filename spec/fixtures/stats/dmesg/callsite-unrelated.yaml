@@ -10,7 +10,7 @@ RIP:init_real_cpu_mask: 1
 message:RIP:init_real_cpu_mask: [    9.751409][    T1] RIP: 0010:init_real_cpu_mask+0xe8/0x140
 pattern:RIP:init_real_cpu_mask: RIP: init_real_cpu_mask+0x
 
-signature_version: 1
+signature_version: 2
 callbottom:WARNING:at_include/linux/cpumask.h:#init_real_cpu_mask@hfi1_mod_init/node_affinity_init: 1
 callbottom:RIP:init_real_cpu_mask@hfi1_mod_init/node_affinity_init: 1
 calltop:WARNING:at_include/linux/cpumask.h:#init_real_cpu_mask@node_affinity_init: 1

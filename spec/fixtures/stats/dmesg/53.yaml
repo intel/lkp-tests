@@ -20,7 +20,7 @@ Mem-Info: 1
 message:Mem-Info: [   48.678701] Mem-Info:
 pattern:Mem-Info: Mem-Info:
 
-signature_version: 1
+signature_version: 2
 
 timestamp:last: 48.717990
 timestamp:page_allocation_failure:order:#,mode:#(GFP_KERNEL|__GFP_COMP|__GFP_ZERO): 48.661306

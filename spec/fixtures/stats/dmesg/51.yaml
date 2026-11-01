@@ -10,7 +10,7 @@ calltrace:gcov_module_notifier: 1
 message:calltrace:gcov_module_notifier: [   24.084375]  [<ffffffff81194a17>] gcov_module_notifier+0x12a/0x176
 pattern:calltrace:gcov_module_notifier: gcov_module_notifier+0x
 
-signature_version: 1
+signature_version: 2
 
 timestamp:last: 24.091722
 timestamp:WARNING:at_mm/page_alloc.c:#__alloc_pages_slowpath: 24.054463

@@ -5,7 +5,7 @@ BUG:workqueue_lockup-pool: 1
 message:BUG:workqueue_lockup-pool: [  134.526853] BUG: workqueue lockup - pool
 pattern:BUG:workqueue_lockup-pool: BUG: workqueue lockup - pool
 
-signature_version: 1
+signature_version: 2
 
 timestamp:last: 134.534982
 timestamp:BUG:workqueue_lockup-pool: 134.526853

@@ -10,7 +10,7 @@ calltrace:SyS_mount: 1
 message:calltrace:SyS_mount: [  220.867533]  [<ffffffff81241bce>] SyS_mount+0x77/0x9f
 pattern:calltrace:SyS_mount: SyS_mount+0x
 
-signature_version: 1
+signature_version: 2
 
 timestamp:last: 220.867533
 timestamp:WARNING:at_drivers/block/floppy.c:#schedule_bh: 220.866913

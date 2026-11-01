@@ -10,7 +10,7 @@ WARNING:possible_circular_locking_dependency_detected_ovsdb-server_is_trying_to_
 message:WARNING:possible_circular_locking_dependency_detected_ovsdb-server_is_trying_to_acquire_lock:at:down_trylock_but_task_is_already_holding_lock:at:perf_event_context_sched_out: [   48.791472][ T1352] WARNING: possible circular locking dependency detected ovsdb-server/1352 is trying to acquire lock: at: down_trylock+0x13/0x80 but task is already holding lock: at: perf_event_context_sched_out+0x27b/0x14c0
 pattern:WARNING:possible_circular_locking_dependency_detected_ovsdb-server_is_trying_to_acquire_lock:at:down_trylock_but_task_is_already_holding_lock:at:perf_event_context_sched_out: WARNING: possible circular locking dependency detected .* is trying to acquire lock: at: down_trylock+0x
 
-signature_version: 1
+signature_version: 2
 
 timestamp:last: 48.980991
 timestamp:WARNING:possible_circular_locking_dependency_detected: 48.791472

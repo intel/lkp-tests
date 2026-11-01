@@ -5,7 +5,7 @@ BUG:using__this_cpu_read()in_preemptible: 1
 message:BUG:using__this_cpu_read()in_preemptible: [   84.600934] BUG: using __this_cpu_read() in preemptible [00000000] code: trinity-c4/1161
 pattern:BUG:using__this_cpu_read()in_preemptible: BUG: using __this_cpu_read() in preemptible
 
-signature_version: 1
+signature_version: 2
 calltop:BUG:using__this_cpu_read()in_preemptible@trace_hardirqs_on: 1
 
 timestamp:last: 93.030875

@@ -10,7 +10,7 @@ calltrace:hfi1_mod_init: 1
 message:calltrace:hfi1_mod_init: [   22.416007]  [<ffffffff82eddea4>] hfi1_mod_init+0x1d/0x203
 pattern:calltrace:hfi1_mod_init: hfi1_mod_init+0x
 
-signature_version: 1
+signature_version: 2
 
 timestamp:last: 22.431892
 timestamp:WARNING:at_include/linux/cpumask.h:#init_real_cpu_mask: 22.396650

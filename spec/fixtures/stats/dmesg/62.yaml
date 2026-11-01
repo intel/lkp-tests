@@ -10,7 +10,7 @@ calltrace:fd_timer_workfn: 1
 message:calltrace:fd_timer_workfn: [   90.322660]  [<c173d70a>] fd_timer_workfn+0x9/0xb
 pattern:calltrace:fd_timer_workfn: fd_timer_workfn+0x
 
-signature_version: 1
+signature_version: 2
 
 timestamp:last: 90.333534
 timestamp:BUG:spinlock_bad_magic_on_CPU: 90.322140

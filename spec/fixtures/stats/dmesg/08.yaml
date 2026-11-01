@@ -20,7 +20,7 @@ Kernel_panic-not_syncing:softlockup:hung_tasks: 1
 message:Kernel_panic-not_syncing:softlockup:hung_tasks: [  511.119241] Kernel panic - not syncing: softlockup: hung tasks
 pattern:Kernel_panic-not_syncing:softlockup:hung_tasks: Kernel panic - not syncing: softlockup: hung tasks
 
-signature_version: 1
+signature_version: 2
 
 timestamp:last: 511.772661
 timestamp:BUG:soft_lockup-CPU##stuck_for#s![swapper:#]: 482.381374

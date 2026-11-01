@@ -1,0 +1,21 @@
+boot_failures: 1
+
+# BUG: KASAN: wild-memory-access in do_raw_spin_trylock
+BUG:KASAN:wild-memory-access_in_do_raw_spin_trylock: 1
+message:BUG:KASAN:wild-memory-access_in_do_raw_spin_trylock: [   15.481559][    C0] BUG: KASAN: wild-memory-access in do_raw_spin_trylock+0x2e/0x1b0
+pattern:BUG:KASAN:wild-memory-access_in_do_raw_spin_trylock: BUG: KASAN: wild-memory-access in do_raw_spin_trylock
+
+# RIP: identify_cpu+0x
+RIP:identify_cpu: 1
+message:RIP:identify_cpu: [   15.481559][    C0] RIP: 0010:identify_cpu+0x544/0x2a80
+pattern:RIP:identify_cpu: RIP: identify_cpu+0x
+
+signature_version: 2
+callbottom:BUG:KASAN:wild-memory-access_in_do_raw_spin_trylock@handle_edge_irq/_raw_spin_lock/do_raw_spin_trylock: 1
+callbottom:RIP:identify_cpu@handle_edge_irq/_raw_spin_lock/do_raw_spin_trylock: 1
+calltop:BUG:KASAN:wild-memory-access_in_do_raw_spin_trylock@handle_edge_irq: 1
+calltop:RIP:identify_cpu@handle_edge_irq: 1
+
+timestamp:last: 15.481559
+timestamp:BUG:KASAN:wild-memory-access_in_do_raw_spin_trylock: 15.481559
+timestamp:RIP:identify_cpu: 15.481559
