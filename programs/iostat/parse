@@ -20,7 +20,8 @@ def extract_avg_cpu(line)
   # remove heading avg-cpu item
   title = line.split[1..]
 
-  return unless (line = $stdin.gets)
+  line = $stdin.gets
+  return unless line
 
   data = line.split
   (0..data.size - 1).each do |i|
