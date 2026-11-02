@@ -162,7 +162,7 @@ lkp_jobfile_append_var()
 				kernel)
 					#echo $v > $LKP_JOB_DIR/kernel
 					wkernel=$(echo $v | awk '{print $1}')
-					option=$(echo $v | awk -F"$wkernel " '{print $2}')
+					option=${v#"$wkernel "}
 					kernel=$(basename $wkernel)
 					version=$(echo $kernel | awk -F"vmlinuz-" '{ print $2}')
 					echo $kernel >$LKP_JOB_DIR/kernel
