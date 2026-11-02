@@ -191,6 +191,11 @@ need_kconfig:
 - RAID6_PQ_KUNIT_TEST: m
 - XOR_KUNIT_TEST: m
 
+# LONGEST_SYM_KUNIT_TEST depends on !CALL_PADDING, which CALL_THUNKS selects;
+# CALL_THUNKS is in turn selected by MITIGATION_CALL_DEPTH_TRACKING
+- CALL_THUNKS: n
+- MITIGATION_CALL_DEPTH_TRACKING: n
+
 - KPROBES: y
 - LONGEST_SYM_KUNIT_TEST: m
 % elsif ___.group == "group-01"
