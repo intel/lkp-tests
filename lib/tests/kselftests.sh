@@ -189,6 +189,21 @@ fixup_dma()
 fixup_cgroup()
 {
 	skip_standalone_cgroup_tests
+
+	# selftests: cgroup: test_memcontrol # TIMEOUT 120 seconds
+	# Some kernel trees ship cgroup/settings with timeout=120. A group's
+	# settings file overrides the runner default that run_tests() raised
+	# to 300, and 120s is too short for test_memcontrol and
+	# test_cpuset_prs.sh on a busy host. Only raise a shorter value, so a
+	# longer upstream timeout is kept.
+	[[ -f "$group/settings" ]] || return 0
+
+	local cur_timeout
+	cur_timeout=$(sed -n 's/^timeout=//p' "$group/settings")
+	[[ $cur_timeout ]] && [[ $cur_timeout -lt 300 ]] &&
+		sed -i 's/^timeout=.*/timeout=300/' "$group/settings"
+
+	return 0
 }
 
 skip_standalone_cgroup_tests()
