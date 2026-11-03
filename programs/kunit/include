@@ -200,6 +200,7 @@ need_kconfig:
 - LONGEST_SYM_KUNIT_TEST: m
 % elsif ___.group == "group-01"
 # below are not kunit test
+- BITMAP_KUNIT_TEST: m
 - DMAPOOL_TEST: m
 - FIND_BIT_BENCHMARK: m
 - KPROBES_SANITY_TEST: m
