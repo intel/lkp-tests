@@ -134,8 +134,8 @@ split_tests()
 	grep -e oom mm > mm-oom
 	grep -e min_free_kbytes mm > mm-min_free_kbytes
 	grep -e mtest06_3 mm > mm-mtest06_3
-	grep -e ksm06 -e ksm04 -e ksm02 -e cpuset01 mm > mm-numa
-	grep -v -e oom -e min_free_kbytes -e mtest06_3 -e ksm06 -e ksm04 -e ksm02 -e cpuset01 mm > mm-00
+	grep -e ksm06 -e ksm04 -e ksm02 -e cpuset01 -e cpuset02 mm > mm-numa
+	grep -v -e oom -e min_free_kbytes -e mtest06_3 -e ksm06 -e ksm04 -e ksm02 -e cpuset01 -e cpuset02 mm > mm-00
 	hide mm
 
 	# kernel_misc
