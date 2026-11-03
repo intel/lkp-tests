@@ -545,6 +545,12 @@ run_fs_tests()
 	# ext4 has no zoned block device support, so _try_mkfs_dev always fails.
 	[[ "$fs" == "ext4" ]] && echo "generic/781" >>tests/exclude/ext4
 
+	# generic/781 formats the zloop device with the same MKFS_OPTIONS as
+	# the regular scratch device; mkfs.f2fs refuses a host-managed zoned
+	# device without -m ("zoned block device feature is required"), and -m
+	# cannot be set for the non-zoned scratch device, so it always [not run].
+	[[ "$fs" == "f2fs" ]] && echo "generic/781" >>tests/exclude/f2fs
+
 	# xfs/022-025 call _require_tape, which needs a real (or SCSI-emulated)
 	# tape device; no LKP host has one, so these always [not run].
 	if [[ "$fs" == "xfs" ]]; then
