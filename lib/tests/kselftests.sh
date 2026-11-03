@@ -739,6 +739,12 @@ fixup_ublk()
 	mkdir -p $tmp_dir || return
 	mountpoint -q $tmp_dir || log_cmd mount -t tmpfs tmpfs $tmp_dir || return
 	export TMPDIR=$tmp_dir
+
+	# selftests: ublk: test_stress_03.sh # TIMEOUT 150 seconds
+	# stress_03 runs fio against many devices that are removed under IO; it
+	# takes 65-130s here, so the upstream timeout (settings: timeout=150)
+	# is exceeded whenever a run is a little slower than usual.
+	echo 'timeout=600' >$group/settings
 }
 
 fixup_livepatch()
