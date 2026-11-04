@@ -15,7 +15,7 @@ UBSAN:Undefined_behaviour_in_include/linux/rhashtable.h: 1
 message:UBSAN:Undefined_behaviour_in_include/linux/rhashtable.h: [   54.765421][   T95] UBSAN: Undefined behaviour in include/linux/rhashtable.h:297:9
 pattern:UBSAN:Undefined_behaviour_in_include/linux/rhashtable.h: UBSAN: Undefined behaviour in include/linux/rhashtable.h:.*
 
-signature_version: 2
+signature_version: 3
 calltop:WARNING:possible_circular_locking_dependency_detected@ret_from_fork: 1
 calltop:WARNING:possible_circular_locking_dependency_detected_bootlogd_is_trying_to_acquire_lock:at:try_to_wake_up_but_task_is_already_holding_lock:at:__wake_up_common_lock@ret_from_fork: 1
 calltop:UBSAN:Undefined_behaviour_in_include/linux/rhashtable.h@__wake_up_common_lock: 1

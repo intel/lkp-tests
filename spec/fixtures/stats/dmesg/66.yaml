@@ -5,7 +5,8 @@ UBSAN:Undefined_behaviour_in_include/linux/hugetlb.h: 1
 message:UBSAN:Undefined_behaviour_in_include/linux/hugetlb.h: [   62.170116][    T1] UBSAN: Undefined behaviour in include/linux/hugetlb.h:492:28
 pattern:UBSAN:Undefined_behaviour_in_include/linux/hugetlb.h: UBSAN: Undefined behaviour in include/linux/hugetlb.h:.*
 
-signature_version: 2
+signature_version: 3
+callbottom:UBSAN:Undefined_behaviour_in_include/linux/hugetlb.h@sys_ipc/ksys_ipc/ksys_shmget: 1
 calltop:UBSAN:Undefined_behaviour_in_include/linux/hugetlb.h@ubsan_epilogue: 1
 
 timestamp:last: 62.185010

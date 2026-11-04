@@ -15,7 +15,7 @@ calltrace:sock_init: 1
 message:calltrace:sock_init: [    0.537289]  [<ffffffff81f89f93>] sock_init+0x38/0x94
 pattern:calltrace:sock_init: sock_init+0x
 
-signature_version: 2
+signature_version: 3
 
 timestamp:last: 0.546024
 timestamp:general_protection_fault:#[##]: 0.509411

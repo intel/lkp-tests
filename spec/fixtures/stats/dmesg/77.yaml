@@ -10,7 +10,7 @@ WARNING:possible_circular_locking_dependency_detected_ksoftirqd_is_trying_to_acq
 message:WARNING:possible_circular_locking_dependency_detected_ksoftirqd_is_trying_to_acquire_lock:at:try_to_wake_up_but_task_is_already_holding_lock:at:up: [   29.493344][    C1] WARNING: possible circular locking dependency detected ksoftirqd/1/16 is trying to acquire lock: at: try_to_wake_up+0x4c/0xd30 but task is already holding lock: at: up+0x1c/0xf0
 pattern:WARNING:possible_circular_locking_dependency_detected_ksoftirqd_is_trying_to_acquire_lock:at:try_to_wake_up_but_task_is_already_holding_lock:at:up: WARNING: possible circular locking dependency detected .* is trying to acquire lock: at: try_to_wake_up+0x
 
-signature_version: 2
+signature_version: 3
 calltop:WARNING:possible_circular_locking_dependency_detected@ubsan_epilogue: 1
 calltop:WARNING:possible_circular_locking_dependency_detected_ksoftirqd_is_trying_to_acquire_lock:at:try_to_wake_up_but_task_is_already_holding_lock:at:up@ubsan_epilogue: 1
 

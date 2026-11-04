@@ -10,7 +10,7 @@ RIP:main_func: 1
 message:RIP:main_func: [   16.399668] RIP: 0010:main_func+0x299/0x369
 pattern:RIP:main_func: RIP: main_func+0x
 
-signature_version: 2
+signature_version: 3
 
 timestamp:last: 16.438444
 timestamp:divide_error:#[##]: 16.396361

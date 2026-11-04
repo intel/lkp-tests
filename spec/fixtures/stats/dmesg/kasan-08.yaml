@@ -5,7 +5,7 @@ BUG:KASAN:slab-out-of-bounds_in_of_device_uevent: 1
 message:BUG:KASAN:slab-out-of-bounds_in_of_device_uevent: [  193.358264] BUG: KASAN: slab-out-of-bounds in of_device_uevent+0x210/0x420 at addr ffff880012230f89
 pattern:BUG:KASAN:slab-out-of-bounds_in_of_device_uevent: BUG: KASAN: slab-out-of-bounds in of_device_uevent
 
-signature_version: 2
+signature_version: 3
 
 timestamp:last: 193.380681
 timestamp:BUG:KASAN:slab-out-of-bounds_in_of_device_uevent: 193.358264

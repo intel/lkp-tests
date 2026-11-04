@@ -1,0 +1,98 @@
+[   60.939112][ T6588] XFS (sda4): Unmounting Filesystem 561d24a9-d484-4831-88f3-b5df27cc9ab0
+[   62.050790][ T6773] XFS (sda4): Mounting V5 Filesystem 561d24a9-d484-4831-88f3-b5df27cc9ab0
+[   62.138686][ T6773] XFS (sda4): Log inconsistent (didn't find previous header)
+[   62.138715][ T6773] XFS: Assertion failed: 0, file: fs/xfs/xfs_log_recover.c, line: 429
+[   62.138778][ T6773] ------------[ cut here ]------------
+[   62.138783][ T6773] WARNING: fs/xfs/xfs_message.c:89 at asswarn+0x24/0x30 [xfs], CPU#1: mount/6773
+[   62.173292][ T6773] Modules linked in: xfs dm_mod binfmt_misc snd_hda_codec_intelhdmi snd_hda_codec_hdmi snd_hda_codec_alc269 snd_hda_codec_realtek_lib snd_hda_scodec_component snd_hda_codec_generic btrfs libblake2b raid6_pq zstd_compress xor intel_rapl_msr intel_rapl_common x86_pkg_temp_thermal intel_powerclamp coretemp kvm_intel kvm sd_mod snd_hda_intel sg snd_soc_avs snd_soc_hda_codec irqbypass i915 mei_wdt wmi_bmof snd_hda_ext_core rapl intel_cstate snd_hda_codec intel_gtt drm_buddy snd_hda_core intel_uncore serio_raw i2c_i801 snd_intel_dspcfg ttm snd_intel_sdw_acpi pcspkr i2c_smbus snd_hwdep drm_display_helper cec ahci drm_client_lib snd_soc_core libahci snd_compress drm_kms_helper mei_me video snd_pcm intel_pmc_core libata snd_timer mei pmt_telemetry snd ie31200_edac wmi intel_pch_thermal pmt_discovery pmt_class acpi_pad soundcore intel_pmc_ssram_telemetry intel_pmc_pwrm_telemetry intel_vsec fuse drm
+[   62.253448][ T6773] CPU: 1 UID: 0 PID: 6773 Comm: mount Tainted: G S                  7.3.0-rc1+ #1 PREEMPTLAZY 
+[   62.263605][ T6773] Tainted: [S]=CPU_OUT_OF_SPEC
+[   62.268241][ T6773] Hardware name: HP HP Z238 Microtower Workstation/8183, BIOS N51 Ver. 01.63 10/05/2017
+[   62.277793][ T6773] RIP: 0010:asswarn+0x24/0x30 [xfs]
+[   62.283205][ T6773] Code: 90 90 90 90 90 90 0f 1f 44 00 00 49 89 d0 41 89 c9 48 c7 c2 40 76 71 c3 48 89 f1 48 89 fe 48 c7 c7 a0 76 71 c3 e8 dc fc ff ff <0f> 0b c3 cc cc cc cc 0f 1f 44 00 00 90 90 90 90 90 90 90 90 90 90
+[   62.302617][ T6773] RSP: 0018:ffffc9000919f4c0 EFLAGS: 00010282
+[   62.308552][ T6773] RAX: 0000000000000000 RBX: ffff8881e0400000 RCX: 0000000000000000
+[   62.316369][ T6773] RDX: 0000000000000000 RSI: 0000000000000021 RDI: fffff52001233e89
+[   62.324206][ T6773] RBP: ffff888430e53000 R08: 0000000000000000 R09: 0fffffffffffffff
+[   62.332019][ T6773] R10: 0000000000000000 R11: 0000000000000001 R12: ffffc9000919f618
+[   62.339829][ T6773] R13: 0000000000031e00 R14: dffffc0000000000 R15: 0000000000031dff
+[   62.347655][ T6773] FS:  00007fd810852840(0000) GS:ffff88841a68f000(0000) knlGS:0000000000000000
+[   62.356439][ T6773] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   62.362892][ T6773] CR2: 00007ffc77658988 CR3: 000000026df24004 CR4: 00000000003726f0
+[   62.370706][ T6773] Call Trace:
+[   62.373865][ T6773]  <TASK>
+[   62.376678][ T6773]  xlog_find_verify_log_record+0x1b8/0x5b0 [xfs]
+[   62.383193][ T6773]  ? __pfx_xlog_find_verify_log_record+0x10/0x10 [xfs]
+[   62.390242][ T6773]  ? __kvmalloc_node_noprof+0x1da/0x6f0
+[   62.395639][ T6773]  xlog_find_head+0x2f3/0x830 [xfs]
+[   62.401035][ T6773]  ? __pfx_xlog_find_head+0x10/0x10 [xfs]
+[   62.406960][ T6773]  ? enqueue_entity+0x756/0xbb0
+[   62.411659][ T6773]  ? update_curr+0x72/0x4b0
+[   62.416002][ T6773]  ? __resched_curr+0x2f4/0x570
+[   62.420708][ T6773]  ? __pfx___resched_curr+0x10/0x10
+[   62.425754][ T6773]  ? wakeup_preempt_fair+0x506/0x1330
+[   62.430977][ T6773]  xlog_find_tail+0xa5/0xe70 [xfs]
+[   62.436287][ T6773]  ? wakeup_preempt+0x1e0/0x370
+[   62.440992][ T6773]  ? enqueue_task+0x7d/0x430
+[   62.445433][ T6773]  ? __pfx_xlog_find_tail+0x10/0x10 [xfs]
+[   62.451355][ T6773]  ? ttwu_do_activate+0x30/0x5f0
+[   62.456143][ T6773]  ? update_rq_clock_task+0x1c2/0x670
+[   62.461360][ T6773]  ? try_to_wake_up+0x2f7/0x1830
+[   62.466158][ T6773]  ? __pfx_try_to_wake_up+0x10/0x10
+[   62.471218][ T6773]  xlog_recover+0x7a/0x470 [xfs]
+[   62.476345][ T6773]  ? __kasan_kmalloc+0x8b/0xb0
+[   62.480964][ T6773]  ? __pfx_xlog_recover+0x10/0x10 [xfs]
+[   62.486721][ T6773]  ? __kmalloc_cache_noprof+0x16a/0x3f0
+[   62.492119][ T6773]  ? xfs_trans_ail_init+0x41/0x330 [xfs]
+[   62.497988][ T6773]  xfs_log_mount+0x1bd/0x4b0 [xfs]
+[   62.503277][ T6773]  xfs_mountfs+0xd30/0x1e30 [xfs]
+[   62.508436][ T6773]  ? __pfx_xfs_mountfs+0x10/0x10 [xfs]
+[   62.514083][ T6773]  ? __pfx_xfs_fstrm_free_func+0x10/0x10 [xfs]
+[   62.520429][ T6773]  ? xfs_mru_cache_create+0x3b1/0x5f0 [xfs]
+[   62.526452][ T6773]  xfs_fs_fill_super+0xfde/0x1a30 [xfs]
+[   62.532184][ T6773]  ? __pfx_xfs_fs_fill_super+0x10/0x10 [xfs]
+[   62.538358][ T6773]  get_tree_bdev_flags+0x2e6/0x570
+[   62.543328][ T6773]  ? __pfx_get_tree_bdev_flags+0x10/0x10
+[   62.548813][ T6773]  ? __do_sys_fsconfig+0x260/0x9b0
+[   62.553774][ T6773]  ? kasan_save_free_info+0x37/0x70
+[   62.558820][ T6773]  ? __pfx___do_sys_fsconfig+0x10/0x10
+[   62.564140][ T6773]  ? __x64_sys_access+0x57/0xb0
+[   62.568847][ T6773]  vfs_get_tree+0x83/0x2f0
+[   62.573130][ T6773]  vfs_cmd_create+0xb2/0x270
+[   62.577587][ T6773]  __do_sys_fsconfig+0x3d2/0x9b0
+[   62.582394][ T6773]  ? __pfx___do_sys_fsconfig+0x10/0x10
+[   62.587710][ T6773]  ? __pfx_filename_lookup+0x10/0x10
+[   62.592862][ T6773]  do_syscall_64+0xb8/0x470
+[   62.597243][ T6773]  ? __pfx_mutex_unlock+0x10/0x10
+[   62.602131][ T6773]  ? __pfx_mutex_lock_interruptible+0x10/0x10
+[   62.608045][ T6773]  ? __pfx_lockref_put_return+0x10/0x10
+[   62.613434][ T6773]  ? fscontext_read+0x29b/0x330
+[   62.618144][ T6773]  ? rw_verify_area+0x6d/0x470
+[   62.622763][ T6773]  ? vfs_read+0x177/0x9b0
+[   62.626950][ T6773]  ? do_faccessat+0x5e1/0xa70
+[   62.631481][ T6773]  ? __pfx_vfs_read+0x10/0x10
+[   62.635998][ T6773]  ? __pfx_do_faccessat+0x10/0x10
+[   62.640866][ T6773]  ? __pfx_map_id_range_up+0x10/0x10
+[   62.646001][ T6773]  ? __x64_sys_access+0x57/0xb0
+[   62.650708][ T6773]  ? do_syscall_64+0xef/0x470
+[   62.655261][ T6773]  ? ksys_read+0xef/0x1f0
+[   62.659465][ T6773]  ? __pfx_ksys_read+0x10/0x10
+[   62.664081][ T6773]  ? __pfx_from_kgid_munged+0x10/0x10
+[   62.669300][ T6773]  ? do_syscall_64+0xef/0x470
+[   62.673826][ T6773]  ? __do_sys_geteuid+0x85/0xb0
+[   62.678531][ T6773]  ? do_syscall_64+0xef/0x470
+[   62.683059][ T6773]  ? do_syscall_64+0x31/0x470
+[   62.687582][ T6773]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[   62.693327][ T6773] RIP: 0033:0x7fd810a7822a
+[   62.697594][ T6773] Code: 73 01 c3 48 8b 0d e6 3b 0d 00 f7 d8 64 89 01 48 83 c8 ff c3 66 2e 0f 1f 84 00 00 00 00 00 66 90 49 89 ca b8 af 01 00 00 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 8b 0d b6 3b 0d 00 f7 d8 64 89 01 48
+[   62.717010][ T6773] RSP: 002b:00007ffc7765a8f8 EFLAGS: 00000246 ORIG_RAX: 00000000000001af
+[   62.725275][ T6773] RAX: ffffffffffffffda RBX: 000055af999199f0 RCX: 00007fd810a7822a
+[   62.733094][ T6773] RDX: 0000000000000000 RSI: 0000000000000006 RDI: 0000000000000004
+[   62.740916][ T6773] RBP: 000055af9991ab20 R08: 0000000000000000 R09: 0000000000000000
+[   62.748725][ T6773] R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+[   62.756537][ T6773] R13: 00007fd810c08580 R14: 00007fd810c0a26c R15: 00007fd810bef3d6
+[   62.764351][ T6773]  </TASK>
+[   62.767244][ T6773] ---[ end trace 0000000000000000 ]---
+[   62.772653][ T6773] XFS (sda4): failed to find log head
+[   62.772680][ T6773] XFS (sda4): log mount/recovery failed: error -117
+[   62.773025][ T6773] XFS (sda4): log mount failed

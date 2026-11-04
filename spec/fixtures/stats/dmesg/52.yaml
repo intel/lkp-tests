@@ -10,7 +10,7 @@ calltrace:rescuer_thread: 1
 message:calltrace:rescuer_thread: [   10.821624]  [<ffffffff810a5308>] rescuer_thread+0x1c0/0x2fb
 pattern:calltrace:rescuer_thread: rescuer_thread+0x
 
-signature_version: 2
+signature_version: 3
 
 timestamp:last: 10.850735
 timestamp:WARNING:at_kernel/workqueue.c:#process_one_work: 10.797613

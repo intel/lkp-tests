@@ -10,7 +10,7 @@ arch/x86/include/asm/msr-trace.h:#suspicious_rcu_dereference_check()usage: 1
 message:arch/x86/include/asm/msr-trace.h:#suspicious_rcu_dereference_check()usage: [   59.835844] arch/x86/include/asm/msr-trace.h:47 suspicious rcu_dereference_check() usage!
 pattern:arch/x86/include/asm/msr-trace.h:#suspicious_rcu_dereference_check()usage: suspicious rcu_dereference_check() usage!
 
-signature_version: 2
+signature_version: 3
 
 timestamp:last: 80.249285
 timestamp:INFO:suspicious_RCU_usage: 59.833983

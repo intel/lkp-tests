@@ -15,7 +15,7 @@ calltrace:SyS_mmap: 1
 message:calltrace:SyS_mmap: [   30.752388]  [<ffffffff81025ae2>] SyS_mmap+0x1d/0x1f
 pattern:calltrace:SyS_mmap: SyS_mmap+0x
 
-signature_version: 2
+signature_version: 3
 
 timestamp:last: 30.752388
 timestamp:WARNING:at_drivers/pci/pci-sysfs.c:#pci_mmap_resource: 30.707199

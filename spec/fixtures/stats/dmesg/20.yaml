@@ -10,7 +10,7 @@ calltrace:SyS_write: 1
 message:calltrace:SyS_write: [  334.390729][    T1]  [<ffffffff8121f676>] SyS_write+0x46/0xa0
 pattern:calltrace:SyS_write: SyS_write+0x
 
-signature_version: 2
+signature_version: 3
 
 timestamp:last: 334.415826
 timestamp:BUG:sleeping_function_called_from_invalid_context_at_kernel/irq/manage.c: 334.390692

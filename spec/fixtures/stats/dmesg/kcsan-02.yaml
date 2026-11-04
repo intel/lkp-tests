@@ -5,7 +5,9 @@ BUG:KCSAN:data-race_in_generic_permission/kernfs_refresh_inode: 1
 message:BUG:KCSAN:data-race_in_generic_permission/kernfs_refresh_inode: [   62.168598] BUG: KCSAN: data-race in generic_permission / kernfs_refresh_inode
 pattern:BUG:KCSAN:data-race_in_generic_permission/kernfs_refresh_inode: BUG: KCSAN: data-race in generic_permission / kernfs_refresh_inode
 
-signature_version: 2
+signature_version: 3
+callbottom:BUG:KCSAN:data-race_in_generic_permission/kernfs_refresh_inode@__x64_sys_newlstat/__do_sys_newlstat/vfs_statx: 1
+callbottom:BUG:KCSAN:data-race_in_generic_permission/kernfs_refresh_inode@__x64_sys_access/do_faccessat/user_path_at_empty: 1
 calltop:BUG:KCSAN:data-race_in_generic_permission/kernfs_refresh_inode@kernfs_refresh_inode: 1
 
 timestamp:last: 62.168598

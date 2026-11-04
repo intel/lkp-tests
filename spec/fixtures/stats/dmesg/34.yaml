@@ -10,7 +10,7 @@ calltrace:prepare_namespace: 1
 message:calltrace:prepare_namespace: [  190.001560]  [<c4acd719>] prepare_namespace+0x3f3/0x45c
 pattern:calltrace:prepare_namespace: prepare_namespace+0x
 
-signature_version: 2
+signature_version: 3
 
 timestamp:last: 190.046228
 timestamp:Kernel_panic-not_syncing:VFS:Unable_to_mount_root_fs_on_unknown-block(#,#): 189.830178

@@ -94,7 +94,7 @@ CALLBOTTOM_DEPTH = 3
 # other depth or ignore rules, from one that is current. Bump it when
 # CALLBOTTOM_DEPTH, CALLTOP_IGNORE, the generic frames (CALLTRACE_IGNORE_PATTERN)
 # or the way they are derived change.
-SIGNATURE_VERSION = 2
+SIGNATURE_VERSION = 3
 
 # frames that print the report, not code that caused it
 CALLSITE_REPORT_HELPER = /\A(dump_stack(_lvl)?|__dump_stack|show_stack|panic|oops_end|die|__die_body)\z/
@@ -109,6 +109,14 @@ CALLSITE_IRQ_ENTRY = /\A(
   asm_(common_interrupt|sysvec_\w+|exc_\w+)|
   (__)?common_interrupt|(__)?sysvec_\w+|(__)?handle_irq|
   call_on_irq_stack|run_sysvec_on_irqstack_cond|irqentry_\w+
+)\z/x
+
+# The syscall entry frames at the bottom of a trace raised in a task's system
+# call. There is no initcall or kthread frame below it, so the syscall function
+# above these frames is the entry of the chain.
+CALLSITE_SYSCALL_ENTRY = /\A(
+  do_syscall_\w+|do_int80_\w+|(__)?do_fast_syscall_32|
+  entry_(SYSCALL|SYSENTER|INT80)_\w+
 )\z/x
 
 # frames the top frame of a report skips: reporting, locking and sleeping
@@ -224,6 +232,7 @@ def grep_crash_signatures(lines)
 
       generic_frame = "#{frame[:function]}+0x".match?(CALLTRACE_IGNORE_PATTERN)
       generic_frame ||= in_irq && frame[:function].match?(CALLSITE_IRQ_ENTRY)
+      generic_frame ||= frame[:function].match?(CALLSITE_SYSCALL_ENTRY)
       if generic_frame
         report[:bottoms] |= [path.last(CALLBOTTOM_DEPTH).reverse.join('/')] if report && !path.empty?
         generic = true

@@ -5,7 +5,7 @@ BUG:workqueue_lockup-pool: 1
 message:BUG:workqueue_lockup-pool: [  191.959315] BUG: workqueue lockup - pool cpus=0 node=0 flags=0x0 nice=0 stuck for 58s!
 pattern:BUG:workqueue_lockup-pool: BUG: workqueue lockup - pool
 
-signature_version: 2
+signature_version: 3
 
 timestamp:last: 191.959417
 timestamp:BUG:workqueue_lockup-pool: 191.959315

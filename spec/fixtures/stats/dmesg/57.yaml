@@ -20,7 +20,7 @@ calltrace:rcu_perf_writer: 1
 message:calltrace:rcu_perf_writer: [  246.652117]  [<ffffffff81288921>] rcu_perf_writer+0x381/0x700
 pattern:calltrace:rcu_perf_writer: rcu_perf_writer+0x
 
-signature_version: 2
+signature_version: 3
 
 timestamp:last: 275.792297
 timestamp:INFO:rcu_sched_self-detected_stall_on_CPU: 135.072505

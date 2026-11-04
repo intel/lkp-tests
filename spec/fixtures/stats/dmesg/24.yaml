@@ -10,7 +10,7 @@ calltrace:SyS_exit_group: 1
 message:calltrace:SyS_exit_group: [   22.758244]  [<cac79037>] SyS_exit_group+0x11/0x11
 pattern:calltrace:SyS_exit_group: SyS_exit_group+0x
 
-signature_version: 2
+signature_version: 3
 
 timestamp:last: 22.759375
 timestamp:BUG:looking_up_invalid_subclass: 22.740146

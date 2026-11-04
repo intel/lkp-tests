@@ -10,7 +10,7 @@ BUG:scheduling_while_atomic: 1
 message:BUG:scheduling_while_atomic: [  179.867914] BUG: scheduling while atomic: kworker/u2:2/127/0x00000002
 pattern:BUG:scheduling_while_atomic: BUG: scheduling while atomic:
 
-signature_version: 2
+signature_version: 3
 
 timestamp:last: 179.867914
 timestamp:BUG:workqueue_leaked_lock_or_atomic: 179.857058

@@ -10,7 +10,7 @@ calltrace:rcu_gp_init: 1
 message:calltrace:rcu_gp_init: [  104.017741]  [<ffffffffbb0f5978>] rcu_gp_init+0x141/0x454
 pattern:calltrace:rcu_gp_init: rcu_gp_init+0x
 
-signature_version: 2
+signature_version: 3
 
 timestamp:last: 104.022076
 timestamp:INFO:rcu_sched_detected_stalls_on_CPUs/tasks: 103.985562

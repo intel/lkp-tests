@@ -20,7 +20,7 @@ calltrace:watchdog: 1
 message:calltrace:watchdog: [  257.746675]  [<c1079335>] watchdog+0x227/0x287
 pattern:calltrace:watchdog: watchdog+0x
 
-signature_version: 2
+signature_version: 3
 
 timestamp:last: 257.812078
 timestamp:INFO:task_blocked_for_more_than#seconds: 251.950215
