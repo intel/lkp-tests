@@ -14,6 +14,10 @@ test_file=$BENCHMARK_ROOT/hwsim/hwsim-$test
 
 if [[ -f "$test_file" ]]; then
 	group="$test"
+elif [[ $test = *,* ]]; then
+	# run these tests in the given order within one boot
+	group="custom"
+	tr ',' '\n' <<<"$test" >$test_file
 elif grep -q "$test" $BENCHMARK_ROOT/hwsim/hwsim-*; then
 	group=$(basename "$(grep -l "$test" "$BENCHMARK_ROOT"/hwsim/hwsim-*)" | sed "s/^hwsim-//")
 	grep -h "$test" $BENCHMARK_ROOT/hwsim/hwsim-* >$test_file
@@ -82,10 +86,47 @@ log_cmd ./start.sh $start_opt || {
 	exit 1
 }
 
+# run-tests.py renames the per-test hostapd/wpa_supplicant logs to
+# logs/current/<testcase>.*, which are lost with the testbox unless copied.
+# keep_logs: fail (default) keeps the logs of each failing test and of the test
+# run just before it, since tests share the daemons within one boot; all keeps
+# every test; 0 keeps none. The kept logs are uploaded as one xz archive.
+keep_logs=${keep_logs:-fail}
+[[ $keep_logs = 1 ]] && keep_logs=all
+keep_dir=$PWD/logs-kept
+
+keep_test_logs()
+{
+	[[ $1 ]] || return 0
+
+	mkdir -p "$keep_dir"
+	cp logs/current/"$1".log* logs/current/"$1".hostapd "$keep_dir"/ 2>/dev/null
+}
+
+prev_testcase=
 while read -r testcase; do
 	is_excluded $testcase && echo "LKP SKIP $testcase" && continue
 
 	log_cmd ./run-tests.py $testcase $run_tests_opt 2>&1
+	test_rc=$?
+
+	case "$keep_logs" in
+	all)
+		keep_test_logs "$testcase"
+		;;
+	fail)
+		[[ $test_rc = 0 ]] || {
+			keep_test_logs "$prev_testcase"
+			keep_test_logs "$testcase"
+		}
+		;;
+	esac
+	prev_testcase=$testcase
 done <$test_file
 
 log_cmd ./stop.sh
+
+if [[ -d $keep_dir ]]; then
+	cp logs/current/run-tests.log "$keep_dir"/ 2>/dev/null
+	tar -C "$keep_dir" -cJf "$TMP_RESULT_ROOT/hwsim-logs.tar.xz" .
+fi
