@@ -17,6 +17,7 @@ while (line = $stdin.gets)
       data[i] = data[i][0..-9]
     end
   end
+
   data[2..].each_with_index do |v, i|
     puts "#{data[0]}KB_#{data[1]}reclen.#{keys[i]}: #{v}"
     per_io_type[keys[i]] ||= 0
@@ -25,6 +26,7 @@ while (line = $stdin.gets)
     per_record["#{data[0]}KB_#{data[1]}reclen"] += v.to_i
     all_sum += v.to_i
   end
+
   nr_records += 1
 end
 per_io_type.each { |k, v| puts "#{k}_KBps: #{v.to_f / keys.size}" }

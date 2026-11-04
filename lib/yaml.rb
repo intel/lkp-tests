@@ -81,6 +81,7 @@ def load_yaml_merge(files)
       log_warn "#{e.class.name}: #{e.message.split("\n").first}: #{file}"
     end
   end
+
   all
 end
 
@@ -211,6 +212,7 @@ def yaml_merge_included_files(yaml, relative_to, search_paths = nil)
           "#{doc.chomp}\n#{key}: #{yaml_val}\n"
         end
       end
+
       to_merge = docs.join("---\n")
     end
 

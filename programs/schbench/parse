@@ -11,10 +11,12 @@ class SchbenchParser
     @wakeup_end_latency = Hash.new { |h, k| h[k] = [] }
     @requeststats = Hash.new { |h, k| h[k] = [] }
     @request_end_latency = Hash.new { |h, k| h[k] = [] }
+
     @per_instance = LKP::PerInstance.new do |h, id|
       h[id] = { wakeupstats: Hash.new { |h2, k2| h2[k2] = [] },
                 requeststats: Hash.new { |h2, k2| h2[k2] = [] } }
     end
+
     @counter = -1
     @in_wakeup_section = false
     @in_request_section = false
@@ -117,6 +119,7 @@ class SchbenchParser
 
         puts "wakeup_#{k}.instance#{id}: #{v.average.round(2)}"
       end
+
       stat[:requeststats].each do |k, v|
         next if v.empty?
 
@@ -130,4 +133,5 @@ parser = SchbenchParser.new
 $stdin.each_line do |line|
   parser.parse(line)
 end
+
 parser.print_summary

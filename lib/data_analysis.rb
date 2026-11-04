@@ -32,6 +32,7 @@ def histogram(data, range = nil, params = {})
     start = nstart
     num
   end
+
   if start < data.size
     hist += [data.size - start]
   else
@@ -73,6 +74,7 @@ def print_histogram(range, hist, params = {})
     prev = lc
     printf "\n"
   end
+
   return unless !no_extra && hist.size > range.size
 
   printf("%s+\t%s%s\n", format_level.call(range[-1]),

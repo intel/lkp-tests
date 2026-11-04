@@ -27,6 +27,7 @@ def expand_one(testcase)
 
     last_item = ''
     for_each(v) { |kk, _vv| last_item = kk }
+
     for_each(v) do |kk, vv| # rubocop:disable Style/CombinableLoops
       if (vv.instance_of?(Array) || vv.instance_of?(Hash)) && vv.many?
         copy = deepcopy(vv)
@@ -35,6 +36,7 @@ def expand_one(testcase)
           vv.keep_if { |a, _b| a == kkk }
           expand_one(testcase)
         end
+
         restore(vv, copy)
         break
       elsif kk == last_item

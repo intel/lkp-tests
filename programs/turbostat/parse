@@ -20,5 +20,6 @@ while (line = $stdin.gets)
 
     puts "#{title}: #{values[i]}"
   end
+
   exit
 end

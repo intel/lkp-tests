@@ -58,9 +58,11 @@ def array_subtract(arr1, arr2)
     arr1.each do |e|
       harr[yield(e)] = e
     end
+
     arr2.each do |e|
       harr.delete yield(e)
     end
+
     harr.values
   else
     arr1 - arr2
@@ -76,6 +78,7 @@ def array_diff_index(arr1, arr2)
   (0...s).each do |i|
     return i if arr1[i] != arr2[i]
   end
+
   s
 end
 
@@ -202,6 +205,7 @@ end
 
 def redirect_to_file(*args, &b)
   args = ['stdout.txt', 'w'] if args.empty?
+
   File.open(*args) do |f|
     redirect_to f, &b
   end

@@ -211,6 +211,7 @@ class Compare
       if @group_by_test
         @tests.each do |key|
           show_test_group key
+
           stats.each do |stat|
             show_one_stat stat
             show_delta stat, key
@@ -219,6 +220,7 @@ class Compare
             @sum.clear
             @stddev.clear
           end
+
           puts unless @tests.empty?
         end
       else
@@ -254,11 +256,13 @@ class Compare
         plot.style 'data histograms'
         plot.xtics 'nomirror rotate by -45'
         plot.terminal 'dumb nofeed'
+
         dims.each do |dim, name|
           y = []
           cases.each_value do |value|
             y.push value[dim] || 0
           end
+
           plot.data << Gnuplot::DataSet.new([x, y]) do |ds|
             ds.using = '2:xtic(1)'
             ds.title = name
@@ -389,6 +393,7 @@ class Compare
 
   def setup_result_root_hash
     ENV['LC_ALL'] = 'C'
+
     @opt_dims.each do |dim|
       Bash.safe_grep("grep -h -r -F -e '#{dim}' #{KTEST_PATHS_DIR}").each_line do |result_root|
         result_root.chomp!
@@ -396,6 +401,7 @@ class Compare
         add_result_root result_root
       end
     end
+
     @_result_root_tuple.delete_if { |_k, v| v.size <= 1 }
     puts "tests: #{@_result_root_tuple.size}\n"
   end
@@ -487,6 +493,7 @@ class Compare
         @changed_stats[stat][k] = v
         @stat_records[stat] << record
       end
+
       setup_test_group v[0]
       setup_test_group v[-1]
     end
@@ -543,6 +550,7 @@ class Compare
       end
 
       commit_is_ancestor = false
+
       [
         [@opt_dims[0], @opt_dims[1]],
         [@opt_dims[1], @opt_dims[0]]
@@ -650,10 +658,12 @@ class Compare
     end
 
     puts
+
     @dims.each_key do |dim|
       width = (dim == @first_dim ? ABS_WIDTH + ERR_WIDTH : REL_WIDTH + ABS_WIDTH + ERR_WIDTH)
       printf "#{'-' * width}  "
     end
+
     puts
   end
 
@@ -706,6 +716,7 @@ class Compare
       next false if @opt_no_hide_noises
 
       noisy = false
+
       value.each_value do |v|
         next unless v.is_a?(Array) && v.many?
 
@@ -714,6 +725,7 @@ class Compare
           break
         end
       end
+
       noisy
     end
   end
@@ -721,6 +733,7 @@ class Compare
   def calculate_number_formats
     is_float = false
     is_exp   = false
+
     @cases.each_value do |value|
       value.each_value do |v|
         case v
@@ -746,6 +759,7 @@ class Compare
       show_header(is_fail) unless @header_shown[is_fail]
 
       v0, v0_stddev = get_v_and_stddev value, @first_dim, is_fail
+
       @dims.each_key do |dim|
         v, v_stddev = get_v_and_stddev value, dim, is_fail
 
@@ -762,6 +776,7 @@ class Compare
           @stddev[dim] = nil
         end
       end
+
       if @group_by_test
         puts @opt_field
       else
@@ -821,6 +836,7 @@ class Compare
     @sum.each do |dim, v|
       show_one_diff stat, dim, v0, v, v0_stddev, @stddev[dim], is_float: is_float, is_exp: is_exp, is_fail: is_fail
     end
+
     if is_fail
       puts "TOTAL #{@opt_field}"
     else
@@ -879,6 +895,7 @@ class Compare
 
   def sort_stats(stats)
     setup_stats_priority(stats)
+
     stats.sort_by! do |x|
       fields = x.split('.')
 

@@ -52,6 +52,7 @@ class CResultRoot
       ffn = path fn
       return ffn if File.exist? ffn
     end
+
     nil
   end
 
@@ -78,6 +79,7 @@ module CMResultRoot
       dmesgs = glob(g)
       return dmesgs unless dmesgs.empty?
     end
+
     []
   end
 
@@ -143,6 +145,7 @@ module CMResultRoot
 
       avg_stddev[k] = [v.average, v.standard_deviation]
     end
+
     avg_stddev
   end
 
@@ -259,6 +262,7 @@ class << LinuxMResultRootTable
     layout&.add_index(DataStore::AxisIndex, 'commit') do |index|
       index.set_axis_keys ['commit']
     end
+
     layout
   end
 end
@@ -287,9 +291,11 @@ class MResultRootTableSet
     LKP::LinuxPerfTestCases.instance.patterns.each do |c|
       @testcase_map[c] = @linux_perf_table
     end
+
     LKP::LinuxTestCases.instance.patterns.each do |c|
       @testcase_map[c] = @linux_table
     end
+
     LKP::OtherTestCases.instance.patterns.each do |c|
       @testcase_map[c] = @other_table
     end
@@ -345,6 +351,7 @@ class NMResultRootCollection
     conditions.each do |k, v|
       @conditions[k] = v.to_s
     end
+
     @date = nil
     @exact = false
   end
@@ -432,6 +439,7 @@ module ResultStddev
       vs.delete_at col
       dkeys << k if vs.compact.empty?
     end
+
     dkeys.each do |k|
       data.delete k
     end
@@ -472,8 +480,10 @@ module ResultStddev
       data[k] = [nil] * sources.size unless data[k]
       data[k] << v
     end
+
     sources << source_str
     data[SOURCE_KEY] = sources
+
     data.each_value do |vs|
       vs << nil if vs.size < sources.size
     end
@@ -494,11 +504,13 @@ module ResultStddev
     return unless data && !data.empty?
 
     data.delete SOURCE_KEY
+
     data.each do |k, vs|
       vs.compact!
       avgs, stddevs = vs.first.zip(*vs.drop(1))
       data[k] = [avgs.average, stddevs.average]
     end
+
     data
   end
 end

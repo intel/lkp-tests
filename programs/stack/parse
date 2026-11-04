@@ -25,18 +25,21 @@ def parse
       funcs.push $1
     end
   end
+
   add_result.call
 
   results.each do |c, cmd_result|
     nr = cmd_result.reduce(0) { |acc, elem| acc + elem[1] }
     results[c] = cmd_result.map { |bt, val| [bt, val * 100.0 / nr] }
   end
+
   results
 end
 
 def display(results)
   results.each do |cmd, cmd_result|
     cmd_result.sort_by! { |r| r[1] }
+
     cmd_result.reverse_each do |bt, p|
       break if p < THRESHOLD
 

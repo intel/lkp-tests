@@ -8,10 +8,12 @@ $stdin.each_line do |line|
   when /^\s*[^\s]+:/
     values = line.split
     sum = 0
+
     titles.each_with_index do |title, i|
       puts "#{title}.#{values[0]} #{values[i + 1]}"
       sum += values[i + 1].to_i
     end
+
     puts "#{values[0]} #{sum}"
   else
     titles = line.split

@@ -216,9 +216,11 @@ class Job2sh < Job
       exec_line
       exec_line tabs + "#{func_name}()"
       exec_line tabs + SHELL_BLOCK_KEYWORDS[shell_block][0]
+
       val.each_line do |l|
         exec_line "\t#{tabs}#{l}"
       end
+
       exec_line tabs + SHELL_BLOCK_KEYWORDS[shell_block][1]
       return :action_new_function
     elsif val.is_a?(Hash) && key =~ /^(if|for|while|until)\s/

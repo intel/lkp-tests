@@ -35,10 +35,12 @@ while (line = $stdin.gets)
   when /^$/
     unless contentions.empty?
       lock.chomp! '-R'
+
       contentions.each do |key, val|
         lock_stat["#{lock}.contentions.#{key}"] ||= 0
         lock_stat["#{lock}.contentions.#{key}"] += val
       end
+
       contentions.clear
     end
   end

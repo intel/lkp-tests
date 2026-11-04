@@ -53,6 +53,7 @@ data = Base64.encode64 Random.new(1234).bytes(MB)
 iterations = 0
 
 start_time = Time.now
+
 1.upto(REPEAT) do
   now = 0
   time = Time.now
@@ -75,6 +76,7 @@ start_time = Time.now
   puts "# #{i} iterations in #{now - time} seconds"
   iterations += i
 end
+
 seconds = Time.now - start_time
 
 puts "throughput: #{MB * iterations / seconds}"

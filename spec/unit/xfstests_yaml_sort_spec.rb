@@ -24,6 +24,7 @@ def xfstests_list_entry_groups(lines)
       current = []
     end
   end
+
   groups << current if current.size > 1
   groups
 end

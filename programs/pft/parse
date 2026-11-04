@@ -34,6 +34,7 @@ while (line = $stdin.gets)
     data.each_with_index do |v, i|
       puts "# #{clients}.#{keys[i]}: #{v.chomp('s')}"
     end
+
     puts "#{keys[-2]}: #{data[-2]}"
   end
 end

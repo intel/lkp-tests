@@ -67,6 +67,7 @@ rescue JSON::ParserError
     mpstat_update = ENV['RESULT_ROOT'] ? File.join(ENV['RESULT_ROOT'], 'mpstat_update') : "/tmp/mpstat_update-#{ENV.fetch('USER', nil)}"
 
     FileUtils.cp(mpstat, mpstat_update)
+
     File.open(mpstat_update, 'r+') do |io|
       io.seek(-2, IO::SEEK_END)
       str = io.gets
@@ -116,6 +117,7 @@ def get_array_result(prefix, array, results, idle_pct, iowait_pct)
     next unless item.instance_of?(Hash)
 
     key0, value0 = item.first
+
     item.each_key do |k_|
       next if k_ == key0
 
@@ -191,6 +193,7 @@ mpstat_hash['sysstat']['hosts'][0]['statistics'].each do |item|
       results['time'] = time
     end
   end
+
   display_result results
 end
 

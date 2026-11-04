@@ -89,11 +89,13 @@ def sort_stats(stat_records)
   stat_records.keys.sort_by do |stat|
     order1 = 0
     order2 = 0.0
+
     stat_records[stat].each do |record|
       key = stat_relevance(record)
       order1 = key[0]
       order2 += key[1]
     end
+
     order2 /= stat_records[stat].size
     - order1 - order2
   end
@@ -139,6 +141,7 @@ def filter_incomplete_run(hash)
   is_incomplete_runs.each_with_index do |val, index|
     delete_index_list << index if val == 1
   end
+
   delete_index_list.reverse!
 
   hash.each_value do |v|
@@ -158,6 +161,7 @@ def samples_remove_boot_fails(matrix, samples)
 
     perf_samples << v
   end
+
   perf_samples
 end
 
@@ -565,6 +569,7 @@ def add_stats_to_matrix(stats, matrix)
 
   columns = 0
   matrix.each_value { |v| columns = v.size if columns < v.size }
+
   stats.each do |k, v|
     matrix[k] ||= []
     matrix[k] << 0 while matrix[k].size < columns
@@ -574,6 +579,7 @@ def add_stats_to_matrix(stats, matrix)
       matrix[k] << v
     end
   end
+
   matrix
 end
 
@@ -590,6 +596,7 @@ def matrix_from_stats_files(stats_files, stats_field = nil, add_source: true)
     stats['stats_source'] ||= stats_file if add_source
     matrix = add_stats_to_matrix(stats, matrix)
   end
+
   matrix
 end
 

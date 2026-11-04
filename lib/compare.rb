@@ -51,6 +51,7 @@ class AxesGrouper
       ad_as = ad.axes
       as.select! { |k, v| v && v == ad_as[k] }
     end
+
     as
   end
 end
@@ -185,6 +186,7 @@ module Compare
           log_warn "#{_rt.path} not exist"
         end
       end
+
       return [] if mrts.empty?
 
       if sort_mresult_roots
@@ -192,6 +194,7 @@ module Compare
           git = axis_key_git(k)
           [k, git] if git
         end
+
         skeys.compact!
         unless skeys.empty?
           keys_values = skeys.map do |k, git|
@@ -200,6 +203,7 @@ module Compare
             values.uniq!
             [k, commits_to_string(git.sort_commits(values))]
           end
+
           mrts.sort_by! do |_rt|
             axes = _rt.axes
             keys_values.map do |k, values|
@@ -222,6 +226,7 @@ module Compare
                       .set_ignore_common_axes(@compare_different_rts)
                       .set_group_axis_keys(@compare_axis_keys)
                       .group
+
       groups.filter_map do |g|
         next if g.axes_data.size < 2
 
@@ -357,8 +362,10 @@ module Compare
           mv = matrix[k]
           matrix[k].delete_at(mv.index(v)) if mv.is_a?(Array) && mv.index(v)
         end
+
         matrix['stats_source'].delete_at(matrix['stats_source'].index(stats_path))
       end
+
       matrix
     end
 
@@ -372,6 +379,7 @@ module Compare
 
     def complete_matrixes(ms = nil)
       ms ||= matrixes
+
       mresult_roots.zip(ms).map do |_rt, m|
         _rt.complete_matrix m
       end
@@ -389,9 +397,11 @@ module Compare
 
     def all_stat_keys
       stat_keys = []
+
       matrixes.each do |m|
         stat_keys |= m.keys
       end
+
       stat_keys.delete 'stats_source'
       stat_keys
     end
@@ -413,6 +423,7 @@ module Compare
         changes = _get_changed_stats(m, m0, options)
         changed_stat_keys |= changes.keys if changes
       end
+
       changed_stat_keys
     end
 
@@ -449,6 +460,7 @@ module Compare
         re = Regexp.new(sre)
         stats.reject! { |stat_key| re.match stat_key }
       end
+
       stats
     end
 
@@ -524,6 +536,7 @@ module Compare
         aruns = 1
         cruns = 1
       end
+
       changed_stat_keys(ms).each do |stat_key|
         failure = StatClassifier.function_stat?(stat_key)
         tms = failure ? ms : cms
@@ -535,9 +548,11 @@ module Compare
           VALUES => tms.map { |m| m[stat_key] },
           RUNS => truns
         }
+
         calc_funcs.each do |calc_func|
           calc_func.call(stat)
         end
+
         yield stat
       end
     rescue StandardError
@@ -557,9 +572,11 @@ module Compare
     class << self
       def from_data(data)
         comparer = Comparer.from_data data[:comparer]
+
         _rts = data[:mresult_roots].map do |_rtd|
           NMResultRoot.from_data _rtd
         end
+
         comparer.set_mresult_roots _rts
         new comparer, data[:axes], data[:compare_axeses], _rts
       end
@@ -666,6 +683,7 @@ module Compare
             end
           end
         end
+
         if @include_runs
           g = @group_result.group
           m[RUNS_STAT_KEY] = g.runs
@@ -682,6 +700,7 @@ module Compare
           sort_key = @sort_stat_key ||
                      (@axis_prefix + cas_keys[0])
         end
+
         axis_converter = lambda { |axis_key|
           if @axes_as_num && (@axes_as_num == true ||
                   @axes_as_num.index(axis_key))
@@ -698,6 +717,7 @@ module Compare
             conv.call(as[axis_key])
           end
         end
+
         m.merge!(matrix)
         m = sort_matrix(m, sort_key) if @sort
         m
@@ -785,10 +805,12 @@ module Compare
         stat[CHANGES] = avgs.drop(1).map do |avg|
           avg - avg0
         end
+
         stat[ABS_CHANGES] = true
       else
         # To avoid divide 0 problem
         avg0 = 1e-100 if avg0.zero?
+
         stat[CHANGES] = avgs.drop(1).map do |avg|
           100.0 * (avg - avg0) / avg0
         end
@@ -827,10 +849,12 @@ module Compare
         stat_base_map[base] ||= stat[FAILURE] ? -10_000 : 0
         stat_base_map[base] += 1
       end
+
       LKP::Programs.all_tests_set.each do |test|
         c = stat_base_map[test]
         stat_base_map[test] = 0 if c&.positive?
       end
+
       stats.sort_by! do |stat|
         [
           stat_base_map[stat[STAT_BASE]],
@@ -838,6 +862,7 @@ module Compare
           stat[CHANGES]
         ]
       end
+
       stats.each
     end
 
@@ -910,14 +935,17 @@ module Compare
         nk, nv = axis_format k, v
         naxes[nk] = nv
       end
+
       naxes
     end
 
     def show_group_header(group)
       common_axes = axes_format group.axes
+
       compare_axeses = group.compare_axeses.map do |axes|
         axes_format axes
       end
+
       puts '========================================================================================='
       if common_axes.empty?
         group.mresult_roots.each do |rt|
@@ -929,21 +957,27 @@ module Compare
         printf "  %s\n\n", common_axes.values.join('/')
       end
       printf "%s: \n", compare_axeses[0].keys.join('/')
+
       compare_axeses.each do |compare_axes|
         printf "  %s\n", compare_axes.values.join('/')
       end
+
       puts
       first_width = ABS_WIDTH + ERR_WIDTH
       width = first_width + REL_WIDTH + 1
       printf "%#{first_width}s ", compare_axeses[0].values.join('/')[0...first_width]
+
       compare_axeses.drop(1).each do |compare_axes|
         printf "%#{width}s ", compare_axes.values.join('/')[0...width]
       end
+
       puts
       printf "#{'-' * first_width} "
+
       compare_axeses.drop(1).size.times do
         printf "#{'-' * width} "
       end
+
       puts
     end
 
@@ -980,6 +1014,7 @@ module Compare
 
       unless failure.empty?
         show_failure_header(nr_header) unless compact_show
+
         failure.each do |stat|
           show_failure_change stat
           show_stat stat
@@ -988,6 +1023,7 @@ module Compare
 
       unless perf.empty?
         show_perf_header(nr_header) unless compact_show
+
         perf.each do |stat|
           show_perf_change stat
           show_stat stat
@@ -1010,6 +1046,7 @@ module Compare
         stat_map[key] ||= []
         stat_map[key] << stat
       end
+
       stat_map
     end
 
@@ -1017,10 +1054,12 @@ module Compare
       stat_enums = compare_result.map do |d|
         sort_stats d.stat_enum
       end
+
       stat_enum = EnumeratorCollection.new(*stat_enums)
       stat_map = group_by_stat(stat_enum)
       stat_map.each do |stat_key, stats|
         puts "#{stat_key}:"
+
         stats.each do |stat|
           if stat[FAILURE]
             show_failure_change stat
@@ -1079,6 +1118,7 @@ module Compare
       _rts = commits.map do |c|
         DataStore::Collection.new(MResultRootTableSet.instance.linux_perf_table, 'commit' => c.to_s).to_a
       end.flatten
+
       _rts.select! do |_rt|
         axes = _rt.axes
         testcase = axes[TESTCASE_AXIS_KEY]
@@ -1089,6 +1129,7 @@ module Compare
 
         true
       end
+
       compare_axis_keys = [COMMIT_AXIS_KEY]
       comparer = Comparer.new
       comparer.set_mresult_roots(_rts)
@@ -1164,6 +1205,7 @@ module Compare
           return nil
         end
       end
+
       argv = ['-h'] if argv.empty?
       argv = opt_parser.parse(argv)
 
@@ -1228,13 +1270,16 @@ module Compare
       _rt = "#{RESULT_ROOT_DIR}/lkp-sb02/sysbench-fileio/performance-600s-100%-1HDD-ext4-64G-1024f-seqrd-sync/debian-x86_64-2015-02-07.cgz/x86_64-rhel/"
       _rts = %w[9eccca0843205f87c00404b663188b88eb248051 06e5801b8cb3fc057d88cb4dc03c0b64b2744cda]
              .map { |c| MResultRoot.new(_rt + c) }
+
       _rts.each do |_rt|
         puts _rt.runs
       end
+
       comparer = Comparer.new
       comparer.set_mresult_roots(_rts)
               .set_compare_axis_keys([COMMIT_AXIS_KEY])
               .set_use_all_stats(false)
+
       page do
         comparer.compare
       end
@@ -1250,6 +1295,7 @@ module Compare
       comparer = Comparer.new
       comparer.set_mresult_roots(_result_roots)
               .set_compare_axis_keys(compare_axis_keys)
+
       pager do
         comparer.compare
       end

@@ -22,6 +22,7 @@ end
 
 compare_average = 0
 compare_count = 0
+
 { 'total_wait_time' => 0, 'total_sch_delay' => 1, 'total_wait_and_delay' => 2 }.each do |type, i|
   v = total_perf_sched[i].flatten
   average = (v.sum(0.0) / v.size).round(3)

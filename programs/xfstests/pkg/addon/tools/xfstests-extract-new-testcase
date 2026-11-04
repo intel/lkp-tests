@@ -9,12 +9,15 @@ options = Hash.new { |h, k| h[k] = [] }
 
 opt_parser = OptionParser.new do |opts|
   opts.banner = "Usage: ./#{File.basename $PROGRAM_NAME} [options]  -n GROUP_NUMBER -p ext4_result_path -p xfs_result_path -p btrfs_result_path"
+
   opts.on('-n GROUP_NUMBER', '--group-number GROUP_NUMBER', 'number of generic group') do |group_number|
     options['number'] = group_number.to_i
   end
+
   opts.on('-p RESULT_PATH', '--result-path RESULT_PATH', 'result path of generic-fs-all') do |path|
     options['paths'] << path
   end
+
   opts.on('-h', '--help', 'Prints this help') do
     puts opts
     exit
@@ -64,6 +67,7 @@ end
 
 def generate_group_by_time(group_number, each_test_time)
   group_number = group_number.to_i
+
   each_test_time.each do |test_case, time|
     # Count time using the max time.
     each_test_time[test_case] = time.max.to_i
@@ -89,6 +93,7 @@ def generate_generic_group(group_number, result_paths, each_test_time)
   result_paths.each do |path|
     handle_all_tests path, each_test_time
   end
+
   generate_group_by_time group_number, each_test_time
 end
 

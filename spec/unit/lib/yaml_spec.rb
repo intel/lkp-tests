@@ -136,6 +136,7 @@ describe 'yaml_merge_included_files with overrides' do
         nested_child: value_child
     YAML
   end
+
   let(:include_filename) { '/tmp/temp_include_ignore.yaml' }
   # Ensure clean absolute path for verify
   let(:absolute_path) { include_filename }

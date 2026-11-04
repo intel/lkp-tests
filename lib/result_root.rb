@@ -59,6 +59,7 @@ class ResultRoot < CResultRoot
     %w[queue job_state].each do |k|
       m[k] = j[k]
     end
+
     m['create_time'] = rt_create_time_from_job j
     m
   end
@@ -113,6 +114,7 @@ class ResultRootCollection
     files = Dir[File.join KTEST_PATHS_DIR, date_glob, "#{date_glob}-*"]
     files.sort!
     files.reverse!
+
     files.each do |fn|
       File.open(fn) do |f|
         f.readlines.reverse!.each do |rtp|
@@ -272,6 +274,7 @@ class MResultRootCollection
       set_prop f, conditions[f]
       cond.delete f
     end
+
     @other_conditions = cond
   end
 
@@ -285,6 +288,7 @@ class MResultRootCollection
     ResultPath::MAXIS_KEYS.each do |k|
       result_path[k] = get_prop(k) || '.*'
     end
+
     result_path._result_root
   end
 
@@ -292,10 +296,13 @@ class MResultRootCollection
     return enum_for(__method__) unless block_given?
 
     cmdline = "grep -he '#{pattern}' #{KTEST_PATHS_DIR}/*/????-??-??-*"
+
     @other_conditions.each_value do |ocond|
       cmdline += " | grep -e '#{ocond}'"
     end
+
     cmdline += " | sed -e 's#[0-9]\\+/$##' | sort | uniq"
+
     Bash.run(cmdline, stream: true) do |line|
       _rtp = line.strip
       yield MResultRoot.new _rtp.strip if MResultRoot.valid? _rtp
@@ -322,6 +329,7 @@ class MResultRootCollection
         @other_conditions.delete f
       end
     end
+
     self
   end
 end
@@ -333,9 +341,11 @@ def convert_one_mresult_root(_rt)
     false
   else
     n.create_storage_link(_rt.path)
+
     n.update_desc do |desc|
       desc.update(_rt.desc)
     end
+
     n.index(force: true)
     true
   end
@@ -352,11 +362,13 @@ def convert_all_mresult_root(date_from_in = nil, date_to_in = nil)
   n = 0
   while date <= date_to
     rtc.apply_date(date)
+
     rtc.each do |rt|
       n += 1
       _rt = rt._result_root
       puts "#{n}: #{_rt}" if convert_one_mresult_root(_rt)
     end
+
     date += ONE_DAY
   end
 end

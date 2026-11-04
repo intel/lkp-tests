@@ -28,11 +28,13 @@ $stdin.each_line do |line|
               values[0] + values[(cpus.size + 1)..].join('_')
             end
       sum = 0
+
       cpus.each_with_index do |cpu, i|
         val = values[i + 1].to_i
         sum += val
         puts "#{cpu}.#{key}: #{values[i + 1]}"
       end
+
       puts "#{key}: #{sum}"
     end
   end

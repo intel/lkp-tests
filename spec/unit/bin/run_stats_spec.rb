@@ -235,9 +235,11 @@ describe 'bin/run-stats' do
         make_program('quietprog')
         etc_dir = File.join(@tmp, 'etc')
         FileUtils.mkdir_p(etc_dir)
+
         Dir.children(File.join(LKP_SRC, 'etc')).each do |entry|
           File.symlink(File.join(LKP_SRC, 'etc', entry), File.join(etc_dir, entry)) unless entry == 'stat-classifier.yml'
         end
+
         File.write(File.join(etc_dir, 'stat-classifier.yml'),
                    File.read(File.join(LKP_SRC, 'etc/stat-classifier.yml')).sub(/^fail:\n/, "fail:\n  quietprog: .+\n"))
         FileUtils.rm_f(File.join(@lkp_src, 'etc'))

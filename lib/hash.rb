@@ -152,6 +152,7 @@ def escape_mongo_key(hash)
     end
     h[kk.tr '.', '․'] = v
   end
+
   h
 end
 
@@ -165,5 +166,6 @@ def unescape_mongo_key(hash)
     end
     h[k] = v
   end
+
   h
 end

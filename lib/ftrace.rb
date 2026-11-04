@@ -69,6 +69,7 @@ class TPEventFormat
 
   def initialize(name, args_desc)
     @name = name
+
     @args_conv = args_desc.to_h do |arg, format|
       if format =~ RE_INT_FMT
         [arg, Object.method(:Integer)]
@@ -107,6 +108,7 @@ class TPTrace
     @file = file
     @formats = {}
     fmts_dir || return
+
     Dir.glob(File.join(fmts_dir, '*.fmt')).each do |fmt_fn|
       File.open(fmt_fn) do |f|
         fmt = TPEventFormat.parse(f)
@@ -208,6 +210,7 @@ class FuncTrace
 
   def each
     block_given? || (return enum_for(__method__))
+
     @file.each_line do |line|
       (sample = FuncSample.parse(line)) || next
       yield sample

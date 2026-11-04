@@ -39,6 +39,7 @@ module Git
         ENV["GIT_CONFIG_KEY_#{i}"] = 'safe.directory'
         ENV["GIT_CONFIG_VALUE_#{i}"] = dir
       end
+
       ENV['GIT_CONFIG_COUNT'] = dirs.size.to_s
     end
 

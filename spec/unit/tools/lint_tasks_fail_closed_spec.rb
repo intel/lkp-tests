@@ -10,6 +10,7 @@ require 'tmpdir'
 describe 'lint rake tasks' do
   let(:root) { File.expand_path('../../..', __dir__) }
   let(:env) { { 'BUNDLE_GEMFILE' => File.join(root, 'Gemfile') } }
+
   let(:listing_stub) do
     <<~RUBY
       #!/usr/bin/env ruby
@@ -20,6 +21,7 @@ describe 'lint rake tasks' do
   def run_task(task, lint_files_body)
     out = nil
     status = nil
+
     Dir.mktmpdir('lint-tasks-spec') do |dir|
       FileUtils.cp(File.join(root, 'Rakefile'), dir)
       FileUtils.mkdir_p(File.join(dir, 'tools/verify'))
@@ -29,6 +31,7 @@ describe 'lint rake tasks' do
       File.write(File.join(dir, 'clean.sh'), "#!/bin/bash\necho ok\n")
       out, status = Open3.capture2e(env, 'bundle', 'exec', 'rake', task, chdir: dir)
     end
+
     [out, status]
   end
 

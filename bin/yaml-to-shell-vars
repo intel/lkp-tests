@@ -45,6 +45,7 @@ def get_simple_value(v)
         vv.to_s
       end
     end
+
     v.join "\n"
   else
     v.to_s

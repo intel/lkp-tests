@@ -70,6 +70,7 @@ class IrqAnalysis
         @last = sample
       end
     end
+
     produce_result
   end
 end
@@ -95,6 +96,7 @@ def extract_ftrace
       samples_array << sample
     end
   end
+
   samples_array
 end
 

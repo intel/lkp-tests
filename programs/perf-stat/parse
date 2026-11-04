@@ -135,6 +135,7 @@ class PerfStatParser
         @results_sum[key] += value
         @results_nr[key] += @interval_results_nr[key]
       end
+
       @interval_nr += 1
     end
 
@@ -146,9 +147,11 @@ class PerfStatParser
   def update_interval(prev_time, time)
     interval = time - prev_time
     puts "time: #{time}"
+
     @interval_results_sum.each do |key, value|
       puts "i.#{key}: #{value / interval}"
     end
+
     calc_addon_keys(@interval_results_sum, @interval_results_nr,
                     interval, 1, 'i.')
   end

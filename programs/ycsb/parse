@@ -158,4 +158,5 @@ parser = YcsbParser.new
 $stdin.each_line do |line|
   parser.parse(line)
 end
+
 parser.print_summary

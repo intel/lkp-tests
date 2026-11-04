@@ -15,10 +15,12 @@ describe 'local run' do
     @tmp_file = @tmp_dir.path('run-env-tmp.rb')
     FileUtils.cp "#{LKP_SRC}/lib/run_env.rb", @tmp_file
     s = ''
+
     File.open(@tmp_file, 'r') do |f|
       f.each_line { |l| s += l.gsub(/\#{LKP_SRC}\/hosts\//, "#{@tmp_dir}/") }
       f.rewind
     end
+
     File.write(@tmp_file, s)
 
     require @tmp_file

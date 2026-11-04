@@ -117,6 +117,7 @@ describe 'tools/verify/lint-files' do
           FileUtils.mkdir_p(File.join(dir, skipped))
           write_file(dir, File.join(skipped, 'a.rb'), "x = 1\n")
         end
+
         write_file(dir, 'a.rb', "x = 1\n")
 
         expect(lint_files('ruby')).to eq(['a.rb'])

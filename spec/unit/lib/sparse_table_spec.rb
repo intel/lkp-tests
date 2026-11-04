@@ -111,6 +111,7 @@ describe SparseTable do
         sparse_table.add_summary_row do |_col, values|
           values.sum(&:to_i) * 2
         end
+
         expect(sparse_table['Total', 'c1']).to eq(60) # (10+20)*2
         expect(sparse_table['Total', 'c2']).to eq(20) # (5+5)*2
       end
@@ -119,6 +120,7 @@ describe SparseTable do
         sparse_table.add_summary_row do |col, values|
           col == 'c1' ? values.sum : 0
         end
+
         expect(sparse_table['Total', 'c1']).to eq(30)
         expect(sparse_table['Total', 'c2']).to eq(0)
       end
@@ -157,6 +159,7 @@ describe SparseTable do
       copy = sparse_table.transform do |_i, _j, value|
         value * 10
       end
+
       expect(copy['r1', 'c1']).to eq(10)
       expect(copy['r1', 'c2']).to eq(20)
     end
@@ -165,6 +168,7 @@ describe SparseTable do
       copy = sparse_table.transform do |_i, j, value|
         j == 'c1' ? value + 100 : value
       end
+
       expect(copy['r1', 'c1']).to eq(101)
       expect(copy['r1', 'c2']).to eq(2)
     end

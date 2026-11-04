@@ -15,6 +15,7 @@ describe 'Git::Base#gcommit caching' do
       `git config user.email test@example.com`
       `git config user.name Test`
     end
+
     commit_file('1', 'first')
   end
 

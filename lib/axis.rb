@@ -45,6 +45,7 @@ def axes_gcommit(axes)
     k, v = axis_gcommit(k, v)
     naxes[k] = v
   end
+
   naxes
 end
 

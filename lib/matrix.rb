@@ -33,6 +33,7 @@ def max_cols(matrix)
   matrix.each_value do |v|
     cols = v.size if cols < v.size
   end
+
   cols
 end
 
@@ -41,6 +42,7 @@ def matrix_fill_missing_zeros(matrix)
   matrix.each_value do |v|
     v << 0 while v.size < cols
   end
+
   matrix
 end
 
@@ -52,6 +54,7 @@ def add_performance_per_watt(stats, matrix)
   return unless kpi_stats
 
   performance = 0
+
   kpi_stats.each do |stat, weight|
     next if 'boot-time.dhcp' =~ /^{stat}$/
     next if 'boot-time.boot' =~ /^{stat}$/
@@ -153,6 +156,7 @@ def create_stats_matrix(result_root)
                  end
       stats["#{k}.max"] = v.max if add_max_latency?(k)
     end
+
     matrix.merge! monitor_stats
   end
 
@@ -209,6 +213,7 @@ def shrink_matrix(matrix, max_cols)
     v.shift n
     empty_keys << k if v.empty?
   end
+
   empty_keys.each { |k| matrix.delete k }
 end
 
@@ -309,6 +314,7 @@ def merge_matrixes(matrixes)
   matrixes.each do |m|
     add_stats_to_matrix(m, mresult)
   end
+
   mresult
 end
 
@@ -335,16 +341,19 @@ def sort_matrix(matrix, key)
   t.sort_by! do |vs|
     vs[key_index]
   end
+
   values = t.transpose
   m = {}
   matrix.keys.each_with_index do |k, i|
     m[k] = values[i]
   end
+
   m
 end
 
 def save_matrix_as_csv(file, matrix, sep = ' ', fill = -1, _header: true)
   fill && cols = matrix.map { |_k, v| v.size }.max
+
   matrix.each do |k, vs|
     vs = Array vs
     fill && vs += [fill] * (cols - vs.size)
@@ -373,6 +382,7 @@ def read_matrix_from_csv_file(file_name)
     key = values.shift
     matrix[key] = values.map { |v| convert[v] }
   end
+
   matrix
 end
 
@@ -380,10 +390,12 @@ def print_matrix(matrix)
   ks = matrix.map { |k, _vs| k.size }.max
   matrix.each do |k, vs|
     printf "%-#{ks}s ", k
+
     vs.each do |v|
       s = format_number(v)
       printf '%-12s', s
     end
+
     puts
   end
 end

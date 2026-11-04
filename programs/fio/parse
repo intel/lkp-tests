@@ -19,6 +19,7 @@ def parse_op_stats(stats, ops, res_op)
   res_clat = res_op['clat'] || res_op['clat_ns']
   stats["#{ops}_clat_mean_ns"] = res_clat['mean']
   stats["#{ops}_clat_stddev"] = res_clat['stddev']
+
   res_clat['percentile']&.each do |p, v|
     next unless PERCENTILES.include?(p)
 
@@ -83,6 +84,7 @@ def combine_stats(per_instance)
     additive = k == :workload || k.to_s.end_with?('_iops', '_bw_MBps')
     combined[k] = additive ? values.sum : values.sum.to_f / values.size
   end
+
   combined
 end
 

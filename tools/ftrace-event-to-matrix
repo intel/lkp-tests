@@ -46,6 +46,7 @@ class FtraceEventToMatrix
         @options[:fmt_dir] = fmt_dir
       end
     end
+
     option_parser.parse!
   end
 
@@ -61,6 +62,7 @@ class FtraceEventToMatrix
       ktime = "#{kpfx}.time"
       @matrix[ktime] ||= []
       @matrix[ktime] << sample.timestamp
+
       sample.data.each do |k, v|
         next if @keys_set.include? k
 

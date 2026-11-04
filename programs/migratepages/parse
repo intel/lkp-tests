@@ -6,6 +6,7 @@ def parse
   start_pages = 0
   end_pages = 0
   duration = 1
+
   $stdin.each_line do |line|
     case line
     when /start:\s+pgmigrate_success\s+(\d+)/

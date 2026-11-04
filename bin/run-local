@@ -82,6 +82,7 @@ def create_result_root(_result_root)
     FileUtils.mkdir_p result_root, mode: 0o2775
     return result_root
   end
+
   log_warn "cannot create more result_roots under #{_result_root}"
   nil
 end
@@ -158,6 +159,7 @@ save_paths(result_root, user)
 system 'killall', '-q', "#{LKP_SRC}/bin/event/wakeup"
 
 run_job_status = 0
+
 with_thp_enabled do
   system job_script, 'run_job'
   run_job_status = $CHILD_STATUS.exitstatus

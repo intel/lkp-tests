@@ -20,6 +20,7 @@ def parse
       item0, *ritems = line.split
       k, v = item0.split '='
       puts "#{cg}.#{k}: #{v}" if v
+
       ritems.each do |item|
         sk, sv = item.split '='
         puts "#{cg}.#{k}.#{sk}: #{sv}" if sv

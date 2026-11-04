@@ -36,6 +36,7 @@ def expand_shell_var(env, o)
     s.split.each do |f|
       Dir.glob(f).each { |d| files[File.realpath d] = d }
     end
+
     s = files.keys.sort_by do |dev|
       dev =~ /(\d+)$/
       $1.to_i
@@ -61,6 +62,7 @@ def expand_toplevel_vars(env, hash)
       vars[key] = expand_shell_var(env, val)
     end
   end
+
   vars
 end
 
@@ -108,6 +110,7 @@ class Programs
 
         programs[file] = path
       end
+
       programs.freeze
     end
     cache_method :create
@@ -127,6 +130,7 @@ def atomic_save_yaml_json(object, file)
     end
     file.write(lines)
   end
+
   FileUtils.mv temp_file, file, force: true
 end
 
@@ -145,6 +149,7 @@ def replace_symbol_keys(hash)
   hash.each do |k, v|
     sh[k.to_s] = v
   end
+
   sh
 end
 
@@ -161,6 +166,7 @@ def read_param_map_rules(file)
 
     prev_rule = Regexp.new $1
   end
+
   rules[prev_rule] = head if prev_rule
   rules
 end
@@ -330,12 +336,15 @@ class Job
     revise_hash(job, deepcopy(@job2), overwrite_top_keys: true)
     revise_hash(job, deepcopy(@overrides), overwrite_top_keys: true)
     job['___'] = nil
+
     expand_each_in(job, @dims_to_expand) do |h, k, v|
       h.delete(k) if v.is_a?(Array)
     end
+
     @jobx = job
     expand_params(run_scripts: false)
     @jobx = nil
+
     for_each_in(job, i.keys) do |_pk, _h, k, v|
       job['___'] = v
 
@@ -369,6 +378,7 @@ class Job
       c = v
       prefix = ''
       hit = nil
+
       loop do
         a, b, c = c.partition(/[:-]/)
         prefix += a
@@ -422,6 +432,7 @@ class Job
         type.each do |t|
           p.merge! available_programs(t)
         end
+
         p
       when :workload_and_monitors
         # This is all scripts that run in testbox.
@@ -516,10 +527,12 @@ class Job
           h[k] = vv
           each_job(&block)
         end
+
         h[k] = v
         return
       end
     end
+
     job = deepcopy self
     job.load_defaults first_time: false
     job.delete :no_defaults
@@ -534,6 +547,7 @@ class Job
     load_defaults
     each_job_init
     each_job(&)
+
     @jobs.each do |hash|
       @job = deepcopy(job)
       @job2 = hash
@@ -593,6 +607,7 @@ class Job
     each_program(:monitors) do |k, _v|
       m << k
     end
+
     m
   end
 
@@ -602,6 +617,7 @@ class Job
     sorted_params = sorted_params.sort_by { |k, _v, _option_type| k }
 
     path = ''
+
     sorted_params.each do |k, v, option_type|
       if option_type == '='
         path += if v && v != ''
@@ -641,6 +657,7 @@ class Job
           end
         end
       end
+
       [maps, ruby_scripts, misc_scripts]
     end
   end
@@ -668,6 +685,7 @@ class Job
         nil
       end
     end
+
     hash[key] = replace_symbol_keys(output) if output
   end
 
@@ -689,6 +707,7 @@ class Job
         job_env[program] = env.to_s
       end
     end
+
     job_env
   end
 
@@ -719,6 +738,7 @@ class Job
         file = maps[k]
         map_param(h, k, v, file)
       end
+
       return true unless run_scripts
 
       for_each_in(@jobx, ruby_scripts.keys.to_set) do |_pk, h, k, v|
@@ -726,7 +746,9 @@ class Job
         file = ruby_scripts[k]
         evaluate_param(h, k, v, file)
       end
+
       @filter_env = top_env(@jobx).merge(job_env(@jobx))
+
       for_each_in(top_env(@jobx), misc_scripts.keys.to_set) do |_pk, h, k, v|
         hash = h
         file = misc_scripts[k]
@@ -759,9 +781,11 @@ class Job
     as['compiler'] ||= LKP_DEFAULT_COMPILER if path_scheme.include? 'compiler'
 
     as['rootfs'] = rootfs_filename as['rootfs'] if as.key? 'rootfs'
+
     each_param do |k, v, option_type|
       as[k] = v.to_s if option_type == '=' || v
     end
+
     as
   end
 

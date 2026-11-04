@@ -122,6 +122,7 @@ describe 'stats' do
               expect(result).to be_empty.or be_nil
             else
               expect(result.keys).to match_array(expected.keys)
+
               expected.each do |stat_key, expected_values|
                 actual = result[stat_key].dup
                 actual.delete('ttl')

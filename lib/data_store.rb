@@ -74,9 +74,11 @@ module DataStore
 
     def from_data(elayout)
       @maps = []
+
       elayout[MAPS].each do |em|
         add_map(em)
       end
+
       @compress_matrix = elayout[COMPRESS_MATRIX]
     end
 
@@ -128,6 +130,7 @@ module DataStore
 
         as.delete k
       end
+
       as.each.map do |k, v|
         "#{k}=#{v}"
       end.sort!.join('-')
@@ -142,6 +145,7 @@ module DataStore
           axes.fetch(k, '_').to_s
         end
       end
+
       map_dir(map, map_values)
     end
 
@@ -208,6 +212,7 @@ module DataStore
           indexes << cls.new(dir) if cls
         end
       end
+
       indexes
     end
 
@@ -269,6 +274,7 @@ module DataStore
         k, v = kv.split '='
         as[k] = v
       end
+
       as
     end
 
@@ -330,6 +336,7 @@ module DataStore
       k0, v0 = cond_arr[0]
       grep_cmdline = "grep -F -e '#{k0}=#{v0.to_s.empty? ? v0 : "#{v0}/"}'"
       ext_grep_cmdline = ''
+
       cond_arr.drop(1).each do |k, v|
         ext_grep_cmdline += " | grep -F -e '#{k}=#{v.to_s.empty? ? v : "#{v}/"}'"
       end
@@ -556,6 +563,7 @@ module DataStore
 
     def save_matrix(m)
       mkdir_p @path
+
       with_flock(path(LOCK_FILE)) do
         __save_matrix m
       end
@@ -563,6 +571,7 @@ module DataStore
 
     def update_matrix
       mkdir_p @path
+
       with_flock(path(LOCK_FILE)) do
         m = matrix
         yield m
@@ -583,6 +592,7 @@ module DataStore
 
     def save_desc(d)
       mkdir_p @path
+
       with_flock(path(LOCK_FILE)) do
         __save_desc d
       end
@@ -590,6 +600,7 @@ module DataStore
 
     def update_desc
       mkdir_p @path
+
       with_flock(path(LOCK_FILE)) do
         d = desc
         yield d if block_given?
@@ -716,6 +727,7 @@ module DataStore
       conditions.each do |k, v|
         @conditions[k] = v.to_s
       end
+
       @date = nil
       @exact = false
     end
@@ -788,6 +800,7 @@ module DataStore
 
     def index_node(node)
       @layout.map(node)
+
       @indexes.each do |idx|
         idx.index node
       end
@@ -795,6 +808,7 @@ module DataStore
 
     def unindex_node(node)
       @layout.unmap(node)
+
       @indexes.each do |idx|
         idx.delete node
       end
@@ -805,6 +819,7 @@ module DataStore
       indexes.sort_by! do |idx|
         idx.score(conditions)
       end
+
       indexes.last
     end
 
@@ -841,6 +856,7 @@ module DataStore
       axes.each do |k, v|
         naxes[k.to_s] = v.to_s
       end
+
       naxes
     end
 
@@ -855,9 +871,11 @@ module DataStore
                      Map::AXIS_KEYS => ['c'])
       layout.save
       layout.add_index DateIndex
+
       layout.add_index(AxisIndex, 'a') do |index|
         index.set_axis_keys ['a']
       end
+
       tbl = Table.open tbl_path
       %w[
         1c163f4c7b3f621efff9b28a47abb36f7378d783
@@ -874,15 +892,19 @@ module DataStore
           n.index
         end
       end
+
       puts 'all nodes:'
+
       tbl.collection.each do |n|
         puts "  node: #{n.axes}: #{n.matrix}"
       end
+
       puts "collection: 'b' => 'i'"
       coll = Collection.new tbl, 'b' => 'i'
       coll.each_stat do |s|
         puts "  stat: #{s}"
       end
+
       tbl
     end
   end

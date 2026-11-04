@@ -52,6 +52,7 @@ class ResultPath < Hash
     ps = path_scheme
 
     ndirs = dirs.size
+
     ps.each do |key|
       self[key] = dirs.shift
     end
@@ -115,6 +116,7 @@ class ResultPath < Hash
     keys.each.with_index do |k, i|
       kv[k] = values[i]
     end
+
     kv
   end
 

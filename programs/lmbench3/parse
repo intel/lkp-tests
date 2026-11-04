@@ -18,16 +18,19 @@ def largest_value
       value = temp_value
     end
   end
+
   value
 end
 
 def read_mb_sec
   bandwidth = 0
+
   $stdin.each_line do |line|
     break if line.chomp.empty?
 
     bandwidth = line.split[1].to_f
   end
+
   bandwidth
 end
 

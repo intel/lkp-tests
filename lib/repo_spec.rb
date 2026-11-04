@@ -135,6 +135,7 @@ class RepoSpec
       all.select { |repo_spec| repo_spec['maintained_subsystems'] }.each do |repo_spec|
         repo_spec['maintained_subsystems'].each { |subsystem| spec_hash[subsystem] << repo_spec }
       end
+
       spec_hash
     end
 

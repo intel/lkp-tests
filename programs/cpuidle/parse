@@ -10,6 +10,7 @@ def show_samples(samples)
   samples.each do |k, v|
     puts "#{k}: #{v.sum}"
   end
+
   samples.clear
 end
 

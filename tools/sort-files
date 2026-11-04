@@ -169,6 +169,7 @@ def sort_kconfig_region(region)
       flush.call(i)
     end
   end
+
   flush.call(region.length)
 
   result
@@ -275,6 +276,7 @@ def find_files(root)
       files << path
     end
   end
+
   files
 end
 
@@ -342,8 +344,10 @@ if ARGV[0]
 end
 
 status = 0
+
 target_files.each do |f|
   status = 1 unless sort_file(f, check: check)
 end
+
 puts "sort-files: #{target_files.size} files, #{status.zero? ? 'OK' : 'need sorting (see above)'}"
 exit status

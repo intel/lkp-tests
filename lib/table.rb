@@ -11,6 +11,7 @@ def longest_prefix(strings)
       prefix.chop!
     end
   end
+
   prefix
 end
 
@@ -25,6 +26,7 @@ def longest_suffix(strings)
       suffix[0] = ''
     end
   end
+
   suffix
 end
 
@@ -33,10 +35,12 @@ def to_table(matrix, head)
                           horizontal_boundary: '|',
                           boundary_intersection: '+'
   table.head = ['', *head]
+
   matrix.each do |k, v|
     v << '' while v.size < head.size
     table.rows << [k, *v]
   end
+
   table
 end
 
@@ -45,9 +49,11 @@ def to_rtable(matrix, head)
                           horizontal_boundary: '|',
                           boundary_intersection: '+'
   table.head = [*head, '']
+
   matrix.each do |k, v|
     v << '' while v.size < head.size
     table.rows << [*v, k]
   end
+
   table
 end

@@ -78,6 +78,7 @@ class SymbolSize
         @symbols << symbol
       end
     end
+
     @symbols
   end
 
@@ -104,6 +105,7 @@ class SymbolSize
     end
 
     invalid_nm_data = false
+
     @symbols.delete_if do |symbol|
       case symbol
       when /(.*\/)built-in.(a|o)$/
@@ -138,11 +140,13 @@ class SymbolSize
   def count_significant_changes
     @nr_significant_changes = 0
     @nr_significant_commits = 0
+
     @diff.each_value do |diff|
       nr = @symbols.count { |symbol| diff[symbol] && diff[symbol].abs >= MINIMAL_CHANGE }
       @nr_significant_commits += 1 if nr.positive?
       @nr_significant_changes += nr
     end
+
     @nr_significant_changes
   end
 
@@ -165,6 +169,7 @@ class SymbolSize
 
         sparse_changes << [delta, commit]
       end
+
       if sparse_changes.empty? || sparse_changes.size > thresh
         false
       else
@@ -184,6 +189,7 @@ class SymbolSize
             - v.first
           end
         end
+
         true
       end
     end
@@ -233,6 +239,7 @@ class SymbolSize
     table.head = %w[DELTA SYMBOL COMMIT]
 
     ret = 0
+
     @sparse_changes.each do |symbol, v|
       v.each do |delta, commit|
         next if delta.abs < MINIMAL_CHANGE / 2

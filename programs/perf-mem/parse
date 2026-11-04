@@ -64,6 +64,7 @@ def get_event_name(str)
   PERF_MEM_EVENT.each do |item|
     return item if str.include? item
   end
+
   str
 end
 
@@ -72,6 +73,7 @@ def output_result(event_name, weight, samples)
   total_weight = 0
   unit = 'weight'
   unit = 'cycles' if PERF_MEM_EVENT.index(event_name)
+
   weight.each_key do |mem_access|
     total_weight += weight[mem_access]
     total_samples += samples[mem_access]

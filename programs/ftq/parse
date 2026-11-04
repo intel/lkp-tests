@@ -14,6 +14,7 @@ if files.empty?
   log_error "can not find any log file at #{RESULT_ROOT}/results/"
   exit
 end
+
 files.each do |file|
   zopen(file) do |f|
     rdata = f.read
@@ -40,6 +41,7 @@ printf "mean: %d\n", mean
 perf_levels = [1, 25, 50, 75, 95, 98]
 
 start = 0
+
 perf_num_levels = perf_levels.each_with_index.map do |level, _i|
   lc = mean * level / 100
   nstart = data.bsearch_index { |n| n >= lc }

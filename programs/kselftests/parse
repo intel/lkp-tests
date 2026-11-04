@@ -580,6 +580,7 @@ class VmallocStater < Stater
       @tmp_stats.each do |key, value|
         stats.add test_name(@test_dir, $1, key), value
       end
+
       @tmp_stats = {}
     else
       super

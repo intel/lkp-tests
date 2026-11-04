@@ -64,6 +64,7 @@ describe 'kconfig %if/%elsif blocks' do
           fields << [:job, job_field] if job_field
         end
       end
+
       fields.uniq
     end
 
@@ -77,6 +78,7 @@ describe 'kconfig %if/%elsif blocks' do
         cond_text = line.strip.sub(/^%\s*(?:if|elsif)\s+/, '')
         extract_condition(cond_text)
       end
+
       [blocks, all_fields(marker_lines)]
     end
 
@@ -104,6 +106,7 @@ describe 'kconfig %if/%elsif blocks' do
           name = nil
         end
       end
+
       [lines, ranges]
     end
 
@@ -123,6 +126,7 @@ describe 'kconfig %if/%elsif blocks' do
           run = []
         end
       end
+
       runs << run unless run.empty?
       runs
     end
@@ -134,6 +138,7 @@ describe 'kconfig %if/%elsif blocks' do
         target = kind == :dunder ? dunder : top
         target[field] = 'placeholder'
       end
+
       top['___'] = dunder unless dunder.empty?
       top
     end
@@ -160,6 +165,7 @@ describe 'kconfig %if/%elsif blocks' do
       # %if/%elsif branch (e.g. kselftests, kselftests-bpf, kunit) is not
       # caught by the block-order check at all.
       lines, ranges = block_ranges(content)
+
       ranges.each do |name, start_i, end_i|
         next if name.nil?
 
@@ -248,6 +254,7 @@ describe 'kconfig flat need_kconfig: list order' do
       return nil if lines[scan_start..].any? { |l| l.strip.start_with?('% if', '% elsif') }
 
       end_idx = lines.length
+
       lines[scan_start..].each_with_index do |line, offset|
         next unless line =~ /^[A-Za-z_][\w.+-]*:/
 
@@ -260,6 +267,7 @@ describe 'kconfig flat need_kconfig: list order' do
         m = /^-\s+([A-Za-z0-9_]+)\b/.match(line)
         entries << m[1] if m
       end
+
       entries
     end
   end

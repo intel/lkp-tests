@@ -74,6 +74,7 @@ describe Bash do
         described_class.run('echo A; echo B', stream: true) do |line|
           lines << line
         end
+
         expect(lines).to include('A', 'B')
       end
 

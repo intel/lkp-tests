@@ -50,6 +50,7 @@ def fixup_dmesg_file(dmesg_file)
       tmpfile.puts line
     end
   end
+
   tmpfile.chmod 0o664
   tmpfile.close
   FileUtils.mv tmpfile.path, dmesg_file, force: true
@@ -331,6 +332,7 @@ def oops_to_bisect_pattern(line)
       patterns << w
     end
   end
+
   patterns.shift while patterns[0] == '.*'
   patterns.pop   if patterns[-1] == '.*'
   patterns.join(' ')
@@ -676,6 +678,7 @@ def put_dmesg_signatures(error_stamps, reports)
       Array(found).map { |name| "#{prefix}:#{error_id}@#{name}: 1" }
     end
   end
+
   puts
   puts "signature_version: #{SIGNATURE_VERSION}"
   puts signatures
@@ -683,6 +686,7 @@ end
 
 def put_dmesg_stamps(error_stamps)
   puts
+
   error_stamps.each do |error_id, timestamp|
     puts "timestamp:#{error_id}: #{timestamp}"
   end

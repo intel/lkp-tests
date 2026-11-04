@@ -126,6 +126,7 @@ def plot_it(matrix_stat_arr, options)
     kstat, tstat = split_stat_titles(stat, options)
     lines << [matrix, kstat, tstat]
   end
+
   plotter.set_output_file_name(options[:output_path])
          .set_lines(lines)
          .plot

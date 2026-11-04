@@ -11,6 +11,7 @@ while (line = $stdin.gets)
     data[2..].each_with_index do |v, i|
       puts "#{keys[i]}: #{v}"
     end
+
     exit
   end
 end

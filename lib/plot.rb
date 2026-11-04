@@ -76,6 +76,7 @@ def mmplot(matrix1, matrix2, fields, title_prefix = nil, output_path: nil)
       end
     end
   end
+
   files
 end
 
@@ -155,6 +156,7 @@ class MMatrixPlotter < MatrixPlotterBase
     @lines.each do |matrix, y_stat_key, _line_title|
       return true if check_line(matrix[y_stat_key])
     end
+
     false
   end
 
@@ -187,6 +189,7 @@ class MMatrixPlotter < MatrixPlotterBase
         p.ytics 'nomirror'
 
         y_min, y_max = nil
+
         @lines.each do |matrix, y_stat_key, line_title|
           values_all = matrix[y_stat_key]
           next unless values_all
@@ -219,6 +222,7 @@ class MMatrixPlotter < MatrixPlotterBase
             end
           end
         end
+
         y_size = y_max - y_min
         y_size = y_min if y_size.zero?
         y_min -= y_size * @y_margin
@@ -275,6 +279,7 @@ class MMatrixPlotter < MatrixPlotterBase
         y_stat_max = []
         y_stat_min = []
         z_stat = []
+
         @lines.each do |matrix, y_stat_key, _line_title|
           values = matrix[y_stat_key]
           next unless check_line(values)

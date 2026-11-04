@@ -31,6 +31,7 @@ while (line = $stdin.gets)
     (1..4).each do |_i|
       puts "node#{node}.#{zone}.pagesets.cpu#{cpu}.#{$1.tr(' ', '_')}: #{$2}" if $stdin.gets =~ /\s*([a-zA-Z].*):\s*([0-9]+)/
     end
+
     tag = ''
   when /pages free\s*([0-9]+)/
     tag = 'pages'

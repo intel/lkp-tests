@@ -29,6 +29,7 @@ end
 
   def prop_with(*props)
     prop_accessor(*props)
+
     props.each do |prop|
       class_eval %{
 def with_#{prop}(*values)

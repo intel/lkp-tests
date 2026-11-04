@@ -93,8 +93,10 @@ def refine_job_file(jobfile)
       p = line.match(/^(:|)#! .*\.yaml(:|)$/) if line =~ /^(:|)#! /
       f.puts line if p
     end
+
     f
   end
+
   file.path
 end
 
@@ -111,6 +113,7 @@ ARGV.each do |jobfile|
   jobs['node_roles'] = 'server client' if jobs['cluster']
   jobs[:no_defaults] = true if @opt_no_defaults
   jobs.overrides = opt_set_key_value
+
   jobs.each_jobs do |job|
     unit_jobfile = "#{prefix}-#{job.path_params}"
     Job::EXPAND_DIMS.grep(/commit/)

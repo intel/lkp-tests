@@ -104,6 +104,7 @@ def walk_repo
     Find.prune if File.directory?(path) && path != ROOT && (SKIPPED_DIRS + ignored).include?(File.basename(path))
     files << path.delete_prefix("#{ROOT}/") if File.file?(path)
   end
+
   files
 end
 
@@ -127,6 +128,7 @@ def parse_options
     o.on('-0', 'separate the output with NUL') { options[:separator] = "\0" }
     o.on('--except YAML', 'also drop the paths listed in YAML') { |yaml| options[:except] << yaml }
   end
+
   parser.parse!
   abort(parser.to_s) unless LANGUAGES.include?(ARGV.first)
   options

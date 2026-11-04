@@ -4,6 +4,7 @@ require "#{LKP_SRC}/lib/dirable"
 
 describe LKP::Dirable do
   let(:dir) { Dir.mktmpdir }
+
   let(:klass) do
     Class.new do
       include LKP::Dirable
@@ -15,6 +16,7 @@ describe LKP::Dirable do
       end
     end
   end
+
   let(:dirable) { klass.new(dir) }
 
   after { FileUtils.remove_entry(dir) }

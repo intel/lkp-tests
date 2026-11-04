@@ -39,6 +39,7 @@ CSV.foreach(toplev_csv) do |row|
       key_arr.push item
     end
   end
+
   key = key_arr.join('.')
   puts "#{key}: #{bottleneck_value}"
 end

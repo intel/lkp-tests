@@ -77,6 +77,7 @@ def __commit_tag(commit)
   tags.each do |tag|
     return tag if linus_tags.include? tag
   end
+
   tags[0]
 end
 
@@ -165,6 +166,7 @@ def compare_version(aa, bb)
       return -direction
     end
   end
+
   0
 end
 
@@ -186,6 +188,7 @@ def get_tags(pattern, _committer)
     # next unless committer == nil or committer == git_committer_name(tag)
     tags << tag
   end
+
   tags
 end
 
@@ -200,6 +203,7 @@ def __linus_tags
   tags.each_with_index do |tag, i|
     tags_order[tag] = -i
   end
+
   tags_order
 end
 

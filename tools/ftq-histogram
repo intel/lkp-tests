@@ -22,6 +22,7 @@ def read_ftq_data(results_dir)
     sfdata.slice!(0, ndel)
     data.concat(sfdata.map(&:to_i))
   end
+
   data
 end
 
@@ -42,6 +43,7 @@ end
 
 def print_histogram(histogram, output_num)
   histogram.sort_by! { |_sl, _el, n| -n }
+
   histogram.first(output_num).each do |slevel, elevel, num|
     printf "mean.%d-%d%%: %g\n", slevel, elevel, num
   end

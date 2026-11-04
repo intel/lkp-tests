@@ -18,6 +18,7 @@ while (line = $stdin.gets)
     ($1.to_i..$2.to_i).step($3.to_i) do |v|
       jobs += v * $5.to_f
     end
+
     jobs *= $4.to_f
     workload += jobs
     jobs = 0

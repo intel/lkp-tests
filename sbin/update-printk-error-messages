@@ -158,6 +158,7 @@ Bash.safe_grep("git grep -A1 -E '(#{PRINTK_PATTERNS})' #{options[:kernel]} -- #{
       len = s.size
       index = i
     end
+
     str = strs[index]
     if index.positive?
       str[0] = '' while str =~ /^[-0-9.#*lLzZth]/
