@@ -300,7 +300,15 @@ kexec_to_next_job()
 
 	set_job_state "booting"
 
-	kexec --noefi -l $kernel_file $initrd_option --append="$append"
+	# Since Linux 6.17, kexec_file_load() (the default of recent kexec-tools)
+	# places the next kernel in CMA memory, and on some platforms the jump
+	# into it then hangs. kexec_load() (-c) does not use CMA. Fall back to the
+	# default syscall when the kernel refuses it, e.g. under lockdown.
+	kexec -c --noefi -l $kernel_file $initrd_option --append="$append" || {
+		set_job_state "kexec_load_fallback"
+		echo_info "LKP: kexec -c failed, falling back to the default kexec syscall"
+		kexec --noefi -l $kernel_file $initrd_option --append="$append"
+	}
 
 	if [ -n "$(find /etc/rc6.d -name '[SK][0-9][0-9]kexec' 2>/dev/null)" ]; then
 		# expecting the system to run "kexec -e" in some rc6.d/* script
