@@ -42,6 +42,7 @@ need_kconfig:
 - XFS_ONLINE_REPAIR: y
 - XFS_ONLINE_SCRUB: y
 - XFS_RT: y
+- XFS_WARN: y
 % end
 
 - BLK_DEV_NULL_BLK: m
