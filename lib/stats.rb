@@ -200,7 +200,7 @@ class StatCompare
     @resize = options['resize']
 
     @is_force_stat = options["force_#{k}"]
-    @is_function_stat = StatClassifier.function_stat?(k)
+    @is_function_stat = @is_force_stat ? StatClassifier.bisect_function_stat?(k) : StatClassifier.function_stat?(k)
     @is_latency_stat = StatClassifier.latency_stat?(k)
   end
 

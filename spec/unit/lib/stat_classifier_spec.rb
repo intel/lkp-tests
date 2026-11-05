@@ -35,6 +35,31 @@ describe StatClassifier do
     end
   end
 
+  describe '.chain_stat?' do
+    it 'matches a dmesg call chain and a dmesg top frame stat' do
+      expect(described_class.chain_stat?('dmesg.callbottom:Oops@rds_rdma_init/rds_ib_init/rds_ib_unregister_client')).to be true
+      expect(described_class.chain_stat?('dmesg.calltop:Oops@rds_ib_unregister_client')).to be true
+    end
+
+    it 'does not match the error id stat or the signature version' do
+      expect(described_class.chain_stat?('dmesg.Oops')).to be false
+      expect(described_class.chain_stat?('dmesg.signature_version')).to be false
+    end
+  end
+
+  describe '.bisect_function_stat?' do
+    it 'treats a call chain stat as a function stat, which function_stat? does not' do
+      expect(described_class.bisect_function_stat?('dmesg.callbottom:Oops@rds_rdma_init/rds_ib_init')).to be true
+      expect(described_class.bisect_function_stat?('dmesg.calltop:Oops@rds_ib_unregister_client')).to be true
+    end
+
+    it 'keeps the answer of function_stat? for any other stat' do
+      expect(described_class.bisect_function_stat?('xfstests.btrfs.192.fail')).to be true
+      expect(described_class.bisect_function_stat?('dmesg.signature_version')).to be false
+      expect(described_class.bisect_function_stat?('will-it-scale.per_process_ops')).to be false
+    end
+  end
+
   describe '.latency_stat?' do
     it 'matches an etc/index-latency-all.yaml key' do
       expect(described_class.latency_stat?('dd.kill_time')).to be true

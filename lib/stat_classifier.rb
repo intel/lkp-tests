@@ -74,6 +74,18 @@ class StatClassifier
     end
     cache_method :function_stat?
 
+    # The call chain and top frame stats of a dmesg report (see
+    # grep_crash_signatures in lib/dmesg.rb).
+    def chain_stat?(stat)
+      stat.start_with?('dmesg.callbottom:', 'dmesg.calltop:')
+    end
+
+    # function_stat? keeps chain stats out of failure classification, but one
+    # that is bisected is judged by its presence like any function stat.
+    def bisect_function_stat?(stat)
+      function_stat?(stat) || chain_stat?(stat)
+    end
+
     def latency_stat?(stat)
       !LKP::IndexLatencyAll.instance.key(stat).nil?
     end

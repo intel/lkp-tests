@@ -171,6 +171,18 @@ describe 'stats' do
       end
     end
 
+    describe '#is_function_stat' do
+      let(:chain) { 'dmesg.callbottom:Oops@rds_rdma_init/rds_ib_init/rds_ib_unregister_client' }
+
+      it 'is true for a call chain stat that is forced, as in a bisection of it' do
+        expect(build_stat_compare(k: chain, is_force_stat: true).is_function_stat).to be true
+      end
+
+      it 'is false for a call chain stat that is compared like any other stat' do
+        expect(build_stat_compare(k: chain).is_function_stat).to be false
+      end
+    end
+
     describe '#skip_function_stat?' do
       subject { stat_compare.send(:skip_function_stat?) }
 
