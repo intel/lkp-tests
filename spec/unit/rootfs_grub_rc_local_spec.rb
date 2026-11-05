@@ -1,6 +1,6 @@
 require 'spec_helper'
-require 'tmpdir'
 require 'open3'
+require 'tmpdir'
 
 # rc.local splits the fetched job file with a shell loop. A kernel release
 # such as "6.18.0+" (the kernel appends '+' when the tree is not at a tag)
