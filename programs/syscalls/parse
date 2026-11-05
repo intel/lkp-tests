@@ -18,8 +18,8 @@ sys_nr['total'] = 0
 sys_nr['max'] = 0
 
 def parse_process_lines(process_lines, time)
-  syscall1 = syscall2 = ''
-  syscall_start = syscall_end = 0
+  syscall1 = ''
+  syscall_start = 0
   start = true
   find_next = true
   last_line = 'init'

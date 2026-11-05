@@ -63,7 +63,10 @@ module Git
     end
 
     def linux_last_release_tag_strategy(commit_sha)
-      version = patch_level = sub_level = rc = nil
+      version = nil
+      patch_level = nil
+      sub_level = nil
+      rc = nil
 
       command_lines('show', "#{commit_sha}:Makefile").each do |line|
         case line

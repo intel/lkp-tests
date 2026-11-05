@@ -117,7 +117,8 @@ class Stater
       # make: *** No rule to make target .*, needed by 'all'.  Stop.
       parse_make_result('fail')
     when %r{make(?:\[1\])?: Leaving directory .*/tools/testing/selftests/#{@test_dir}'}
-      @test_dir = @test_script = nil
+      @test_dir = nil
+      @test_script = nil
 
       @test_level = 0
       @tests.clear

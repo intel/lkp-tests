@@ -18,7 +18,10 @@ class IrqAnalysis
     @last = nil
     @irq = {}
     @softirq = {}
-    @irq_nr = @irq_time = @softirq_nr = @softirq_time = 0
+    @irq_nr = 0
+    @irq_time = 0
+    @softirq_nr = 0
+    @softirq_time = 0
   end
 
   attr_reader :irq_nr, :irq_time, :softirq_nr, :softirq_time

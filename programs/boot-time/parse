@@ -31,7 +31,8 @@ def show_dmesg_times
 end
 show_dmesg_times
 
-if (line = $stdin.gets)
+line = $stdin.gets
+if line
   boot, idle = line.split
   puts "boot: #{boot}"
   puts "idle: #{idle}"

@@ -104,7 +104,10 @@ def __last_linus_release_tag(commit)
   tag = linus_release_tag commit
   return [tag, true] if tag =~ /^v.*/
 
-  version = patch_level = sub_level = rc = nil
+  version = nil
+  patch_level = nil
+  sub_level = nil
+  rc = nil
 
   Bash.run("#{GIT} show \"#{commit}:Makefile\"").each_line do |line|
     case line

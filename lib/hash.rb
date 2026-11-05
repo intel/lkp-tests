@@ -11,7 +11,8 @@ def lookup_hash(hash, path, create_missing: false)
     k = keys.shift
     v = hash[k]
     if create_missing && v.nil?
-      v = hash[k] = keys.empty? ? nil : {}
+      v = keys.empty? ? nil : {}
+      hash[k] = v
     end
     return parent, pkey, hash, k, keys unless v.is_a?(Hash) && !keys.empty?
 

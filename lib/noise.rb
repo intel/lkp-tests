@@ -7,7 +7,10 @@ SCALE = 100_000
 class Noise
   def initialize(str, data, scale = SCALE)
     @data = data
-    @min = @max = @med = @samples = 0
+    @min = 0
+    @max = 0
+    @med = 0
+    @samples = 0
     @noise_levels = []
     @str = str
     @scale = scale
