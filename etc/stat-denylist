@@ -65,6 +65,8 @@ Spectre_v2_mitigation
 ^dmesg\.BUG:using__this_cpu_read\(\)in_preemptible\[#\]code
 ^dmesg\.BUG:workqueue_lockup-pool
 ^dmesg\.BUG_TestSlub_.*
+^dmesg\.callbottom:
+^dmesg\.calltop:
 ^dmesg\.calltrace
 ^dmesg\.drm:intel_acpi_device_id_update.*
 ^dmesg\.EDAC_MC[0-9]+:#(CE|UE)
@@ -96,6 +98,7 @@ Spectre_v2_mitigation
 ^dmesg\.Out_of_memory_and_no_killable_processes
 ^dmesg\.page_allocation_failure
 ^dmesg\.refcount_t:underflow;use-after-free
+^dmesg\.signature_version$
 ^dmesg\.sysctl_could_not_get_directory
 ^dmesg\.sysctl_table_check_failed
 ^dmesg\.timestamp:.*
@@ -149,9 +152,6 @@ Spectre_v2_mitigation
 ^dmesg\.WARNING:possible_circular_locking_dependency_detected_chmod_is_trying_to_acquire_lock:at:console_lock_spinning_enable_but_task_is_already_holding_lock:at:tty_insert_flip_string_and_push_buffer.*
 ^dmesg\.WARNING:Spectre_v2_mitigation_leaves_CPU_vulnerable_to_RETBleed_attacks,data_leaks_possible
 ^dmesg\.WARNING:Unprivileged_eBPF_is_enabled_with_eIBRS_on,data_leaks_possible_via_Spectre_v2_BHB_attacks
-^dmesg\.callbottom:
-^dmesg\.calltop:
-^dmesg\.signature_version$
 ^ebizzy\.throughput\.per_thread\.stddev_percent
 ^GLib-WARNING\*\*:#:#:#:gmem.c:#:custom_memory_allocation_vtable_not_supported
 ^interrupts\.
