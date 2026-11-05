@@ -49,6 +49,8 @@ stress-ng:
     - skiplist
     - sleep
     - smi
+    # - snd-pcm
+    # - snd-timer
     - sockabuse
     - sockdiag
     - sockfd
