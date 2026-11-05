@@ -154,7 +154,16 @@ setup_scratch_logdev()
 
 setup_zoned_nullb()
 {
-	modprobe null_blk nr_devices=1 zoned=1 zone_size=4 size=1024 || return 1
+	# mkfs.xfs on a single zoned device needs conventional zones for the
+	# data section ("Data devices requires conventional zones").
+	# The capacity parameter is gb (in GiB); "size" is not a null_blk
+	# parameter, so it is ignored and the device defaults to 250 GiB, which
+	# makes mkfs.xfs create ~64000 realtime groups that the 256 MiB data
+	# section cannot hold inodes for.
+	# memory_backed=1 is needed because null_blk discards writes by default
+	# and reads back zeros, so mkfs.xfs finds every AG header corrupt
+	# ("Metadata CRC error") and fails with ENOSPC.
+	modprobe null_blk nr_devices=1 zoned=1 zone_size=4 zone_nr_conv=64 gb=1 memory_backed=1 || return 1
 	log_eval export SCRATCH_DEV=/dev/nullb0
 	has_zoned_nullb=true
 }
@@ -467,7 +476,10 @@ setup_fs_config()
 	# software-emulated null_blk zoned device so those tests run rather than
 	# [not run].  Requires BLK_DEV_NULL_BLK=m; falls back gracefully if the
 	# module is unavailable.
-	if [[ "$fs" == "xfs" ]] && test_needs_zoned_nullb "$test"; then
+	# Skipped with an external realtime device (xfs-realtime groups): that is
+	# a plain partition, and mkfs.xfs on a zoned data device then fails
+	# resetting zones of the non-zoned rtdev (-ENOTTY).
+	if [[ "$fs" == "xfs" && -z "$SCRATCH_RTDEV" ]] && test_needs_zoned_nullb "$test"; then
 		setup_zoned_nullb || echo "WARNING: null_blk zoned setup failed; xfs zoned tests will [not run]" >&2
 	fi
 	return 0
