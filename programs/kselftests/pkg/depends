@@ -44,6 +44,7 @@ libdwarf-dev
 libelf-dev
 libevdev
 libfuse-dev
+libfuse3-dev
 libhugetlbfs-dev
 libkeyutils-dev
 libmbedtls-dev
