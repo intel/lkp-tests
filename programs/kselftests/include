@@ -60,6 +60,8 @@ need_kconfig:
 % elsif ___.group == "filesystems"
 - ANDROID_BINDERFS: y
 - ANDROID_BINDER_IPC: y
+- FAIL_MAKE_REQUEST: y
+- FAULT_INJECTION: y
 - PID_NS: y
 - SAMPLES: y
 - SAMPLE_CONFIGFS: m
