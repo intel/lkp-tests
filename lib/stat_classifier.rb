@@ -91,6 +91,16 @@ class StatClassifier
     end
     cache_method :latency_stat?
 
+    # Whether a testcase reports any latency stat. A latency stat is only
+    # compared once one side has more than 3 samples (see changed_latency_stat?
+    # in lib/stats.rb), so such a testcase needs more runs than the others.
+    def latency_testcase?(testcase)
+      return false if testcase.to_s.empty?
+
+      LKP::IndexLatencyAll.instance.keys.any? { |pattern| pattern.start_with?("#{testcase}\\.") }
+    end
+    cache_method :latency_testcase?
+
     # The classifier built from etc/stat-classifier.yml, shared by the
     # *_stat? wrappers below.
     def default

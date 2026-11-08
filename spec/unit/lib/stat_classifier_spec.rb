@@ -70,6 +70,26 @@ describe StatClassifier do
     end
   end
 
+  describe '.latency_testcase?' do
+    it 'is true for a testcase that has a key in etc/index-latency-all.yaml' do
+      expect(described_class.latency_testcase?('schbench')).to be true
+      expect(described_class.latency_testcase?('perf-bench-futex')).to be true
+    end
+
+    it 'is false for a testcase with no latency key' do
+      expect(described_class.latency_testcase?('hackbench')).to be false
+    end
+
+    it 'does not take a testcase for a prefix of another one' do
+      expect(described_class.latency_testcase?('schb')).to be false
+    end
+
+    it 'is false for a blank testcase' do
+      expect(described_class.latency_testcase?(nil)).to be false
+      expect(described_class.latency_testcase?('')).to be false
+    end
+  end
+
   describe '.failure_stat?' do
     it 'matches etc/stat-classifier.yml fail rules' do
       expect(described_class.failure_stat?('dmesg.INFO:task_blocked_for_more_than#seconds')).to be true
