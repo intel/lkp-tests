@@ -73,6 +73,25 @@ describe LKP::Dirable do
       expect(dirable.mtime('file')).to eq(File.mtime(File.join(dir, 'file')))
       expect(dirable.mtime).to eq(File.mtime(dir))
     end
+
+    it 'stats a symlink itself, and gives nil for nothing' do
+      expect(dirable.lstat('link')).to be_symlink
+      expect(dirable.lstat('sub')).to be_directory
+      expect(dirable.lstat('gone')).to be_nil
+    end
+
+    it 'tells whether an entry changed less than the seconds ago' do
+      past = Time.now - 60
+      File.utime(past, past, File.join(dir, 'file'))
+
+      expect(dirable.changed_within?(1800, 'file')).to be true
+      expect(dirable.changed_within?(30, 'file')).to be false
+      expect(dirable.changed_within?(60, 'file')).to be false
+    end
+
+    it 'tells an entry that is gone was not changed within the seconds' do
+      expect(dirable.changed_within?(1800, 'gone')).to be false
+    end
   end
 
   describe '#read and #write' do

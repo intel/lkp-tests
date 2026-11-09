@@ -42,6 +42,20 @@ module LKP
       File.mtime(content_path(*names))
     end
 
+    # the stat of the entry itself, a link is not followed; nil if it is gone
+    def lstat(*names)
+      File.lstat(content_path(*names))
+    rescue SystemCallError
+      nil
+    end
+
+    # whether the entry changed less than +seconds+ ago; false if it is gone
+    def changed_within?(seconds, *names)
+      Time.now.to_i < mtime(*names).to_i + seconds
+    rescue SystemCallError
+      false
+    end
+
     def read(*names)
       File.read(content_path(*names))
     end
