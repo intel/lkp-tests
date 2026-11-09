@@ -149,3 +149,37 @@ describe 'WAIT_POST_TEST_CMD/WAIT_JOB_FINISHED_CMD word-splitting' do
     expect(argv).to eq(%w[job-finished --timeout 3])
   end
 end
+
+describe 'echo_time' do
+  def echo_time_output(date_body)
+    Bash.run(<<~SCRIPT)
+      date() {
+        #{date_body}
+      }
+      source #{LKP_SRC}/lib/wait.sh
+      echo_time +%s
+    SCRIPT
+  end
+
+  it 'prints the date output' do
+    expect(echo_time_output('echo 1794178120')).to eq('time: 1794178120')
+  end
+
+  it 'retries once when date prints nothing' do
+    body = 'if [ -e "$TMPDIR/date-seen" ]; then echo 1794178121; else : >"$TMPDIR/date-seen"; fi'
+
+    Dir.mktmpdir('echo-time-spec-') do |tmp|
+      expect(Bash.run("export TMPDIR=#{tmp}\n#{<<~SCRIPT}")).to eq('time: 1794178121')
+        date() {
+          #{body}
+        }
+        source #{LKP_SRC}/lib/wait.sh
+        echo_time +%s
+      SCRIPT
+    end
+  end
+
+  it 'still prints an empty value when date keeps failing' do
+    expect(echo_time_output(':')).to eq('time: ')
+  end
+end

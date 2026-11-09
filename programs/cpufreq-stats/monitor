@@ -7,7 +7,7 @@
 setup_wait
 
 while :; do
-	echo time: "$(date +%s.%N)"
+	echo_time +%s.%N
 
 	for cpu in $(cd /sys/devices/system/cpu && echo cpu[0-9]*); do
 		while read -r state time_in_state; do

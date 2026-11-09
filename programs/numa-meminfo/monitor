@@ -12,7 +12,7 @@ override_cat_for_vmstat
 
 NODES=$(grep ^Node /proc/zoneinfo | awk '{print $2}' | sed -e 's/,//' | sort | uniq)
 while :; do
-	echo time: "$(date +%s.%N)"
+	echo_time +%s.%N
 	for NODE in $NODES; do
 		echo node: $NODE
 		cat /sys/devices/system/node/node$NODE/$file

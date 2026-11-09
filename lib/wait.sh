@@ -33,6 +33,17 @@ setup_wait()
 	echo ${0##*/} >>$TMP/.name-wait-bg-procs
 }
 
+# Print the "time:" line that starts a monitor sample; retry once because
+# a single fork/exec of date can fail transiently and leave the value empty.
+echo_time()
+{
+	local now
+
+	now=$(date "$1")
+	[ -n "$now" ] || now=$(date "$1")
+	echo time: "$now"
+}
+
 # vmstat's fields repeat the same value across most lines; shadow cat()
 # with an awk filter that keeps only the first line per leading field
 # ($1) when the monitor is reading a *_vmstat-derived file named $file.

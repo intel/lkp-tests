@@ -6,7 +6,7 @@
 setup_wait
 
 while :; do
-	echo time: "$(date +%s.%N)"
+	echo_time +%s.%N
 	cat /proc/self/mountstats
 	wait_timeout $interval
 done

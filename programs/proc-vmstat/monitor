@@ -36,7 +36,7 @@ setup_wait
 override_cat_for_vmstat
 
 while :; do
-	echo time: "$(date +%s)"
+	echo_time +%s
 	cat $syspath
 	wait_timeout $interval
 done

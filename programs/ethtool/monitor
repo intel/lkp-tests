@@ -1,6 +1,7 @@
 #!/bin/sh
 
 . $LKP_SRC/lib/env.sh
+. $LKP_SRC/lib/wait.sh
 
 has_cmd ethtool || exit 0
 
@@ -8,13 +9,12 @@ IFACE=eth0 # FIXME
 
 take_snapshot()
 {
-	echo time: "$(date +%s.%N)"
+	echo_time +%s.%N
 	ethtool -S $IFACE
 }
 
 take_snapshot
 
-. $LKP_SRC/lib/wait.sh
 setup_wait
 
 wait_post_test

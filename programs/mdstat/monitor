@@ -1,5 +1,7 @@
 #!/bin/sh
 
+. $LKP_SRC/lib/wait.sh
+
 # NOTE: it's not about /proc/mdstat
 
 # FIXME: not hardcode the path
@@ -9,7 +11,7 @@ grep -q 'raid[456]' level 2>/dev/null || exit 0
 stat_files="stripe_cache_active stripe_cache_size"
 
 while true; do
-	echo time: "$(date +%s.%N)"
+	echo_time +%s.%N
 	grep . $stat_files | sed 's/:/: /'
 
 	sleep 1

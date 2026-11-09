@@ -12,7 +12,7 @@ setup_wait
 [ -n "$delay" ] && wait_timeout "$delay"
 
 while true; do
-	echo time: "$(date +%s.%N)"
+	echo_time +%s.%N
 	$cmdline
 	[ -n "$oneshot" ] && exit 0
 	wait_timeout "$interval"

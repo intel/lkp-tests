@@ -30,7 +30,7 @@ get_pids()
 }
 
 while true; do
-	echo time: "$(date +%s.%N)"
+	echo_time +%s.%N
 	for pid in $(get_pids); do
 		[ -d /proc/"$pid" ] || continue
 		echo "proc: ${pid}, $(cat /proc/$pid/comm)"
