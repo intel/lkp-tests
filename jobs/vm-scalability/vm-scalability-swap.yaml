@@ -28,6 +28,11 @@ disk:
 swap:
   priority: 1
 
+# the kernel can log a non-fatal "page allocation failure" while it reclaims into swap under this deliberate memory
+# pressure; the oom-killer monitor takes that for an out of memory kill and aborts the test, so do not let it
+oom-killer:
+  ignored: 1
+
 perf-node:
 perf-profile:
   delay: 20
