@@ -34,7 +34,6 @@ function f()
 			c_kernel_tests=/c/repo/0day-kernel-tests
 
 		_cd_git_grep /c/lkp-tests "$@"
-		_cd_git_grep /c/lkp-core "$@"
 		_cd_git_grep $c_kernel_tests "$@"
 	) >"$file"
 
