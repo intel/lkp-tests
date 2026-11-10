@@ -1,0 +1,42 @@
+[   58.961670][ T2605] ==================================================================
+[   58.964562][ T2605] BUG: KCSAN: data-race in lru_gen_add_folio / print_report
+[   58.967100][ T2605]
+[   58.967905][ T2605] write to 0xffffea000475e508 of 8 bytes by task 608 on cpu 3:
+[   58.970518][ T2605]  lru_gen_add_folio+0x40c/0x450
+[   58.972913][ T2605]  lru_add+0x31e/0x530
+[   58.992531][ T2605]  folio_batch_move_lru+0x196/0x360
+[   58.995384][ T2605]  __folio_batch_add_and_move+0x1c7/0x2d0
+[   58.998511][ T2605]  folio_add_lru+0x1d8/0x1f0
+[   59.001148][ T2605]  folio_add_lru_vma+0x8c/0xa0
+[   59.011175][ T2605]  wp_page_copy+0x373/0x460
+[   59.013793][ T2605]  do_wp_page+0x606/0x620
+[   59.016112][ T2605]  handle_pte_fault+0x366/0x3d0
+[   59.018822][ T2605]  __handle_mm_fault+0x1f3/0x210
+[   59.021156][ T2605]  handle_mm_fault+0x1d5/0x330
+[   59.022893][ T2605]  do_user_addr_fault+0x293/0x490
+[   59.024787][ T2605]  exc_page_fault+0x163/0x1a0
+[   59.026472][ T2605]  asm_exc_page_fault+0x27/0x30
+[   59.028222][ T2605]
+[   59.029046][ T2605] read to 0xffffea000475e508 of 8 bytes by task 2605 on cpu 0:
+[   59.031764][ T2605]  print_report+0x64/0x4f0
+[   59.033312][ T2605]  kcsan_report_known_origin+0xfe/0x160
+[   59.035277][ T2605]  kcsan_setup_watchpoint+0x341/0x3e0
+[   59.037168][ T2605]  __tsan_read8+0xf4/0x110
+[   59.038721][ T2605]  const_folio_flags+0x16/0x40
+[   59.040783][ T2605]  free_swap_cache+0x14/0x120
+[   59.042415][ T2605]  wp_page_copy+0x42a/0x460
+[   59.044004][ T2605]  do_wp_page+0x606/0x620
+[   59.045503][ T2605]  handle_pte_fault+0x366/0x3d0
+[   59.047202][ T2605]  __handle_mm_fault+0x1f3/0x210
+[   59.048914][ T2605]  handle_mm_fault+0x1d5/0x330
+[   59.050566][ T2605]  do_user_addr_fault+0x293/0x490
+[   59.052319][ T2605]  exc_page_fault+0x163/0x1a0
+[   59.053950][ T2605]  asm_exc_page_fault+0x27/0x30
+[   59.055647][ T2605]
+[   59.056450][ T2605] value changed: 0x0000000000000000 -> 0xffffea00046627c8
+[   59.058913][ T2605]
+[   59.059718][ T2605] Reported by Kernel Concurrency Sanitizer on:
+[   59.061856][ T2605] CPU: 0 UID: 0 PID: 2605 Comm: run Tainted: G                T    7.3.0-next-20261022 #1 PREEMPT(full)
+[   59.065724][ T2605] Tainted: [T]=RANDSTRUCT
+[   59.067231][ T2605] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   59.070838][ T2605] ==================================================================
