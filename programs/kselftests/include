@@ -60,11 +60,18 @@ need_kconfig:
 % elsif ___.group == "filesystems"
 - ANDROID_BINDERFS: y
 - ANDROID_BINDER_IPC: y
+- BLK_DEV_ZONED_LOOP: y
+- ECRYPT_FS: y
 - FAIL_MAKE_REQUEST: y
 - FAULT_INJECTION: y
+- MINIX_FS: y
 - PID_NS: y
 - SAMPLES: y
 - SAMPLE_CONFIGFS: m
+- USB_CONFIGFS: y
+- USB_CONFIGFS_MASS_STORAGE: y
+- USB_DUMMY_HCD: y
+- USB_GADGET: y
 - USER_NS: y
 - UTS_NS: y
 
