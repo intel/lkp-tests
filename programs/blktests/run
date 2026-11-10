@@ -197,10 +197,11 @@ if [[ -d "/mnt/$test" ]]; then
 			# unexpanded -- rsync would then fail to stat it.
 			[[ -e "$result_file" ]] || continue
 
-			# "img" is the raw file-backed namespace image blktests
-			# creates for nvmet tests (tests/nvme/rc); it is not a
-			# log and can be several GB, so never upload it.
-			[[ "$(basename "$result_file")" == img ]] && continue
+			# "img" and "img<N>" are the raw file-backed namespace
+			# images blktests creates for nvmet tests (tests/nvme/rc,
+			# tests/nvme/058); they are not logs and can be several
+			# GB, so never upload them.
+			[[ "$(basename "$result_file")" =~ ^img[0-9]*$ ]] && continue
 
 			result_files+=("$result_file")
 		done
