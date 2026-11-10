@@ -8,7 +8,6 @@ build-perf:
 lkvs:
   test:
     - avx512vbmi
-    - cet
     # modprobe dmatest hangs forever on kernels with 2a93f5747d0e
     # ("dmaengine: idxd: Flush all pending descriptors"), v7.0-rc6 and later
     # - dma
@@ -30,6 +29,15 @@ lkvs:
     - thermal
     - umip
     - xsave
+
+---
+# kmod_ibt_illegal executes an indirect branch to a function without ENDBR,
+# which is a fatal #CP unless the kernel boots with ibt=warn.
+kernel_cmdline: "initcall_debug text log_buf_len=200M no_console_suspend ignore_loglevel intel_iommu=on,sm_on fred=on ibt=warn"
+
+lkvs:
+  test:
+    - cet
 
 ---
 need_cpuid: 106
