@@ -262,6 +262,47 @@ class MMatrixPlotter < MatrixPlotterBase
     ]
   end
 
+  # the x labels, the min and max series and the y range of the lines
+  def error_bars_stats
+    y_min = nil
+    y_max = nil
+    x_stat = []
+    y_stat_min = []
+    y_stat_max = []
+
+    @lines.each do |matrix, y_stat_key, _line_title|
+      values = matrix[y_stat_key]
+      next unless check_line(values)
+
+      values.map!(&:to_f)
+
+      case y_stat_key
+      when /min$/
+        y_stat_min = values
+        x_stat = matrix[@x_stat_key]
+      when /max$/
+        y_stat_max = values
+      end
+
+      y_min, y_max = calculate_min_max(values, y_min, y_max)
+    end
+
+    [x_stat, y_stat_min, y_stat_max, y_min, y_max]
+  end
+
+  # the middle, the error size and the base of the series, in percent of the base
+  def error_bars_percent(y_stat_min, y_stat_max)
+    y_stat = (1..y_stat_max.size).map { |i| (y_stat_max[i - 1] + y_stat_min[i - 1]) / 2 }
+    y_base = y_stat.size > 2 ? y_stat[-2] : y_stat[0]
+
+    y_stat.map! { |v| (v / y_base * 100).round(2) }
+    y_stat_max.map! { |v| (v / y_base * 100).round(2) }
+    z_stat = []
+    z_stat = (1..y_stat.size).map { |i| (y_stat_max[i - 1] - y_stat[i - 1]).round(2) } if y_stat.size == y_stat_max.size
+
+    [y_stat, z_stat, y_base]
+  end
+
   def plot_error_bars
     return unless check_lines
 
@@ -272,41 +313,8 @@ class MMatrixPlotter < MatrixPlotterBase
         p.ytics 'nomirror font ",24"'
         p.y2tics 'nomirror font ",24"'
 
-        y_max = nil
-        y_min = nil
-        x_stat = []
-
-        y_stat_max = []
-        y_stat_min = []
-        z_stat = []
-
-        @lines.each do |matrix, y_stat_key, _line_title|
-          values = matrix[y_stat_key]
-          next unless check_line(values)
-
-          values.map!(&:to_f)
-
-          case y_stat_key
-          when /min$/
-            y_stat_min = values
-            x_stat = matrix[@x_stat_key]
-          when /max$/
-            y_stat_max = values
-          end
-
-          y_min, y_max = calculate_min_max(values, y_min, y_max)
-        end
-
-        y_stat = (1..y_stat_max.size).map { |i| (y_stat_max[i - 1] + y_stat_min[i - 1]) / 2 }
-        y_base = if y_stat.size > 2
-                   y_stat[-2]
-                 else
-                   y_stat[0]
-                 end
-
-        y_stat.map! { |v| (v / y_base * 100).round(2) }
-        y_stat_max.map! { |v| (v / y_base * 100).round(2) }
-        z_stat = (1..y_stat.size).map { |i| (y_stat_max[i - 1] - y_stat[i - 1]).round(2) } if y_stat.size == y_stat_max.size
+        x_stat, y_stat_min, y_stat_max, y_min, y_max = error_bars_stats
+        y_stat, z_stat, y_base = error_bars_percent(y_stat_min, y_stat_max)
 
         xtics_stat = x_stat.map.with_index { |x, i| format('"%s" %d', x, i + 1) }.join(', ')
         p.xtics "(#{xtics_stat}) font ',24' offset 0,-0.5"

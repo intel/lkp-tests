@@ -23,15 +23,14 @@ require "#{LKP_SRC}/lib/yaml"
 GIT_WORK_TREE ||= ENV['GIT_WORK_TREE'] || ENV['LKP_GIT_WORK_TREE'] || "#{GIT_ROOT_DIR}/linux"
 GIT_DIR ||= ENV['GIT_DIR'] || "#{GIT_WORK_TREE}/.git"
 GIT ||= "git --work-tree=#{GIT_WORK_TREE} --git-dir=#{GIT_DIR}".freeze
+GIT_CACHE ||= Hash.new { |cache, name| cache[name] = {} }
 
 def __git_committer_name(commit)
   Bash.run("#{GIT} log -n1 --pretty=format:'%cn' \"#{commit}\"").chomp
 end
 
 def git_committer_name(commit)
-  $__committer_name_cache ||= {}
-  $__committer_name_cache[commit] ||= __git_committer_name(commit)
-  $__committer_name_cache[commit]
+  GIT_CACHE[:committer_name][commit] ||= __git_committer_name(commit)
 end
 
 def __git_parents(commit)
@@ -41,9 +40,7 @@ rescue Bash::BashCallError
 end
 
 def git_parents(commit)
-  $__parents_cache ||= {}
-  $__parents_cache[commit] ||= __git_parents(commit)
-  $__parents_cache[commit]
+  GIT_CACHE[:parents][commit] ||= __git_parents(commit)
 end
 
 def __git_patchid(commit)
@@ -51,10 +48,9 @@ def __git_patchid(commit)
 end
 
 def git_patchid(commit)
-  $__patchid_cache ||= {}
   patch_id = __git_patchid(commit)
-  $__patchid_cache[commit] ||= patch_id unless patch_id.empty?
-  $__patchid_cache[commit]
+  GIT_CACHE[:patchid][commit] ||= patch_id unless patch_id.empty?
+  GIT_CACHE[:patchid][commit]
 end
 
 def linus_commit?(commit)
@@ -64,11 +60,10 @@ end
 def git_commit(commit)
   return commit if sha1_40?(commit)
 
-  $__git_commit_cache ||= {}
-  return $__git_commit_cache[commit] if $__git_commit_cache.include?(commit)
+  return GIT_CACHE[:git_commit][commit] if GIT_CACHE[:git_commit].include?(commit)
 
   sha1_commit = Bash.run("#{GIT} rev-list -n1 \"#{commit}\"").chomp
-  $__git_commit_cache[commit] = sha1_commit unless sha1_commit.empty?
+  GIT_CACHE[:git_commit][commit] = sha1_commit unless sha1_commit.empty?
   sha1_commit
 end
 
@@ -82,10 +77,9 @@ def __commit_tag(commit)
 end
 
 def commit_tag(commit)
-  $__commit_tag_cache ||= {}
-  return $__commit_tag_cache[commit] if $__commit_tag_cache.include?(commit)
+  return GIT_CACHE[:commit_tag][commit] if GIT_CACHE[:commit_tag].include?(commit)
 
-  $__commit_tag_cache[commit] = __commit_tag(commit)
+  GIT_CACHE[:commit_tag][commit] = __commit_tag(commit)
 end
 
 def linus_release_tag(commit)
@@ -141,9 +135,7 @@ def __last_linus_release_tag(commit)
 end
 
 def last_linus_release_tag(commit)
-  $__last_linus_tag_cache ||= {}
-  $__last_linus_tag_cache[commit] ||= __last_linus_release_tag(commit)
-  $__last_linus_tag_cache[commit]
+  GIT_CACHE[:last_linus_tag][commit] ||= __last_linus_release_tag(commit)
 end
 
 def compare_version(aa, bb)
@@ -211,8 +203,7 @@ def __linus_tags
 end
 
 def linus_tags
-  $__linus_tags_cache ||= __linus_tags
-  $__linus_tags_cache
+  GIT_CACHE[:linus_tags][:all] ||= __linus_tags
 end
 
 def base_rc_tag(commit)
@@ -264,9 +255,8 @@ def __commit_name(commit)
   "#{name} #{git_commit_subject(commit)[0..59]}"
 end
 
-$__commit_name_cache = {}
 def commit_name(commit)
-  $__commit_name_cache[commit] ||= __commit_name(commit)
+  GIT_CACHE[:commit_name][commit] ||= __commit_name(commit)
 end
 
 def sha1_40?(commit)

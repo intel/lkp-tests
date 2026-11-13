@@ -89,29 +89,74 @@ def add_path_length(stats, matrix)
   matrix['perf-stat.overall.path-length'] = [path_length]
 end
 
+def monitor_name(file)
+  File.basename(file).sub(/\.json(\.gz)?$/, '')
+end
+
+# the index of the first sample and the number of samples to summarize
+def stats_part_range(monitor_stats, monitor, sample_size, part_begin, part_end)
+  i_begin = 0
+  part_len = sample_size
+  tv = monitor_stats["#{monitor}.time"]
+  # ignore non-sequence and start/end results
+  return [i_begin, part_len] unless tv && tv.size > 2
+
+  tv0 = tv[0]
+  # make it relative time
+  tv = tv.map { |v| v - tv0 } if tv0 > 2 && (part_begin != 0 || part_end != 0)
+  if part_begin != 0
+    i_begin = tv.find_index { |v| v >= part_begin } || sample_size
+    part_len -= i_begin
+  end
+  if part_end != 0
+    i_end = tv.find_index { |v| v >= part_end } || sample_size
+    part_len = i_end - i_begin
+  end
+
+  [i_begin, part_len]
+end
+
+def summarize_samples(stat, samples, part_len)
+  if samples.size == 1
+    samples[0]
+  elsif independent_counter? stat
+    samples.sum
+  elsif event_counter? stat
+    samples[-1] - samples[0]
+  else
+    samples.sum(0.0) / part_len
+  end
+end
+
+def monitor_part_stats(monitor, monitor_stats, part_begin, part_end)
+  i_begin, part_len = stats_part_range(monitor_stats, monitor, max_cols(monitor_stats), part_begin, part_end)
+
+  monitor_stats.each_with_object({}) do |(stat, samples), stats|
+    next if stat == "#{monitor}.time"
+
+    samples = samples[i_begin, part_len] unless ignore_part stat
+    next if !samples || samples.empty?
+
+    stats[stat] = summarize_samples(stat, samples, part_len)
+    stats["#{stat}.max"] = samples.max if add_max_latency?(stat)
+  end
+end
+
 def create_stats_matrix(result_root)
   stats = {}
   matrix = {}
 
   programs = Programs.create('programs/*/parse')
 
-  monitor_files = Dir["#{result_root}/*.{json,json.gz}"]
   job = Job.open("#{result_root}/job.yaml")
-  stats_part_begin = job['stats_part_begin'].to_f
-  stats_part_end = job['stats_part_end'].to_f
+  part_begin = job['stats_part_begin'].to_f
+  part_end = job['stats_part_end'].to_f
 
-  monitor_files.each do |file|
+  Dir["#{result_root}/*.{json,json.gz}"].each do |file|
     next unless File.size?(file)
 
-    case file
-    when /\.json$/
-      monitor = File.basename(file, '.json')
-    when /\.json\.gz$/
-      monitor = File.basename(file, '.json.gz')
-    end
-
-    next if monitor == 'stats' # stats.json already created?
-    next if monitor == 'matrix'
+    monitor = monitor_name(file)
+    next if %w[stats matrix].include?(monitor) # stats.json already created?
 
     unless programs[monitor] || monitor =~ /^ftrace\.|.+\.time$/
       log_warn "skip unite #{file}: #{monitor} not in #{programs.keys}"
@@ -119,44 +164,7 @@ def create_stats_matrix(result_root)
     end
 
     monitor_stats = JSON.parse_cached file
-    sample_size = max_cols(monitor_stats)
-
-    i_stats_part_begin = 0
-    stats_part_len = sample_size
-    tv = monitor_stats["#{monitor}.time"]
-    # ignore non-sequence and start/end results
-    if tv && tv.size > 2
-      tv0 = tv[0]
-      # make it relative time
-      tv = tv.map { |v| v - tv0 } if tv0 > 2 && (stats_part_begin != 0 || stats_part_end != 0)
-      if stats_part_begin != 0
-        i_stats_part_begin = tv.find_index { |v| v >= stats_part_begin } || sample_size
-        stats_part_len -= i_stats_part_begin
-      end
-      if stats_part_end != 0
-        i_end = tv.find_index { |v| v >= stats_part_end } || sample_size
-        stats_part_len = i_end - i_stats_part_begin
-      end
-    end
-
-    monitor_stats.each do |k, v|
-      next if k == "#{monitor}.time"
-
-      v = v[i_stats_part_begin, stats_part_len] unless ignore_part k
-      next if !v || v.empty?
-
-      stats[k] = if v.size == 1
-                   v[0]
-                 elsif independent_counter? k
-                   v.sum
-                 elsif event_counter? k
-                   v[-1] - v[0]
-                 else
-                   v.sum(0.0) / stats_part_len
-                 end
-      stats["#{k}.max"] = v.max if add_max_latency?(k)
-    end
-
+    stats.merge! monitor_part_stats(monitor, monitor_stats, part_begin, part_end)
     matrix.merge! monitor_stats
   end
 

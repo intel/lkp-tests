@@ -39,14 +39,6 @@ Lint/UnderscorePrefixedVariableName:
 
 Metrics/AbcSize:
   Max: 50
-  Exclude:
-    - lib/changed_stat.rb
-    - lib/compare.rb
-    - lib/job.rb
-    - lib/job2sh.rb
-    - lib/matrix.rb
-    - lib/plot.rb
-    - sbin/compare
 
 Metrics/BlockLength:
   Max: 50
@@ -57,39 +49,21 @@ Metrics/BlockLength:
 
 Metrics/ClassLength:
   Max: 250
-  Exclude:
-    - lib/compare.rb
-    - lib/job.rb
-    - sbin/compare
 
 Metrics/CyclomaticComplexity:
   Max: 30 # 6 by default
-  Exclude:
-    - lib/job2sh.rb
-    - lib/matrix.rb
 
 Metrics/MethodLength:
   Max: 50
-  Exclude:
-    - lib/compare.rb
-    - lib/job2sh.rb
-    - lib/job.rb
-    - lib/matrix.rb
-    - sbin/compare
 
 Metrics/ModuleLength:
   Max: 250
-  Exclude:
-    - lib/compare.rb
 
 Metrics/ParameterLists:
   Enabled: false
 
 Metrics/PerceivedComplexity:
   Max: 30
-  Exclude:
-    - lib/job2sh.rb
-    - lib/matrix.rb
 
 Naming/AccessorMethodName:
   Exclude:
@@ -170,10 +144,6 @@ Style/FormatStringToken:
 Style/FrozenStringLiteralComment:
   EnforcedStyle: never
 
-Style/GlobalVars:
-  Exclude:
-    - lib/lkp_git.rb
-
 Style/MissingRespondToMissing:
   Enabled: false
 
@@ -195,6 +165,3 @@ Style/OneClassPerFile:
 RSpec/AnyInstance:
   Enabled: false
 
-Style/FileOpen:
-  Exclude:
-    - 'lib/common.rb'

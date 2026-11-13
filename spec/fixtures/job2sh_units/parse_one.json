@@ -1,0 +1,1448 @@
+{
+  "run_job/program/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/program/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/program/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/program/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/program/PASS_RUN_COMMANDS": [
+    "action_call_command",
+    [
+      null,
+      "\t\trun_test a=1 $LKP_SRC/bin/run-test wl"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/setup/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/setup/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/setup/PASS_RUN_SETUP": [
+    "action_call_command",
+    [
+      null,
+      "\t\trun_setup $LKP_SRC/bin/run-setup su"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/setup/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/setup/PASS_RUN_COMMANDS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/monitor/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/monitor/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/monitor/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/monitor/PASS_RUN_MONITORS": [
+    "action_run_monitor",
+    [
+      null,
+      "\t\trun_monitor iv=1 $LKP_SRC/bin/run-monitor mon2"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/monitor/PASS_RUN_COMMANDS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/call/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/call/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/call/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/call/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/call/PASS_RUN_COMMANDS": [
+    "action_call_command",
+    [
+      null,
+      "\t\trun_test $LKP_SRC/bin/run-test wl 'x' 'y'"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/command/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/command/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/command/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/command/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/command/PASS_RUN_COMMANDS": [
+    "action_call_command",
+    [
+      null,
+      "\t\t$LKP_SRC/bin/run-test command echo hi"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/source/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/source/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/source/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/source/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/source/PASS_RUN_COMMANDS": [
+    "action_call_command",
+    [
+      null,
+      "\t\t$LKP_SRC/bin/run-test .foo.sh"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/script/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/script/PASS_NEW_SCRIPT": [
+    "action_new_script",
+    [
+      null,
+      "\t\tcat > $LKP_SRC/tests/newt <<'EOF'",
+      "echo hi\n",
+      "EOF",
+      "\t\tchmod +x $LKP_SRC/tests/newt",
+      null
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/script/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/script/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/script/PASS_RUN_COMMANDS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/monitor script/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/monitor script/PASS_NEW_SCRIPT": [
+    "action_new_script",
+    [
+      null,
+      "\t\tcat > $LKP_SRC/monitors/newm <<'EOF'",
+      "echo m\n",
+      "EOF",
+      "\t\tchmod +x $LKP_SRC/monitors/newm",
+      null
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/monitor script/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/monitor script/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/monitor script/PASS_RUN_COMMANDS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/stats script/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/stats script/PASS_NEW_SCRIPT": [
+    "action_new_script",
+    [
+      null,
+      "\t\tcat > $LKP_SRC/stats/newst <<'EOF'",
+      "echo s\n",
+      "EOF",
+      "\t\tchmod +x $LKP_SRC/stats/newst",
+      null
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/stats script/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/stats script/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/stats script/PASS_RUN_COMMANDS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/function/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/function/PASS_NEW_SCRIPT": [
+    "action_new_function",
+    [
+      null,
+      "\t\tmyfn()",
+      "\t\t{",
+      "\t\t\techo a\n",
+      "\t\t\techo b\n",
+      "\t\t}"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/function/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/function/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/function/PASS_RUN_COMMANDS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/if block/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/if block/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/if block/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/if block/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/if block/PASS_RUN_COMMANDS": [
+    "action_control_block",
+    [
+      null,
+      "\t\tif true",
+      "\t\tthen",
+      "\t\t\trun_test $LKP_SRC/bin/run-test wl",
+      "\t\tfi"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/for block/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/for block/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/for block/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/for block/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/for block/PASS_RUN_COMMANDS": [
+    "action_control_block",
+    [
+      null,
+      "\t\tfor i in 1 2",
+      "\t\tdo",
+      "\t\t\texport export_x='1'",
+      "\t\tdone"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/background function/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/background function/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/background function/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/background function/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/background function/PASS_RUN_COMMANDS": [
+    "action_background_function",
+    [
+      null,
+      "\t\tbgfn()",
+      "\t\t{",
+      "\t\t\trun_test $LKP_SRC/bin/run-test wl",
+      "\t\t}\n",
+      "\t\tbgfn &"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/variable/PASS_EXPORT_ENV": [
+    "action_export_env",
+    [
+      "\t\texport my_var='val ue'"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/variable/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/variable/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/variable/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/variable/PASS_RUN_COMMANDS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/integer variable/PASS_EXPORT_ENV": [
+    "action_export_env",
+    [
+      "\t\texport count=3"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/integer variable/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/integer variable/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/integer variable/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/integer variable/PASS_RUN_COMMANDS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/bad key/PASS_EXPORT_ENV": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/bad key/PASS_NEW_SCRIPT": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/bad key/PASS_RUN_SETUP": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/bad key/PASS_RUN_MONITORS": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/bad key/PASS_RUN_COMMANDS": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/bad key hash/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/bad key hash/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/bad key hash/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/bad key hash/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "run_job/bad key hash/PASS_RUN_COMMANDS": [
+    "action_background_function",
+    [
+      null,
+      "\t\tbad_key_()",
+      "\t\t{",
+      "\t\t\texport a=1",
+      "\t\t}\n",
+      "\t\tbad_key_ &"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/program/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/program/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/program/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/program/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/program/PASS_RUN_COMMANDS": [
+    "action_call_command",
+    [
+      "\trun_test a=1 $LKP_SRC/bin/run-test wl"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/setup/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/setup/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/setup/PASS_RUN_SETUP": [
+    "action_call_command",
+    [
+      "\trun_setup $LKP_SRC/bin/run-setup su"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/setup/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/setup/PASS_RUN_COMMANDS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/monitor/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/monitor/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/monitor/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/monitor/PASS_RUN_MONITORS": [
+    "action_run_monitor",
+    [
+      "\trun_monitor iv=1 $LKP_SRC/bin/run-monitor mon2"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/monitor/PASS_RUN_COMMANDS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/call/PASS_EXPORT_ENV": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/call/PASS_NEW_SCRIPT": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/call/PASS_RUN_SETUP": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/call/PASS_RUN_MONITORS": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/call/PASS_RUN_COMMANDS": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/command/PASS_EXPORT_ENV": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/command/PASS_NEW_SCRIPT": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/command/PASS_RUN_SETUP": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/command/PASS_RUN_MONITORS": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/command/PASS_RUN_COMMANDS": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/source/PASS_EXPORT_ENV": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/source/PASS_NEW_SCRIPT": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/source/PASS_RUN_SETUP": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/source/PASS_RUN_MONITORS": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/source/PASS_RUN_COMMANDS": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/script/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/script/PASS_NEW_SCRIPT": [
+    "action_new_script",
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/script/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/script/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/script/PASS_RUN_COMMANDS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/monitor script/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/monitor script/PASS_NEW_SCRIPT": [
+    "action_new_script",
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/monitor script/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/monitor script/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/monitor script/PASS_RUN_COMMANDS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/stats script/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/stats script/PASS_NEW_SCRIPT": [
+    "action_new_script",
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/stats script/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/stats script/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/stats script/PASS_RUN_COMMANDS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/function/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/function/PASS_NEW_SCRIPT": [
+    "action_new_function",
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/function/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/function/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/function/PASS_RUN_COMMANDS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/if block/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/if block/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/if block/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/if block/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/if block/PASS_RUN_COMMANDS": [
+    "action_control_block",
+    [
+      "\trun_test $LKP_SRC/bin/run-test wl"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/for block/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/for block/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/for block/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/for block/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/for block/PASS_RUN_COMMANDS": [
+    "action_control_block",
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/background function/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/background function/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/background function/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/background function/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/background function/PASS_RUN_COMMANDS": [
+    "action_background_function",
+    [
+      "\trun_test $LKP_SRC/bin/run-test wl"
+    ],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/variable/PASS_EXPORT_ENV": [
+    "action_export_env",
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/variable/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/variable/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/variable/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/variable/PASS_RUN_COMMANDS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/integer variable/PASS_EXPORT_ENV": [
+    "action_export_env",
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/integer variable/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/integer variable/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/integer variable/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/integer variable/PASS_RUN_COMMANDS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/bad key/PASS_EXPORT_ENV": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/bad key/PASS_NEW_SCRIPT": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/bad key/PASS_RUN_SETUP": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/bad key/PASS_RUN_MONITORS": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/bad key/PASS_RUN_COMMANDS": [
+    null,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/bad key hash/PASS_EXPORT_ENV": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/bad key hash/PASS_NEW_SCRIPT": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/bad key hash/PASS_RUN_SETUP": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/bad key hash/PASS_RUN_MONITORS": [
+    false,
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ],
+  "extract_stats/bad key hash/PASS_RUN_COMMANDS": [
+    "action_background_function",
+    [],
+    [
+      "wl",
+      "wl-parse"
+    ]
+  ]
+}

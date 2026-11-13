@@ -1,0 +1,289 @@
+{
+  "wl/nil": [
+    null,
+    "\trun_test $LKP_SRC/bin/run-test wl",
+    "STATS\t$LKP_SRC/bin/run-stats time wl.time"
+  ],
+  "wl/string": [
+    null,
+    "\trun_test $LKP_SRC/bin/run-test wl 'a' 'b c' 'd'",
+    "STATS\t$LKP_SRC/bin/run-stats time wl.time"
+  ],
+  "wl/integer": [
+    null,
+    "\trun_test $LKP_SRC/bin/run-test wl 5",
+    "STATS\t$LKP_SRC/bin/run-stats time wl.time"
+  ],
+  "wl/hash": [
+    null,
+    "\trun_test k='v' x='y z' $LKP_SRC/bin/run-test wl",
+    "STATS\t$LKP_SRC/bin/run-stats time wl.time"
+  ],
+  "wl/nested hash": [
+    null,
+    "\trun_test a=1 b='c d' $LKP_SRC/bin/run-test wl",
+    "STATS\t$LKP_SRC/bin/run-stats time wl.time"
+  ],
+  "wl-parse/nil": [
+    null,
+    "\t$LKP_SRC/bin/run-stats wl-parse"
+  ],
+  "wl-parse/string": [
+    null,
+    "\t$LKP_SRC/bin/run-stats wl-parse"
+  ],
+  "wl-parse/integer": [
+    null,
+    "\t$LKP_SRC/bin/run-stats wl-parse"
+  ],
+  "wl-parse/hash": [
+    null,
+    "\tenv k='v' x='y z' $LKP_SRC/bin/run-stats wl-parse"
+  ],
+  "wl-parse/nested hash": [
+    null,
+    "\tenv a=1 b='c d' $LKP_SRC/bin/run-stats wl-parse"
+  ],
+  "dmn/nil": [
+    null,
+    "\tstart_daemon $LKP_SRC/bin/run-daemon dmn"
+  ],
+  "dmn/string": [
+    null,
+    "\tstart_daemon $LKP_SRC/bin/run-daemon dmn 'a' 'b c' 'd'"
+  ],
+  "dmn/integer": [
+    null,
+    "\tstart_daemon $LKP_SRC/bin/run-daemon dmn 5"
+  ],
+  "dmn/hash": [
+    null,
+    "\tstart_daemon k='v' x='y z' $LKP_SRC/bin/run-daemon dmn"
+  ],
+  "dmn/nested hash": [
+    null,
+    "\tstart_daemon a=1 b='c d' $LKP_SRC/bin/run-daemon dmn"
+  ],
+  "mon/nil": [
+    null,
+    "\trun_monitor $LKP_SRC/bin/run-monitor mon"
+  ],
+  "mon/string": [
+    null,
+    "\trun_monitor $LKP_SRC/bin/run-monitor mon 'a' 'b c' 'd'"
+  ],
+  "mon/integer": [
+    null,
+    "\trun_monitor $LKP_SRC/bin/run-monitor mon 5"
+  ],
+  "mon/hash": [
+    null,
+    "\trun_monitor k='v' x='y z' $LKP_SRC/bin/run-monitor mon"
+  ],
+  "mon/nested hash": [
+    null,
+    "\trun_monitor a=1 b='c d' $LKP_SRC/bin/run-monitor mon"
+  ],
+  "nsm/nil": [
+    null,
+    "\trun_monitor $LKP_SRC/bin/run-no-stdout-monitor nsm"
+  ],
+  "nsm/string": [
+    null,
+    "\trun_monitor $LKP_SRC/bin/run-no-stdout-monitor nsm 'a' 'b c' 'd'"
+  ],
+  "nsm/integer": [
+    null,
+    "\trun_monitor $LKP_SRC/bin/run-no-stdout-monitor nsm 5"
+  ],
+  "nsm/hash": [
+    null,
+    "\trun_monitor k='v' x='y z' $LKP_SRC/bin/run-no-stdout-monitor nsm"
+  ],
+  "nsm/nested hash": [
+    null,
+    "\trun_monitor a=1 b='c d' $LKP_SRC/bin/run-no-stdout-monitor nsm"
+  ],
+  "plm/nil": [
+    null,
+    "\trun_monitor $LKP_SRC/bin/run-plain-monitor plm"
+  ],
+  "plm/string": [
+    null,
+    "\trun_monitor $LKP_SRC/bin/run-plain-monitor plm 'a' 'b c' 'd'"
+  ],
+  "plm/integer": [
+    null,
+    "\trun_monitor $LKP_SRC/bin/run-plain-monitor plm 5"
+  ],
+  "plm/hash": [
+    null,
+    "\trun_monitor k='v' x='y z' $LKP_SRC/bin/run-plain-monitor plm"
+  ],
+  "plm/nested hash": [
+    null,
+    "\trun_monitor a=1 b='c d' $LKP_SRC/bin/run-plain-monitor plm"
+  ],
+  "osm/nil": [
+    null,
+    "\trun_monitor $LKP_SRC/bin/run-one-shot-monitor osm"
+  ],
+  "osm/string": [
+    null,
+    "\trun_monitor $LKP_SRC/bin/run-one-shot-monitor osm 'a' 'b c' 'd'"
+  ],
+  "osm/integer": [
+    null,
+    "\trun_monitor $LKP_SRC/bin/run-one-shot-monitor osm 5"
+  ],
+  "osm/hash": [
+    null,
+    "\trun_monitor k='v' x='y z' $LKP_SRC/bin/run-one-shot-monitor osm"
+  ],
+  "osm/nested hash": [
+    null,
+    "\trun_monitor a=1 b='c d' $LKP_SRC/bin/run-one-shot-monitor osm"
+  ],
+  "su/nil": [
+    null,
+    "\trun_setup $LKP_SRC/bin/run-setup su"
+  ],
+  "su/string": [
+    null,
+    "\trun_setup $LKP_SRC/bin/run-setup su 'a' 'b c' 'd'"
+  ],
+  "su/integer": [
+    null,
+    "\trun_setup $LKP_SRC/bin/run-setup su 5"
+  ],
+  "su/hash": [
+    null,
+    "\trun_setup k='v' x='y z' $LKP_SRC/bin/run-setup su"
+  ],
+  "su/nested hash": [
+    null,
+    "\trun_setup a=1 b='c d' $LKP_SRC/bin/run-setup su"
+  ],
+  "fs2/nil": [],
+  "fs2/string": [
+    null,
+    "\trun_setup $LKP_SRC/bin/run-setup fs2 'a' 'b c' 'd'"
+  ],
+  "fs2/integer": [
+    null,
+    "\trun_setup $LKP_SRC/bin/run-setup fs2 5"
+  ],
+  "fs2/hash": [
+    null,
+    "\trun_setup k='v' x='y z' $LKP_SRC/bin/run-setup fs2"
+  ],
+  "fs2/nested hash": [
+    null,
+    "\trun_setup a=1 b='c d' $LKP_SRC/bin/run-setup fs2"
+  ],
+  "st/nil": [
+    null,
+    "\t$LKP_SRC/bin/run-stats st"
+  ],
+  "st/string": [
+    null,
+    "\t$LKP_SRC/bin/run-stats st 'a' 'b c' 'd'"
+  ],
+  "st/integer": [
+    null,
+    "\t$LKP_SRC/bin/run-stats st 5"
+  ],
+  "st/hash": [
+    null,
+    "\tenv k='v' x='y z' $LKP_SRC/bin/run-stats st"
+  ],
+  "st/nested hash": [
+    null,
+    "\tenv a=1 b='c d' $LKP_SRC/bin/run-stats st"
+  ],
+  "tt/nil": [
+    null,
+    "\trun_test $LKP_SRC/bin/run-test tt",
+    "STATS\t$LKP_SRC/bin/run-stats time tt.time"
+  ],
+  "tt/string": [
+    null,
+    "\trun_test $LKP_SRC/bin/run-test tt 'a' 'b c' 'd'",
+    "STATS\t$LKP_SRC/bin/run-stats time tt.time"
+  ],
+  "tt/integer": [
+    null,
+    "\trun_test $LKP_SRC/bin/run-test tt 5",
+    "STATS\t$LKP_SRC/bin/run-stats time tt.time"
+  ],
+  "tt/hash": [
+    null,
+    "\trun_test k='v' x='y z' $LKP_SRC/bin/run-test tt",
+    "STATS\t$LKP_SRC/bin/run-stats time tt.time"
+  ],
+  "tt/nested hash": [
+    null,
+    "\trun_test a=1 b='c d' $LKP_SRC/bin/run-test tt",
+    "STATS\t$LKP_SRC/bin/run-stats time tt.time"
+  ],
+  "other/nil": [
+    null,
+    "\t$LKP_SRC/bin/run-test other"
+  ],
+  "other/string": [
+    null,
+    "\t$LKP_SRC/bin/run-test other 'a' 'b c' 'd'"
+  ],
+  "other/integer": [
+    null,
+    "\t$LKP_SRC/bin/run-test other 5"
+  ],
+  "other/hash": [
+    null,
+    "\tenv k='v' x='y z' $LKP_SRC/bin/run-test other"
+  ],
+  "other/nested hash": [
+    null,
+    "\tenv a=1 b='c d' $LKP_SRC/bin/run-test other"
+  ],
+  "unknown/nil": [
+    null,
+    "\t$LKP_SRC/bin/run-test unknown"
+  ],
+  "unknown/string": [
+    null,
+    "\t$LKP_SRC/bin/run-test unknown 'a' 'b c' 'd'"
+  ],
+  "unknown/integer": [
+    null,
+    "\t$LKP_SRC/bin/run-test unknown 5"
+  ],
+  "unknown/hash": [
+    null,
+    "\tenv k='v' x='y z' $LKP_SRC/bin/run-test unknown"
+  ],
+  "unknown/nested hash": [
+    null,
+    "\tenv a=1 b='c d' $LKP_SRC/bin/run-test unknown"
+  ],
+  "mon2/nil": [
+    null,
+    "\trun_monitor $LKP_SRC/bin/run-monitor mon2"
+  ],
+  "mon2/string": [
+    null,
+    "\trun_monitor $LKP_SRC/bin/run-monitor mon2 'a' 'b c' 'd'"
+  ],
+  "mon2/integer": [
+    null,
+    "\trun_monitor $LKP_SRC/bin/run-monitor mon2 5"
+  ],
+  "mon2/hash": [
+    null,
+    "\trun_monitor k='v' x='y z' $LKP_SRC/bin/run-monitor mon2"
+  ],
+  "mon2/nested hash": [
+    null,
+    "\trun_monitor a=1 b='c d' $LKP_SRC/bin/run-monitor mon2"
+  ]
+}
