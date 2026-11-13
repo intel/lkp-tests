@@ -32,6 +32,7 @@ stress-ng:
     - urandom
     - userfaultfd
     - usersyscall
+    # - v4l2
     - varyload
     - vdso
     - veccmp

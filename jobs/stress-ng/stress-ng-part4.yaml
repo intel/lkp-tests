@@ -48,6 +48,7 @@ stress-ng:
     - sigxfsz
     - skiplist
     - sleep
+    - sleepstorm
     - smi
     # - snd-pcm
     # - snd-timer

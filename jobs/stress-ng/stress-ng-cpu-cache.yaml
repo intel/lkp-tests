@@ -29,6 +29,7 @@ stress-ng:
     - mergesort
     - misaligned
     - peterson
+    - readpages
     - shellsort
     - skiplist
     - sparsematrix

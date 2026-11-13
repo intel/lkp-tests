@@ -31,6 +31,7 @@ stress-ng:
     - physpage
     - pidfd
     - ping-sock
+    - pinmem
     - pipeherd
     - pkey
     - plugin
@@ -52,6 +53,7 @@ stress-ng:
     - rawudp
     - rdrand
     - readahead
+    - readpages
     - reboot
     - regex
     - regs

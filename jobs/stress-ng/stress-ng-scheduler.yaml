@@ -41,6 +41,7 @@ stress-ng:
     - sem-sysv
     - session
     - sleep
+    - sleepstorm
     - softlockup
     - spawn
     - tee
