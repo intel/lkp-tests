@@ -9,8 +9,7 @@ require "#{LKP_SRC}/lib/distro_info"
 require "#{LKP_SRC}/lib/job"
 require "#{LKP_SRC}/lib/log"
 
-opt_output_path = '.'
-opt_set_key_value = {}
+options = { output_path: '.', set_key_value: {} }
 
 opt_parser = OptionParser.new do |opts|
   opts.banner = 'Usage: split-job [options] jobs...'
@@ -20,28 +19,28 @@ opt_parser = OptionParser.new do |opts|
 
   opts.on('-o PATH', '--output PATH', 'output path') do |path|
     if File.directory? path
-      opt_output_path = path
+      options[:output_path] = path
     else
       log_error "#{path}: no such directory"
       exit
     end
   end
 
-  opts.on('-c CONFIG', '--config CONFIG', 'test kernel config') { |kconfig| @opt_kconfig = kconfig }
+  opts.on('-c CONFIG', '--config CONFIG', 'test kernel config') { |kconfig| options[:kconfig] = kconfig }
 
-  opts.on('-k COMMIT', '--kernel COMMIT', 'test kernel commit') { |commit| @opt_commit = commit }
+  opts.on('-k COMMIT', '--kernel COMMIT', 'test kernel commit') { |commit| options[:commit] = commit }
 
-  opts.on('-t HOSTNAME', '--test-box HOSTNAME', 'test box') { |testbox| @opt_testbox = testbox }
+  opts.on('-t HOSTNAME', '--test-box HOSTNAME', 'test box') { |testbox| options[:testbox] = testbox }
 
   opts.on("-s 'KEY: VALUE'", "--set 'KEY: VALUE'", 'add YAML hash to job') do |key_value|
-    opt_set_key_value.merge! YAML.load key_value
+    options[:set_key_value].merge! YAML.load key_value
   end
 
-  opts.on('--compatible', 'refine a dirty job file') { @opt_compatible = true }
+  opts.on('--compatible', 'refine a dirty job file') { options[:compatible] = true }
 
-  opts.on('--any', 'save one single random atom job') { @opt_any = true }
+  opts.on('--any', 'save one single random atom job') { options[:any] = true }
 
-  opts.on('--no-defaults', 'do not load the defaults headers') { @opt_no_defaults = true }
+  opts.on('--no-defaults', 'do not load the defaults headers') { options[:no_defaults] = true }
 
   opts.on_tail('-h', '--help', 'show this message') do
     puts opts
@@ -60,7 +59,7 @@ opt_parser.parse!(ARGV)
 # formal -s 'key: value' in scripts.
 ARGV.delete_if do |arg|
   if arg.index '='
-    opt_set_key_value.merge! YAML.load arg.sub('=', ': ')
+    options[:set_key_value].merge! YAML.load arg.sub('=', ': ')
     true
   else
     false
@@ -68,13 +67,13 @@ ARGV.delete_if do |arg|
 end
 
 if ARGV.empty?
-  puts options
+  puts opt_parser
   exit
 end
 
-@opt_testbox ||= ENV['HOSTNAME'] || Socket.gethostname
-unless File.exist?(File.join(LKP_SRC, 'hosts', @opt_testbox))
-  puts "hosts/#{@opt_testbox} doesn't exist, please rerun \"lkp install\""
+options[:testbox] ||= ENV['HOSTNAME'] || Socket.gethostname
+unless File.exist?(File.join(LKP_SRC, 'hosts', options[:testbox]))
+  puts "hosts/#{options[:testbox]} doesn't exist, please rerun \"lkp install\""
   exit
 end
 
@@ -102,17 +101,17 @@ end
 
 ARGV.each do |jobfile|
   jobs = Job.new
-  prefix = "#{opt_output_path}/#{File.basename(jobfile, '.yaml')}"
-  jobfile = refine_job_file(jobfile) if @opt_compatible
+  prefix = "#{options[:output_path]}/#{File.basename(jobfile, '.yaml')}"
+  jobfile = refine_job_file(jobfile) if options[:compatible]
   jobs.load(jobfile, expand_template: true) || next
-  jobs['kconfig'] = @opt_kconfig if @opt_kconfig
-  jobs['commit'] = @opt_commit if @opt_commit
-  jobs['testbox'] = @opt_testbox
+  jobs['kconfig'] = options[:kconfig] if options[:kconfig]
+  jobs['commit'] = options[:commit] if options[:commit]
+  jobs['testbox'] = options[:testbox]
   jobs['arch'] ||= distroinfo.systemarch
-  jobs['tbox_group'] = tbox_group(@opt_testbox)
+  jobs['tbox_group'] = tbox_group(options[:testbox])
   jobs['node_roles'] = 'server client' if jobs['cluster']
-  jobs[:no_defaults] = true if @opt_no_defaults
-  jobs.overrides = opt_set_key_value
+  jobs[:no_defaults] = true if options[:no_defaults]
+  jobs.overrides = options[:set_key_value]
 
   jobs.each_jobs do |job|
     unit_jobfile = "#{prefix}-#{job.path_params}"
@@ -120,7 +119,7 @@ ARGV.each do |jobfile|
                     .each { |dim| unit_jobfile += "-#{job[dim]}" if job[dim] }
     unit_jobfile += "-#{rootfs_filename(job['rootfs'])}" if job['rootfs']
     unit_jobfile += '.yaml'
-    if @opt_any
+    if options[:any]
       atom_jobs << [jobfile, unit_jobfile, deepcopy(job)]
     else
       job.save unit_jobfile
@@ -129,7 +128,7 @@ ARGV.each do |jobfile|
   end
 end
 
-if @opt_any
+if options[:any]
   i = rand(atom_jobs.size)
   job = atom_jobs[i]
   job[2].save job[1]

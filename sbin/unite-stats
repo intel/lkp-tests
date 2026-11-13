@@ -12,7 +12,7 @@ require "#{LKP_SRC}/lib/yaml"
 
 File.umask 0o002
 
-delete = false
+options = { delete: false }
 
 opt_parser = OptionParser.new do |opts|
   opts.banner = 'Usage: unite-stats [-d] [RESULT_ROOT]'
@@ -20,7 +20,7 @@ opt_parser = OptionParser.new do |opts|
   opts.separator 'options:'
 
   opts.on('-d', '--delete', 'Delete this RESULT_ROOT') do
-    delete = true
+    options[:delete] = true
   end
 
   opts.on_tail('-h', '--help', 'Show this message') do
@@ -33,4 +33,4 @@ opt_parser.parse!(ARGV)
 
 result_root = ARGV[0] || ENV.fetch('RESULT_ROOT', nil)
 
-unite_stats result_root, delete: delete
+unite_stats result_root, delete: options[:delete]
