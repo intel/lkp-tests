@@ -16,7 +16,6 @@ class FtraceEventToMatrix
       fmt_dir: 'ftrace_events',
       keys: []
     }
-    @keys_set = Set.new @options[:keys]
     @matrix = {}
   end
 
@@ -39,7 +38,6 @@ class FtraceEventToMatrix
 
       opts.on('-k KEYS', '--keys KEYS', 'key fields') do |keys|
         @options[:keys] = keys.split(',').map(&:intern)
-        @keys_set = Set.new @options[:keys]
       end
 
       opts.on('-f FMT_DIR', '--fmt FMT_DIR', 'ftrace event format files directory') do |fmt_dir|
@@ -56,6 +54,7 @@ class FtraceEventToMatrix
   end
 
   def parse
+    keys_set = Set.new @options[:keys]
     tp_trace = TPTrace.new @options[:in_file], @options[:fmt_dir]
     tp_trace.each do |sample|
       kpfx = sample_key sample
@@ -64,7 +63,7 @@ class FtraceEventToMatrix
       @matrix[ktime] << sample.timestamp
 
       sample.data.each do |k, v|
-        next if @keys_set.include? k
+        next if keys_set.include? k
 
         key = "#{kpfx}.#{k}"
         @matrix[key] ||= []
