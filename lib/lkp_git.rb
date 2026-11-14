@@ -48,9 +48,7 @@ def __git_patchid(commit)
 end
 
 def git_patchid(commit)
-  patch_id = __git_patchid(commit)
-  GIT_CACHE[:patchid][commit] ||= patch_id unless patch_id.empty?
-  GIT_CACHE[:patchid][commit]
+  GIT_CACHE[:patchid][commit] ||= __git_patchid(commit).then { |patch_id| patch_id unless patch_id.empty? }
 end
 
 def linus_commit?(commit)

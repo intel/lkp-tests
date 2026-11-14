@@ -50,10 +50,17 @@ describe 'lkp_git commit caches' do
     expect(Bash).to have_received(:run).twice
   end
 
-  it 'keeps the patch id of a commit once it is found' do
+  it 'runs git once for the patch id of a commit' do
     allow(Bash).to receive(:run).and_return("pid1\n", "pid2\n")
 
     2.times { expect(git_patchid('abc')).to eq 'pid1' }
+    expect(Bash).to have_received(:run).once
+  end
+
+  it 'does not cache a commit without a patch id' do
+    allow(Bash).to receive(:run).and_return("\n")
+
+    2.times { expect(git_patchid('nothing')).to be_nil }
     expect(Bash).to have_received(:run).twice
   end
 
