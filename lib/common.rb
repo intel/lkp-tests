@@ -157,10 +157,12 @@ module DirObject
     File.join @path, *sub
   end
 
-  def open(sub, ...)
-    sub = ensure_array(sub)
-    File.open(path(*sub), ...)
+  # Spelled out because the block form is what Style/FileOpen accepts.
+  # rubocop:disable Style/ArgumentsForwarding
+  def open(sub, mode = 'r', perm = nil, **opts, &)
+    File.open(path(*ensure_array(sub)), mode, perm, **opts, &)
   end
+  # rubocop:enable Style/ArgumentsForwarding
 
   def glob(pattern, flags = nil, &)
     fpattern = path pattern
