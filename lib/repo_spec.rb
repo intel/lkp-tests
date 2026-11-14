@@ -114,7 +114,7 @@ class RepoSpec
     end
 
     def url_to_remote(url)
-      spec = urls_to_specs[normalize_url(url)]
+      spec = url_to_spec(url)
       spec && spec['remote']
     end
 

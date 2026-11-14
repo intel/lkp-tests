@@ -87,8 +87,7 @@ module CMResultRoot
     job1 = path(JOB_FILE1)
     return job1 if File.exist? job1
 
-    jobs = glob(JOB_GLOB)
-    jobs[0] unless jobs.empty?
+    glob(JOB_GLOB).first
   end
 
   def job
@@ -96,8 +95,7 @@ module CMResultRoot
   end
 
   def reproduce_file
-    reproduce_files = glob(REPRODUCE_GLOB)
-    reproduce_files[0] unless reproduce_files.empty?
+    glob(REPRODUCE_GLOB).first
   end
 
   def result_root_paths
