@@ -28,23 +28,19 @@ class CResultRoot
   end
 
   def dmesg_json_file
-    fn = path(DMESG_JSON_FILE)
-    fn if File.exist?(fn)
+    path(DMESG_JSON_FILE).then { |fn| fn if File.exist?(fn) }
   end
 
   def dmesg_json
-    fn = dmesg_json_file
-    JSON.parse_cached(fn) if fn
+    dmesg_json_file&.then { |fn| JSON.parse_cached(fn) }
   end
 
   def kmsg_json_file
-    fn = path(KMSG_JSON_FILE)
-    fn if File.exist?(fn)
+    path(KMSG_JSON_FILE).then { |fn| fn if File.exist?(fn) }
   end
 
   def kmsg_json
-    fn = kmsg_json_file
-    JSON.parse_cached(fn) if fn
+    kmsg_json_file&.then { |fn| JSON.parse_cached(fn) }
   end
 
   def dmesg_file
