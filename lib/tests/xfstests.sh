@@ -563,6 +563,11 @@ run_fs_tests()
 	# cannot be set for the non-zoned scratch device, so it always [not run].
 	[[ "$fs" == "f2fs" ]] && echo "generic/781" >>tests/exclude/f2fs
 
+	# generic/781 formats the zloop device with the regular scratch
+	# device's mkfs; mkudffs cannot write to a zoned device (it fails
+	# with "Synchronization to device failed"), so it always [not run].
+	[[ "$fs" == "udf" ]] && echo "generic/781" >>tests/exclude/udf
+
 	# xfs/022-025 call _require_tape, which needs a real (or SCSI-emulated)
 	# tape device; no LKP host has one, so these always [not run].
 	if [[ "$fs" == "xfs" ]]; then
