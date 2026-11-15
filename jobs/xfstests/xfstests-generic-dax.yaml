@@ -11,8 +11,10 @@ boot_params:
 disk:
   nr_pmem: 4
 
+# ext2 is not listed: Linux removed ext2 DAX support in v7.2 (commit f6fce9f17d9c
+# "ext2: Remove deprecated DAX support"), so "mount -o dax" fails
+# and the generic-dax tests are [not run].
 fs:
-  - ext2
   - ext4
   - xfs
 
