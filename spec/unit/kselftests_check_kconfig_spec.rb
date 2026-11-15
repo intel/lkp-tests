@@ -9,7 +9,7 @@ require "#{LKP_SRC}/lib/bash"
 # must still warn when the kernel has neither the symbol nor GENERIC_TRACER.
 #
 # This extracts and executes the REAL check_kconfig function body.
-describe 'kselftests check_kconfig CONFIG_ENABLE_DEFAULT_TRACERS' do
+describe 'kselftests check_kconfig' do
   let(:script_path) { "#{LKP_SRC}/lib/tests/kselftests.sh" }
   let(:dependent_config) { "CONFIG_AUDIT=y\nCONFIG_ENABLE_DEFAULT_TRACERS=y\nCONFIG_FTRACE=y\n" }
 
@@ -46,5 +46,24 @@ describe 'kselftests check_kconfig CONFIG_ENABLE_DEFAULT_TRACERS' do
     output = check_kconfig("CONFIG_AUDIT=y\nCONFIG_GENERIC_TRACER=y\n")
 
     expect(output).to include('LKP WARN miss config CONFIG_FTRACE=')
+  end
+
+  # The liveupdate group's upstream config lists CONFIG_KEXEC_HANDOVER_ENABLE_DEFAULT=y,
+  # but the shared kselftests kernel deliberately leaves it off (see
+  # programs/kselftests/include), so a missing symbol is expected, not a warning.
+  context 'with CONFIG_KEXEC_HANDOVER_ENABLE_DEFAULT' do
+    let(:dependent_config) { "CONFIG_KEXEC_HANDOVER=y\nCONFIG_KEXEC_HANDOVER_ENABLE_DEFAULT=y\nCONFIG_LIVEUPDATE=y\n" }
+
+    it 'does not warn when it is left off on purpose' do
+      output = check_kconfig("CONFIG_KEXEC_HANDOVER=y\nCONFIG_LIVEUPDATE=y\n")
+
+      expect(output).not_to include('KEXEC_HANDOVER_ENABLE_DEFAULT')
+    end
+
+    it 'still warns about other missing kconfigs' do
+      output = check_kconfig("CONFIG_KEXEC_HANDOVER=y\n")
+
+      expect(output).to include('LKP WARN miss config CONFIG_LIVEUPDATE=')
+    end
   end
 end

@@ -154,6 +154,11 @@ check_kconfig()
 		[[ "$line" = "CONFIG_ENABLE_DEFAULT_TRACERS=" ]] &&
 			grep -q "^CONFIG_GENERIC_TRACER=y" $kernel_config && continue
 
+		# The kselftests kernel is shared by every group and is built without
+		# default-on Kexec HandOver, which reserves most RAM as scratch and
+		# OOMs the initramfs unpack. A job that needs it boots with kho=on.
+		[[ "$line" = "CONFIG_KEXEC_HANDOVER_ENABLE_DEFAULT=" ]] && continue
+
 		if [[ "$line" = "CONFIG_DEBUG_PI_LIST=" ]]; then
 			grep -q $line $kernel_config || {
 				line="CONFIG_DEBUG_PLIST="
