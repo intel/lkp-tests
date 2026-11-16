@@ -82,7 +82,10 @@ if chroot --help 2>&1 | grep -q -- --userspec; then
 elif has_cmd su; then
 	# busybox chroot has no --userspec and trinity -X leaves the fuzzing
 	# children as root, which can then wipe the rootfs under the run
-	run_cmd="su -s /bin/sh nobody -c 'exec $cmd'"
+	# the rootfs lives in RAM here, and fallocate() by the fuzzing children
+	# can fill all memory until the oom-killer ends the run; cap file sizes
+	# (busybox ulimit counts 512-byte blocks, so this is 4MB)
+	run_cmd="su -s /bin/sh nobody -c 'ulimit -f 8192; exec $cmd'"
 else
 	run_cmd="$cmd -X"
 fi
