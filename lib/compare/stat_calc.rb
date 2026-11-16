@@ -30,7 +30,7 @@ module Compare
       fs = stat[FAILS]
       runs = stat[RUNS]
       reproduce0 = fs[0].to_f / runs[0]
-      stat[CHANGES] = fs.drop(1).each_with_index.map do |f, i|
+      stat[CHANGES] = fs.drop(1).map.with_index do |f, i|
         100 * ((f.to_f / runs[i]) - reproduce0)
       end
     end

@@ -22,7 +22,7 @@ describe 'PKGBUILDs packing for a usr-merged rootfs' do
 
   pkgbuilds.each do |pkgbuild|
     it "#{pkgbuild.delete_prefix("#{LKP_SRC}/")} does not pack under a root-level symlinked directory" do
-      offenders = File.readlines(pkgbuild).each_with_index.filter_map do |line, idx|
+      offenders = File.readlines(pkgbuild).filter_map.with_index do |line, idx|
         "#{idx + 1}: #{line.strip}" if line.match?(root_dir_dst) && !line.lstrip.start_with?('#')
       end
 

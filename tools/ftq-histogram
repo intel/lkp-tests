@@ -30,7 +30,7 @@ def make_histogram(data, levels)
   samples = data.size
   mean = data[data.size / 2]
   start = 0
-  levels.each_with_index.map do |level, i|
+  levels.map.with_index do |level, i|
     lc = mean * level / 100
     nstart = data.bsearch_index { |n| n >= lc }
     nstart ||= data.size

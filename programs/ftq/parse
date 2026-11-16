@@ -42,7 +42,7 @@ perf_levels = [1, 25, 50, 75, 95, 98]
 
 start = 0
 
-perf_num_levels = perf_levels.each_with_index.map do |level, _i|
+perf_num_levels = perf_levels.map.with_index do |level, _i|
   lc = mean * level / 100
   nstart = data.bsearch_index { |n| n >= lc }
   nstart ||= samples
