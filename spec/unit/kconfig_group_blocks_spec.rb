@@ -86,7 +86,7 @@ describe 'kconfig %if/%elsif blocks' do
     # block's own entry lines (condition_blocks only keeps the parsed
     # condition, not where its body starts/ends).
     def block_ranges(content)
-      lines = content.lines.map(&:chomp)
+      lines = content.lines(chomp: true)
       scan_start = 0
       lines.each_with_index { |line, i| scan_start = i + 1 if line.strip == 'need_kconfig:' }
 
@@ -203,7 +203,7 @@ describe 'kconfig need_kconfig: formatting' do
   includes = Dir["#{LKP_SRC}/programs/*/include"].select { |f| File.file?(f) }
 
   includes.each do |file|
-    lines = File.read(file).lines.map(&:chomp)
+    lines = File.read(file).lines(chomp: true)
     idx = lines.index { |l| l.strip == 'need_kconfig:' }
     next if idx.nil? || idx.zero?
 

@@ -28,7 +28,7 @@ describe 'lkp-exec/rt bad-result filtering' do
     with_index_file([good_line, bad_line]) do |paths_dir|
       out = Bash.run("#{script} -t #{paths_dir}")
 
-      expect(out.lines.map(&:chomp)).to contain_exactly(good_line.chomp)
+      expect(out.lines(chomp: true)).to contain_exactly(good_line.chomp)
     end
   end
 
@@ -36,7 +36,7 @@ describe 'lkp-exec/rt bad-result filtering' do
     with_index_file([good_line, bad_line]) do |paths_dir|
       out = Bash.run("#{script} -t #{paths_dir} -b")
 
-      expect(out.lines.map(&:chomp)).to contain_exactly(bad_line.chomp)
+      expect(out.lines(chomp: true)).to contain_exactly(bad_line.chomp)
     end
   end
 end
