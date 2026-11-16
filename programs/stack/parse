@@ -29,7 +29,7 @@ def parse
   add_result.call
 
   results.each do |c, cmd_result|
-    nr = cmd_result.reduce(0) { |acc, elem| acc + elem[1] }
+    nr = cmd_result.sum { |elem| elem[1] }
     results[c] = cmd_result.map { |bt, val| [bt, val * 100.0 / nr] }
   end
 
