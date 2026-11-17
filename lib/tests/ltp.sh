@@ -34,6 +34,20 @@ build_module()
 	cp $benchmark_path/$mdir/*.ko $benchmark_path/testcases/bin/
 }
 
+# Upstream LTP renamed testcases/kernel/firmware/fw_load_kernel to
+# testcases/kernel/firmware/fw_load; build whichever one the checkout has.
+build_fw_load_module()
+{
+	local benchmark_path=$(get_benchmark_path)
+	local dir
+
+	for dir in fw_load fw_load_kernel; do
+		[ -d "$benchmark_path/testcases/kernel/firmware/$dir" ] || continue
+		build_module "testcases/kernel/firmware/$dir"
+		return
+	done
+}
+
 # aslr01 (testcases/kernel/security/aslr/aslr01.c) TCONFs when no dynamic
 # library loaded into the test process is at least as large as the system's
 # hugepage size, and the fix it documents is `export LD_PRELOAD=...`.
@@ -175,7 +189,7 @@ fixup_test()
 			build_module "testcases/kernel/device-drivers/pci/tpci_kernel"
 			build_module "testcases/kernel/device-drivers/tbio/tbio_kernel"
 			build_module "testcases/kernel/device-drivers/uaccess"
-			build_module "testcases/kernel/firmware/fw_load_kernel"
+			build_fw_load_module
 		}
 		setup_aslr01_ld_preload
 		;;
