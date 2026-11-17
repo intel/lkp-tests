@@ -96,7 +96,7 @@ xfstests:
     - generic-group-77
     - generic-group-78
     # - generic-log-writes # needs a raw block device as SCRATCH_DEV, not a cifs share
-    - generic-logdev
+    # - generic-logdev # needs an external log device next to a raw block SCRATCH_DEV, not a cifs share
     - generic-no-xfs-bug-on-assert
     # - generic-scratch-dedupe
     # - generic-scratch-verity
