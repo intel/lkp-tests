@@ -586,6 +586,12 @@ run_fs_tests()
 	# retry budget.
 	[[ "$fs" == "btrfs" ]] && echo "generic/299" >>tests/exclude/btrfs
 
+	# generic/525 truncates a file to 2^63-1 bytes and _notruns when that
+	# fails; ext4 and f2fs cap the file size far below that (ftruncate
+	# returns EFBIG), so it always [not run].
+	[[ "$fs" == "ext4" ]] && echo "generic/525" >>tests/exclude/ext4
+	[[ "$fs" == "f2fs" ]] && echo "generic/525" >>tests/exclude/f2fs
+
 	[[ -s tests/exclude/$fs ]] && exclude_file="-E tests/exclude/$fs"
 	log_cmd ./check $exclude_file $all_tests
 }
