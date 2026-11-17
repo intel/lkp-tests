@@ -1,4 +1,6 @@
 mke2fs [[:digit:]]+.* .*
+mkudffs: Warning: Creating new UDF filesystem on partition, and not on whole disk device
+mkudffs: Warning: UDF filesystem on partition cannot be read on Apple systems
 mount.nfs: Connection timed out
 \/\*
 \<devicename\> is required
@@ -6,5 +8,3 @@ mount.nfs: Connection timed out
 \<value\> is xxx
 \s+dmesg \| tail or so.
 \s+In some cases useful info is found in syslog - try
-mkudffs: Warning: Creating new UDF filesystem on partition, and not on whole disk device
-mkudffs: Warning: UDF filesystem on partition cannot be read on Apple systems
