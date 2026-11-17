@@ -528,6 +528,9 @@ run_smbv2_tests()
 	echo "generic/755" >>tests/exclude/smbv2
 	# generic/478 runs over an hour
 	echo "generic/478" >>tests/exclude/smbv2
+	# generic/311 requires $SCRATCH_DEV to be a block device, which a
+	# CIFS share never is, so it always reports [not run]
+	echo "generic/311" >>tests/exclude/smbv2
 	log_cmd ./check -E tests/exclude/smbv2 $exclude_file $all_tests
 }
 
@@ -543,6 +546,9 @@ run_smbv3_tests()
 		echo "generic/751" >>tests/exclude/smbv3
 	# generic/478 runs over an hour
 	echo "generic/478" >>tests/exclude/smbv3
+	# generic/311 requires $SCRATCH_DEV to be a block device, which a
+	# CIFS share never is, so it always reports [not run]
+	echo "generic/311" >>tests/exclude/smbv3
 	# generic/013 caused last_state: OOM
 	echo "generic/013" >>tests/exclude/smbv3
 	log_cmd ./check -E tests/exclude/smbv3 $exclude_file $all_tests
