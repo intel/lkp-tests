@@ -26,8 +26,8 @@ build()
 package()
 {
 	umask 002
-	tmp_dir=/tmp/lkp_initrd-$USER
-	rm -fr "$tmp_dir"
+	# unique per build: concurrent builds of the same user must not clear each other's tree
+	tmp_dir=$(mktemp -d /tmp/lkp_initrd-$USER.XXXXXX) || return 1
 	mkdir -p $tmp_dir/rootfs/lkp/$LKP_USER/src
 	mkdir -p $tmp_dir/lkp/$LKP_USER
 	ln -sfT $LKP_SRC $tmp_dir/lkp/$LKP_USER/src
@@ -62,6 +62,8 @@ package()
 		find . -type d -exec chmod g+rwx \{\} \;
 		chmod -R g+rw *
 	}
+
+	rm -rf "$tmp_dir"
 
 	[ -d "/osimage/addon-${CARCH}" ] && {
 		cd /osimage/addon-${CARCH}
