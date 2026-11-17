@@ -318,17 +318,20 @@ fixup_test()
 		# LTP_IMA_LOAD_POLICY=1 loads the built-in example policy via securityfs.
 		export LTP_IMA_LOAD_POLICY=1
 
-		# ima_kexec needs IMA_KEXEC_IMAGE. $BOOT_IMAGE (set by lkp-bootstrap from
-		# /proc/cmdline) gives the server path; the locally cached copy lives under
-		# $CACHE_DIR. If neither is found, IMA_KEXEC_IMAGE is unset and the test
-		# gets a natural TCONF.
-		# ima_kexec needs IMA_KEXEC_IMAGE pointing to the vmlinuz.  The kernel
-		# is downloaded to /opt/rootfs/tmp before kexec and persists there on
-		# disk.  $BOOT_IMAGE (set by lkp-bootstrap from /proc/cmdline) gives the
-		# server path, e.g. /pkg/linux/<kconfig>/<sha>/vmlinuz-<ver>.
-		if [[ -n "$BOOT_IMAGE" ]]; then
-			local local_path=/opt/rootfs/tmp${BOOT_IMAGE}
-			[[ -f "$local_path" ]] && export IMA_KEXEC_IMAGE="$local_path"
+		# ima_kexec needs IMA_KEXEC_IMAGE pointing to the vmlinuz of the running
+		# kernel. $BOOT_IMAGE (set by lkp-bootstrap from /proc/cmdline) or the
+		# job's $kernel gives the server path, e.g.
+		# /pkg/linux/<kconfig>/<compiler>/<sha>/vmlinuz-<ver>. The copy under
+		# $CACHE_DIR exists only when the previous job kexec'ed into this one;
+		# after a network boot the kernel was never cached, so download it.
+		local boot_image="${BOOT_IMAGE:-$kernel}"
+		if [[ -n "$boot_image" ]]; then
+			local kernel_file="${CACHE_DIR:-/tmp/cache}/${boot_image#/}"
+			if [[ ! -s "$kernel_file" ]]; then
+				. $LKP_SRC/lib/http.sh
+				http_get_newer "${boot_image#/}" "$kernel_file" || rm -f "$kernel_file"
+			fi
+			[[ -s "$kernel_file" ]] && export IMA_KEXEC_IMAGE="$kernel_file"
 		fi
 		;;
 	net_stress.appl-http)
