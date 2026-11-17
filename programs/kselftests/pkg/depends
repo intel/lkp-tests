@@ -102,5 +102,6 @@ tshark
 udev
 util-linux
 uuid-runtime
+xfsprogs
 xz-utils
 zlib1g-dev
