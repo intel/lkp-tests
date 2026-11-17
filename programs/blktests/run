@@ -64,6 +64,24 @@ setup_normal_user()
 	useradd -m "$user"
 }
 
+# The test partition keeps whatever earlier jobs left behind (result
+# directories, tmpdir.nvme.* scratch directories of interrupted tests), and
+# the upload loop below walks every directory under /mnt/$test, spawning
+# several processes and rsync connections for each, so a partition with many
+# leftovers turns the upload alone into a soft_timeout.  Start from an empty
+# output directory so only this run's results are uploaded.
+clean_stale_results()
+{
+	local dir="$1"
+	local stale=()
+
+	mapfile -t stale < <(find "$dir" -mindepth 1 -maxdepth 1 ! -name lost+found)
+	((${#stale[@]})) || return 0
+
+	log_echo "remove ${#stale[@]} stale entries under $dir"
+	rm -rf "${stale[@]}"
+}
+
 set_env()
 {
 	local partition
@@ -127,6 +145,7 @@ set_env()
 				log_cmd mkfs.ext4 -F $partition
 				log_cmd mount $partition /mnt/$test || die "mount $partition /mnt/$test failed"
 			}
+			clean_stale_results "/mnt/$test"
 		else
 			umount "${partition}"* 2>/dev/null || true
 		fi
