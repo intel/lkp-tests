@@ -318,9 +318,12 @@ fixup_test()
 		# LTP_IMA_LOAD_POLICY=1 loads the built-in example policy via securityfs.
 		export LTP_IMA_LOAD_POLICY=1
 
-		# ima_kexec needs IMA_KEXEC_IMAGE pointing to the vmlinuz of the running
-		# kernel. $BOOT_IMAGE (set by lkp-bootstrap from /proc/cmdline) or the
-		# job's $kernel gives the server path, e.g.
+		# ima_kexec needs the vmlinuz of the running kernel. kirk forwards only
+		# an allowlist of environment variables to a test, so IMA_KEXEC_IMAGE
+		# exported here never reaches it; ima_kexec.sh falls back to
+		# /boot/vmlinuz-$(uname -r), which a ramdisk rootfs does not have.
+		# $BOOT_IMAGE (set by lkp-bootstrap from /proc/cmdline) or the job's
+		# $kernel gives the server path, e.g.
 		# /pkg/linux/<kconfig>/<compiler>/<sha>/vmlinuz-<ver>. The copy under
 		# $CACHE_DIR exists only when the previous job kexec'ed into this one;
 		# after a network boot the kernel was never cached, so download it.
@@ -331,7 +334,10 @@ fixup_test()
 				. $LKP_SRC/lib/http.sh
 				http_get_newer "${boot_image#/}" "$kernel_file" || rm -f "$kernel_file"
 			fi
-			[[ -s "$kernel_file" ]] && export IMA_KEXEC_IMAGE="$kernel_file"
+			if [[ -s "$kernel_file" ]]; then
+				mkdir -p /boot
+				cp "$kernel_file" "/boot/vmlinuz-$(uname -r)"
+			fi
 		fi
 		;;
 	net_stress.appl-http)
