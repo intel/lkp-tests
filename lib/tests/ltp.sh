@@ -273,6 +273,13 @@ fixup_test()
 			build_module "testcases/kernel/syscalls/init_module"
 		}
 		;;
+	net.ipv6)
+		# dhcpd_tests/dnsmasq_tests start dhclient -6 right after creating a
+		# veth pair, so the link-local address is still tentative (DAD not
+		# finished) and dhclient fails with "Cannot assign requested address".
+		# Disable DAD for interfaces created from now on.
+		log_cmd sysctl -w net.ipv6.conf.default.accept_dad=0
+		;;
 	net.ipv6_lib)
 		iface=$(ifconfig -s | awk '{print $1}' | grep ^eth | head -1)
 		[ -n "$iface" ] && export LHOST_IFACES=$iface
