@@ -7,6 +7,7 @@
 #                 declare it on both names and keep both in need_kconfig, a
 #                 kernel then satisfies either name
 ACPI_NFIT: v4.8-rc1
+AF_UNIX_OOB: DEPRECATED
 AMT: v5.16-rc1
 ANDROID_BINDERFS: v5.0-rc1, DEPRECATED
 ANDROID_BINDER_IPC: DEPRECATED
