@@ -1,0 +1,2 @@
+# selftests: sgx: test_sgx
+ok 1 selftests: sgx: test_sgx # SKIP /dev/sgx_enclave is not available, SGX is not supported or not enabled on this host

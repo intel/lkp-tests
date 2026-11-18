@@ -733,6 +733,22 @@ fixup_x86()
 	return 0
 }
 
+fixup_sgx()
+{
+	# The test opens /dev/sgx_enclave in every case, which exists only on a
+	# host whose CPU has SGX and whose BIOS enables it; a client CPU such as
+	# Raptor Lake has none, so every case fails with "Unable to open
+	# /dev/sgx_enclave". Report the group as skipped instead.
+	[[ -e /dev/sgx_enclave ]] && return 0
+
+	cat <<-EOF
+		# selftests: sgx: test_sgx
+		ok 1 selftests: sgx: test_sgx # SKIP /dev/sgx_enclave is not available, SGX is not supported or not enabled on this host
+	EOF
+
+	return 3
+}
+
 fixup_ublk()
 {
 	# kublk opens its loop/stripe backing files with O_DIRECT, but the rootfs
@@ -1005,6 +1021,11 @@ run_tests()
 		fixup_test_group $group
 		local exit_status=$?
 		[[ $exit_status = 2 ]] && return $exit_status
+		# the group cannot run on this host and has reported itself skipped
+		[[ $exit_status = 3 ]] && {
+			clean_test_group $group
+			continue
+		}
 		[[ $exit_status = 0 ]] || die "fixup_$group failed as $exit_status"
 
 		# vmalloc performance and stress, can not use 'make run_tests' to run
