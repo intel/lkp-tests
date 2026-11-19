@@ -1,9 +1,9 @@
 #!/usr/bin/env ruby
 LKP_SRC = ENV['LKP_SRC'] || File.dirname(File.realpath($PROGRAM_NAME), 2)
 
-require 'time'
-require 'json'
 require 'fileutils'
+require 'json'
+require 'time'
 require "#{LKP_SRC}/lib/log"
 require "#{LKP_SRC}/lib/string"
 

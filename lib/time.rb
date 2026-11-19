@@ -3,8 +3,8 @@
 # activesupport-7.2 has two top-level requirements that fail on Ruby 3.3+:
 #   - time_with_zone.rb calls YAML.load_tags  (psych no longer auto-required)
 #   - conversions.rb does alias_method :rfc3339, :xmlschema  (xmlschema removed)
-require 'time'
 require 'psych'
+require 'time'
 require 'yaml'
 YAML = Psych unless defined?(YAML) # guard against partial yaml load leaving YAML undefined
 

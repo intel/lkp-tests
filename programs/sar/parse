@@ -1,8 +1,8 @@
 #!/usr/bin/env ruby
 LKP_SRC = ENV['LKP_SRC'] || File.dirname(File.realpath($PROGRAM_NAME), 3)
 
-require 'time'
 require 'json'
+require 'time'
 require "#{LKP_SRC}/lib/string"
 RESULT_ROOT = ENV.fetch('RESULT_ROOT', nil)
 
