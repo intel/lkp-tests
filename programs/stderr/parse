@@ -18,7 +18,7 @@ Dir["#{LKP_SRC_ETC}/ignore-stderr/*"].each do |f|
   end
 end
 
-def should_ignore_stderr(line)
+def ignore_stderr?(line)
   line = line.resolve_invalid_bytes
   @ignore_patterns.any? do |re|
     # ERR in `match': invalid byte sequence in US-ASCII (ArgumentError)
@@ -32,7 +32,7 @@ end
 
 while (line = gets)
   line.chomp!
-  next if should_ignore_stderr(line)
+  next if ignore_stderr?(line)
 
   # ERR: lib/dmesg.rb:151:in `gsub!': invalid byte sequence in US-ASCII (ArgumentError)
   line = line.resolve_invalid_bytes.strip_nonprintable_characters
