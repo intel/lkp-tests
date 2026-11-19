@@ -1,0 +1,6 @@
+modprobe: ERROR: could not insert 'find_bit_benchmark': Invalid argument
+modprobe: ERROR: could not insert 'test_ida': Invalid argument
+modprobe: ERROR: could not insert 'test_kstrtox': Invalid argument
+modprobe: ERROR: could not insert 'test_lockup': Resource temporarily unavailable
+modprobe: ERROR: could not insert 'test_rslib': Resource temporarily unavailable
+modprobe: ERROR: could not insert 'test_vmalloc': Resource temporarily unavailable
