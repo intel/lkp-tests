@@ -27,7 +27,13 @@ build_blktests()
 
 build_nvme_cli()
 {
-	pkgname="nvme-cli" meson_src_pkg --libdir=lib --sbindir=bin
+	# nvme-cli 3.2 loads each plugin (keys, resv, ...) as a module from a
+	# directory under the install prefix, which is baked into the binary.
+	# The package is staged in a pack directory and unpacked at
+	# /lkp/benchmarks/blktests, so that path does not exist on the testbox
+	# and "nvme keys ..." and "nvme resv ..." fail with "plugin not
+	# installed". Link the plugins into the nvme binary instead.
+	pkgname="nvme-cli" meson_src_pkg --libdir=lib --sbindir=bin -Dplugin-modules=disabled
 }
 
 build()
