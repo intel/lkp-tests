@@ -59,6 +59,10 @@ run_kunit_tests()
 		}
 
 		log_cmd modprobe -v $i
+
+		# self-test modules like test_rslib or test_lockup return an error from
+		# their init function on purpose so that they do not stay loaded
+		grep -q "^${i//-/_} " /proc/modules || continue
 		log_cmd rmmod $i
 	done
 }
