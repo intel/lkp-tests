@@ -28,6 +28,18 @@ setup_nvme_cli()
 
 	export PATH="$bindir:$PATH"
 	export LD_LIBRARY_PATH="$libdir:$LD_LIBRARY_PATH"
+
+	# nvme-cli 3.x loads its subcommand plugins (keys, id, ns, ...) as
+	# modules from a directory compiled in at build time. The package is
+	# built under a staging prefix and unpacked to $base_dir, so the
+	# compiled-in path does not exist and every plugin command fails with
+	# "plugin ... not installed: no module in ...". Point it at the
+	# unpacked modules; nvme-cli 2.x has none and ignores the variable.
+	local plugin_dir
+	for plugin_dir in "$libdir"/nvme-cli/*/plugins; do
+		[[ -d "$plugin_dir" ]] || continue
+		export NVME_PLUGIN_DIR="$plugin_dir"
+	done
 }
 
 enable_nvme_auth()
