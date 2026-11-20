@@ -6,6 +6,10 @@ need_memory: 300MB
 
 kmsg:
 
+# syscall fuzzing corrupts /proc/meminfo reads and fills the RAM rootfs, so the monitor
+# yields partial or noisy stats; the heartbeat still records free and cache
+disable_monitor: meminfo
+
 runtime: 600s
 
 trinity:
