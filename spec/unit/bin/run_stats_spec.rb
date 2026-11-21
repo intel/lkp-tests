@@ -25,7 +25,9 @@ describe 'bin/run-stats' do
   # returns [stdout, stderr, exit status]
   def run_stats(program, log: "line\n", log_file: program, env: {})
     File.write(File.join(@result_root, log_file), log) if log
-    out, err, status = Open3.capture3({ 'LKP_SRC' => @lkp_src, 'RESULT_ROOT' => @result_root, 'testbox' => 'real-box' }.merge(env),
+    # LKP_CORE_SRC too: the caller's value would load lib/log.rb a second time from outside the throwaway tree
+    out, err, status = Open3.capture3({ 'LKP_SRC' => @lkp_src, 'LKP_CORE_SRC' => @lkp_src, 'RESULT_ROOT' => @result_root,
+                                        'testbox' => 'real-box' }.merge(env),
                                       File.join(@lkp_src, 'bin/run-stats'), program, chdir: @tmp)
     [out, err, status.exitstatus]
   end
