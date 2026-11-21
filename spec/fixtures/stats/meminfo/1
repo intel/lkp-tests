@@ -9,6 +9,8 @@ UDPLITE: inuse 1
 RAW: inuse 9
 FRAG: inuse 0 memory 0
 Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT
+test_klp_meminfo_lp: this has been live patched
+test_klp_meminfo_lp2: this has been live patched
 time: 102
 MemTotal:       1000 kB
 MemFree:        700 kB
