@@ -578,6 +578,12 @@ run_fs_tests()
 	# with "Synchronization to device failed"), so it always [not run].
 	[[ "$fs" == "udf" ]] && echo "generic/781" >>tests/exclude/udf
 
+	# generic/781 formats the zloop device with the scratch MKFS_OPTIONS;
+	# mkfs.xfs rejects -mreflink=1 on a zoned device ("reflink not
+	# supported on realtime devices with zoned mode specified"), so it
+	# always [not run] when the batch sets reflink=1.
+	[[ "$fs" == "xfs" && "$MKFS_OPTIONS" == *reflink=1* ]] && echo "generic/781" >>tests/exclude/xfs
+
 	# xfs/022-025 call _require_tape, which needs a real (or SCSI-emulated)
 	# tape device; no LKP host has one, so these always [not run].
 	if [[ "$fs" == "xfs" ]]; then
