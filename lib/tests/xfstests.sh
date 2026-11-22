@@ -533,6 +533,8 @@ run_smbv2_tests()
 	echo "generic/311" >>tests/exclude/smbv2
 	# generic/484 also requires $SCRATCH_DEV to be a block device
 	echo "generic/484" >>tests/exclude/smbv2
+	# generic/067 also requires $SCRATCH_DEV to be a block device
+	echo "generic/067" >>tests/exclude/smbv2
 	log_cmd ./check -E tests/exclude/smbv2 $exclude_file $all_tests
 }
 
@@ -553,6 +555,8 @@ run_smbv3_tests()
 	echo "generic/311" >>tests/exclude/smbv3
 	# generic/484 also requires $SCRATCH_DEV to be a block device
 	echo "generic/484" >>tests/exclude/smbv3
+	# generic/067 also requires $SCRATCH_DEV to be a block device
+	echo "generic/067" >>tests/exclude/smbv3
 	# generic/013 caused last_state: OOM
 	echo "generic/013" >>tests/exclude/smbv3
 	log_cmd ./check -E tests/exclude/smbv3 $exclude_file $all_tests
