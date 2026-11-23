@@ -185,14 +185,16 @@ class ResultCompare
         value.each_value do |v|
           case v
           when Array
-            is_float = v.any? { |vv| is_float = true if vv.abs < 100 && vv != 0 && vv.is_a?(Float) }
-            is_exp = v.any? { |vv| vv.abs >= 100_000_000 }
+            is_float ||= v.any? { |vv| vv.abs < 100 && vv != 0 && vv.is_a?(Float) }
+            is_exp ||= v.any? { |vv| vv.abs >= 100_000_000 }
           else
             is_float = true if v.abs < 100 && v != 0 && v.is_a?(Float)
             is_exp = true if v.abs >= 100_000_000
           end
         end
       end
+
+      [is_float, is_exp]
     end
 
     def show_delta_rows(key_g, stat, is_fail, is_float, is_exp)
