@@ -378,6 +378,7 @@ rusers:
 rusersd:
 samba-dev: samba-devel
 sendip:
+shellcheck: ShellCheck
 snmp: net-snmp
 squashfs-tools: squashfs
 stress: stress-ng
