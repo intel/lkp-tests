@@ -42,6 +42,8 @@ describe 'package adaptation for the RPM distributions of the packages workflow'
     %w[opensuse 15.6] => %w[auditd libinih-dev libinih1 libpython2_7-1_0 rustc util-linux-extra],
     %w[opensuse 16.1] => opensuse_leap_latest,
     %w[oracle 9] => debian_only + %w[xxd],
+    # Ubuntu 24.04 has libpython3.12 only
+    %w[ubuntu 24.04] => %w[libpython3.10],
     %w[rocky 9] => debian_only + %w[xxd]
   }.each do |(distro, version), unavailable|
     it "installs none of the unavailable names on #{distro} #{version}" do

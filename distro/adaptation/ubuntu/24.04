@@ -27,7 +27,7 @@ libpolly-dev: libpolly-18-dev
 libprocps-dev:
 libprocps:
 libpython2:
-libpython3: libpython3.10
+libpython3: libpython3.12
 libreadline5: readline-common
 libssl: libssl3
 libtirpc: libtirpc-common
