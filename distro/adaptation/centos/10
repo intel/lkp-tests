@@ -19,12 +19,13 @@ libgles2-mesa-dev: libglvnd-devel
 libgles2: libglvnd-gles
 libinih-dev: inih-devel
 libinih1: inih
-libiscsi-devel:
+libiscsi-dev:
 libiscsi:
 libjson-c5: json-c
 libmariadb-dev: mariadb-connector-c-devel
 libpcre3-dev:
 libsystemd0: systemd-libs
+libteam-utils:
 libusb-1.0-0-dev: libusb1-devel
 libusb-1.0-0: libusb1
 mysql-devel: mariadb-connector-c-devel
@@ -35,7 +36,6 @@ python3-drgn: drgn
 python3-pypillowfight:
 python3-venv:
 rusers-server:
-teamd:
 tofrodos:
 udftools:
 util-linux-extra: util-linux
