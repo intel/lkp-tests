@@ -40,14 +40,11 @@ printf "mean: %d\n", mean
 
 perf_levels = [1, 25, 50, 75, 95, 98]
 
-start = 0
-
-perf_num_levels = perf_levels.map.with_index do |level, _i|
+perf_num_levels = perf_levels.map do |level|
   lc = mean * level / 100
   nstart = data.bsearch_index { |n| n >= lc }
   nstart ||= samples
   num = nstart * 1_000_000.0 / samples
-  start = nstart
   [level, num]
 end
 
