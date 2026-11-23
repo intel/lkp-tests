@@ -419,6 +419,8 @@ rusers:
 samba-dev: samba-devel
 scons:
 sendip:
+shellcheck:
+shfmt:
 siege:
 snmp: net-snmp
 systemtap-sdt-dev: systemtap-sdt-devel
