@@ -1,0 +1,64 @@
+#!/bin/bash
+
+# changed-packages -- does a change need the package tests?
+#
+# Usage: changed-packages BASE [HEAD]
+#
+# The package tests build a distro image (docker/*, then `lkp install` from lkp-exec/install) and run tools/test-packages in
+# it, which maps every depends file to distro package names (lib/install.sh, distro/adaptation) and installs them
+# (distro/installer). Prints "packages=true|false", ready to be appended to $GITHUB_OUTPUT.
+#
+# Compares the trees of BASE and HEAD (default HEAD), so a pull request counts the files of every commit of its series.
+# An empty BASE, or a BASE git cannot diff against, answers true: an unknown change is a full check, never a skipped one.
+# Run it from inside the repo.
+
+[[ -n "$LKP_SRC" ]] || LKP_SRC="$(dirname "$(dirname "$(dirname "$(readlink -e -v "$0")")")")"
+
+# Is $1 a file whose content changes the mapping, the installation or the image the package tests run in?
+affects_packages()
+{
+	local file=$1
+	local name=${file##*/}
+
+	case "$file" in
+	*.md) return 1 ;;
+	esac
+
+	# tools/test-packages collects every file named depends*, whatever its directory
+	[[ "$name" == depends* ]] && return 0
+
+	case "$file" in
+	.github/workflows/code.yml | tools/verify/changed-packages | tools/test-packages)
+		return 0
+		;;
+	# the name mapping and the installer of each distro, and what picks them
+	distro/* | docker/* | .dockerignore | Makefile | Gemfile | Gemfile.lock | requirements.txt)
+		return 0
+		;;
+	# the shell libraries install.sh and detect-system.sh source, and `lkp install` itself
+	lib/*.sh | bin/lkp | lkp-exec/install | sbin/makepkg | sbin/pacman-LKP | etc/makepkg.conf)
+		return 0
+		;;
+	esac
+
+	return 1
+}
+
+base=$1
+head=${2:-HEAD}
+
+changed=true
+if [[ -n "$base" ]] && git cat-file -e "$base^{commit}" 2>/dev/null; then
+	changed=false
+	while read -r -d '' file; do
+		if affects_packages "$file"; then
+			echo "changed-packages: $file affects the packages" >&2
+			changed=true
+			break
+		fi
+	done < <(git diff --name-only -z "$base" "$head")
+else
+	echo "changed-packages: no usable base to compare with, testing the packages" >&2
+fi
+
+echo "packages=$changed"

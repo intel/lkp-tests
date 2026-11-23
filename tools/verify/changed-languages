@@ -1,0 +1,109 @@
+#!/usr/bin/env ruby
+
+# changed-languages -- which linters does a change need?
+#
+# Usage: changed-languages BASE [HEAD]
+#
+# Compares the trees of BASE and HEAD (default HEAD), not the last commit, so a pull request counts the files of every
+# commit of its series. Prints one "<language>=true|false" line per language, ready to be appended to $GITHUB_OUTPUT.
+# Run it from inside the repo.
+#
+# A language is true when a changed file is one of its files (tools/verify/lint-files decides that for ruby, python and
+# shell), one of its config files, or when the change touches what every linter reads (the workflow, the Rakefile, the
+# lint exclusions, lint-files itself). Two more answers are not languages: `repo` is true when a file under repo/ changed
+# (the workflow parses it), and `code` is true when a changed file is anything else, so a change of repo/ files alone
+# skips the full spec run. An empty BASE, or a BASE git cannot diff against, answers true for all: an
+# unknown change is a full check, never a skipped one.
+#
+# Two more lines are not languages either. `sort` is true when a changed file is one tools/sort-files sorts (or the change
+# touches what every linter reads), so a change of documents or Python files alone skips the sort check. `full` is true
+# when the change is to the lint logic itself (what every linter reads, a config file of the ruby, python or shell linter,
+# or no usable base):
+# the linters then check every file, otherwise a caller may limit them to the changed files.
+
+require 'open3'
+
+LANGUAGES = %w[ruby python shell yaml groovy ansible frontend].freeze
+LINT_FILES_LANGUAGES = %w[ruby python shell].freeze
+LINT_FILES = File.join(__dir__, 'lint-files')
+SORT_FILES = File.join(__dir__, '..', 'sort-files')
+BATCH = 500
+REPO_DIR = 'repo/'.freeze
+
+EVERYTHING = %r{\A(?:\.github/workflows/|Rakefile\z|etc/lint-exclude\.yml\z|tools/verify/(?:lint-files|changed-languages)\z)}
+CONFIG = {
+  'ruby' => %r{(?:\A|/)(?:\.rubocop[\w.-]*\.yml|Gemfile(?:\.lock)?)\z},
+  'python' => %r{(?:\A|/)(?:\.pylintrc|pyproject\.toml|\.?ruff\.toml|setup\.cfg|requirements[\w.-]*\.txt)\z},
+  'shell' => %r{(?:\A|/)\.shellcheckrc\z},
+  'yaml' => %r{(?:\.ya?ml\z|(?:\A|/)\.yamllint)},
+  'groovy' => %r{(?:\.groovy\z|(?:\A|/)Jenkinsfile[\w.-]*\z|(?:\A|/)\.groovylintrc)},
+  'ansible' => %r{\Adevops/ansible/},
+  'frontend' => %r{\Aweb/frontend/}
+}.freeze
+# An extension-less file bigger than this is a binary, not a script (lint-files uses the same limit).
+MAX_SCRIPT_BYTES = 100 * 1024
+
+def changed_files(base, head)
+  out, status = Open3.capture2('git', 'diff', '--name-only', '-z', base, head, err: File::NULL)
+  status.success? ? out.split("\0") : nil
+end
+
+def listed_by_lint_files(language, files)
+  files.each_slice(BATCH).any? do |slice|
+    out, status = Open3.capture2('ruby', LINT_FILES, '-0', language, *slice)
+    abort "lint-files #{language} failed (exit #{status.exitstatus})" unless status.success?
+
+    !out.empty?
+  end
+end
+
+# Whether one of the files is one tools/sort-files may sort (its `--candidates` answers from the names alone).
+def sortable?(files)
+  files.each_slice(BATCH).any? do |slice|
+    out, status = Open3.capture2('ruby', SORT_FILES, '--candidates', *slice)
+    abort "sort-files --candidates failed (exit #{status.exitstatus})" unless status.success?
+
+    !out.empty?
+  end
+end
+
+# The Rakefile's groovylint also lints extension-less files with a groovy shebang.
+def groovy_script?(path)
+  return false if File.basename(path).include?('.') || !File.file?(path) || File.size(path) > MAX_SCRIPT_BYTES
+
+  File.open(path, 'rb') { |f| f.gets("\n", 256) }.to_s.match?(/\A#!.*\bgroovy\b/)
+end
+
+def classify(files)
+  existing = files.select { |file| File.file?(file) }
+  everything = files.any? { |file| file.match?(EVERYTHING) }
+
+  config = files.any? { |file| LINT_FILES_LANGUAGES.any? { |language| file.match?(CONFIG.fetch(language)) } }
+  LANGUAGES.to_h do |language|
+    hit = everything ||
+          files.any? { |file| file.match?(CONFIG.fetch(language)) } ||
+          (LINT_FILES_LANGUAGES.include?(language) && !existing.empty? && listed_by_lint_files(language, existing)) ||
+          (language == 'groovy' && existing.any? { |file| groovy_script?(file) })
+    [language, hit]
+  end.merge(
+    'sort' => everything || sortable?(files),
+    'full' => everything || config,
+    'repo' => files.any? { |file| file.start_with?(REPO_DIR) },
+    'code' => files.any? { |file| !file.start_with?(REPO_DIR) }
+  )
+end
+
+base, head = ARGV
+top = IO.popen(%w[git rev-parse --show-toplevel], err: File::NULL, &:read).strip
+Dir.chdir(top) unless top.empty?
+
+files = base.to_s.empty? ? nil : changed_files(base, head || 'HEAD')
+if files.nil?
+  warn 'changed-languages: no usable base to compare with, checking every language'
+  result = (LANGUAGES + %w[sort full repo code]).to_h { |language| [language, true] }
+else
+  warn "changed-languages: #{files.size} changed file(s)"
+  result = classify(files)
+end
+
+result.each { |language, hit| puts "#{language}=#{hit}" }

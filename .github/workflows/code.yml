@@ -18,28 +18,138 @@ permissions:
 
 jobs:
   test-code:
-    runs-on: ubuntu-latest
+    # RUNNER_LABEL, a repository variable, selects a self-hosted runner; unset means GitHub-hosted
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    env:
+      # A runner may have no locale, so Ruby reads child output as US-ASCII and JSON.parse of `shfmt --to-json` dies
+      # with Encoding::InvalidByteSequenceError on the first non-ASCII character in a script.
+      LANG: C.UTF-8
     strategy:
       matrix:
         ruby-version: ['3.1', '3.2']
 
     steps:
       - uses: actions/checkout@v4
+      # setup-ruby installs Ruby under /opt/hostedtoolcache. A GitHub-hosted runner already has it writable and needs
+      # nothing; on a self-hosted runner the user may not be allowed to create it.
+      - name: Create tool cache directory
+        run: |
+          dir=/opt/hostedtoolcache
+          if [ -d "$dir" ] && [ -w "$dir" ]; then
+            exit 0
+          fi
+          sudo mkdir -p "$dir"
+          sudo chown -R "$(id -u):$(id -g)" "$dir"
+          sudo chmod -R u+rwX "$dir"
+      # bigdecimal, psych and the other native gems are compiled by bundler, which needs a C toolchain and the libyaml
+      # headers; the specs that pack and unpack initrds shell out to cpio, the kbuild helpers and specs call bc and
+      # file(1) and tree, and `rake code` runs shellcheck; a minimal self-hosted runner image may have none of them.
+      # The apt lock timeout lets matrix jobs sharing one runner machine take turns instead of failing.
+      - name: Install build tools
+        run: |
+          missing=()
+          if ! command -v gcc >/dev/null || ! command -v make >/dev/null; then missing+=(build-essential); fi
+          [[ -e /usr/include/yaml.h ]] || missing+=(libyaml-dev)
+          for tool in bc cpio file rsync shellcheck tree; do
+            command -v "$tool" >/dev/null || missing+=("$tool")
+          done
+          if [ "${#missing[@]}" -gt 0 ]; then
+            sudo apt-get -o DPkg::Lock::Timeout=300 update
+            sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends "${missing[@]}"
+          fi
+      # The apt shfmt (3.8.0 on Ubuntu 24.04) rejects `("$dir"/[0-9]/)` as a "[x]" subscript, so pin a release binary;
+      # rake shfmt and option_list_quoting_spec (shfmt --to-json) both use it
+      - name: Install shfmt
+        env:
+          SHFMT_VERSION: v3.14.0
+          SHFMT_SHA256: fe42021c7272ef2d67ea36cbc3031683c625d0badec733ef3a57b567246a0b66
+        run: |
+          curl -fsSL -o shfmt "https://github.com/mvdan/sh/releases/download/${SHFMT_VERSION}/shfmt_${SHFMT_VERSION}_linux_amd64"
+          echo "${SHFMT_SHA256}  shfmt" | sha256sum -c -
+          sudo install -m 0755 shfmt /usr/local/bin/shfmt
+          rm shfmt
+          shfmt --version
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby-version }}
           bundler-cache: true
-      - name: Install lint tools
+      # setup-python brings its own python and pip, which a minimal runner image lacks and Ubuntu 24.04's python
+      # refuses to install into (PEP 668)
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: Install Python dependencies
         run: |
-          sudo apt-get install -y shfmt
+          python -m pip install --upgrade pip
           pip install -r requirements.txt
+      # The specs commit in throwaway repositories, which git refuses without an identity
+      - name: Configure git identity
+        run: |
+          git config --global user.name "lkp ci"
+          git config --global user.email "lkp-ci@users.noreply.github.com"
       - run: bundle exec rubocop -v
-      - run: bundle exec rake code
-      - run: bundle exec rake spec
+      # The trees of the base and the merge result, so a pull request counts the files of every commit of its series.
+      # No base (new branch, forced push) makes the script answer true for every language.
+      - name: Detect changed languages
+        id: changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE" 2>/dev/null || BASE=
+          bundle exec ruby tools/verify/changed-languages "$BASE" >> "$GITHUB_OUTPUT"
+      # What `rake code` runs, one step per language; a task added to `rake code` needs a step here
+      # (spec/unit/code_workflow_spec.rb)
+      - name: Check syntax
+        if: steps.changes.outputs.ruby == 'true' || steps.changes.outputs.shell == 'true'
+        run: bundle exec rake syntax
+      - name: Lint YAML
+        if: steps.changes.outputs.yaml == 'true'
+        run: bundle exec rake yamllint
+      - name: Lint shell
+        if: steps.changes.outputs.shell == 'true'
+        run: bundle exec rake shellcode quoting
+      - name: Lint Ruby
+        if: steps.changes.outputs.ruby == 'true'
+        run: bundle exec rake rubocop
+      - name: Lint Python
+        if: steps.changes.outputs.python == 'true'
+        run: bundle exec rake ruff pylint
+      # The files of repo/ are YAML without an extension, so no linter reads them; parse the changed ones
+      - name: Check repo files
+        if: steps.changes.outputs.repo == 'true'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          git diff --name-only --diff-filter=d -z "${BASE:-HEAD^}" HEAD -- repo/ |
+            xargs -0 -r ruby -ryaml -e 'ARGV.each { |f| YAML.safe_load_file(f, aliases: true); puts "#{f} OK" }'
+      # A change of repo/ files alone has nothing for the specs to check
+      - name: Run specs
+        if: steps.changes.outputs.code == 'true'
+        run: bundle exec rake spec
+
+  changes:
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    outputs:
+      packages: ${{ steps.filter.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Plain git instead of a third-party paths filter action, which restricted organizations may not allow.
+      # tools/verify/changed-packages names the files that reach the mapping, the installers or the image.
+      - name: Detect package-related changes
+        id: filter
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: tools/verify/changed-packages "$BASE" "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
 
   test-packages-debian:
-    runs-on: ubuntu-latest
+    needs: changes
+    if: needs.changes.outputs.packages == 'true'
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     strategy:
       matrix:
         image: ['debian/bookworm', 'debian/trixie', 'debian/trixie-slim']
@@ -52,7 +162,9 @@ jobs:
         run: docker run -e DEBIAN_FRONTEND=noninteractive --rm --entrypoint '' lkp-tests/${{ matrix.image }} tools/test-packages
 
   test-packages-other:
-    runs-on: ubuntu-latest
+    needs: changes
+    if: needs.changes.outputs.packages == 'true'
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     strategy:
       matrix:
         image: ['amazonlinux/2023', 'centos/stream10', 'fedora/41', 'opensuse/leap', 'oraclelinux/9', 'rockylinux/9', 'ubuntu/noble']
@@ -63,3 +175,16 @@ jobs:
         run: bin/lkp docker build --image ${{ matrix.image }}
       - name: Test packages on ${{ matrix.image }}
         run: docker run -e DEBIAN_FRONTEND=noninteractive --rm --entrypoint '' lkp-tests/${{ matrix.image }} tools/test-packages
+
+  # Require this job, not the matrix checks, which are not reported when the package jobs are skipped
+  packages-gate:
+    needs: [changes, test-packages-debian, test-packages-other]
+    if: always()
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    steps:
+      - name: Fail if any package job failed or was cancelled
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          [[ "$RESULTS" != *failure* && "$RESULTS" != *cancelled* ]]
