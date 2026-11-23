@@ -27,6 +27,6 @@ describe 'lib/tests/xfstests.sh setup_zoned_nullb' do
   # "Resetting zones... FAILED (-25)" and no test runs.
   it 'does not put the zoned device in front of an external realtime device' do
     guard = File.readlines("#{LKP_SRC}/lib/tests/xfstests.sh").grep(/test_needs_zoned_nullb "\$test"/).first
-    expect(guard).to match(/SCRATCH_RTDEV/)
+    expect(guard).to include('SCRATCH_RTDEV')
   end
 end

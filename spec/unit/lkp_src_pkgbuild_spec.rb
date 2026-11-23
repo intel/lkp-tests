@@ -10,7 +10,7 @@ describe 'programs/lkp-src/pkg/PKGBUILD' do
   end
 
   it 'creates a unique work directory and removes it afterwards' do
-    expect(pkgbuild).to match(/tmp_dir=\$\(mktemp -d /)
+    expect(pkgbuild).to include('tmp_dir=$(mktemp -d ')
     expect(pkgbuild).to include(%(rm -rf "$tmp_dir"))
   end
 end
