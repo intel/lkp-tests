@@ -158,11 +158,9 @@ module DirObject
   end
 
   # Spelled out because the block form is what Style/FileOpen accepts.
-  # rubocop:disable Style/ArgumentsForwarding
-  def open(sub, mode = 'r', perm = nil, **opts, &)
-    File.open(path(*ensure_array(sub)), mode, perm, **opts, &)
+  def open(sub, mode = 'r', perm = nil, **opts, &) # rubocop:disable Style/ArgumentsForwarding
+    File.open(path(*ensure_array(sub)), mode, perm, **opts, &) # rubocop:disable Style/ArgumentsForwarding
   end
-  # rubocop:enable Style/ArgumentsForwarding
 
   def glob(pattern, flags = nil, &)
     fpattern = path pattern
