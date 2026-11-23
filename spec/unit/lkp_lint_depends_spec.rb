@@ -18,7 +18,8 @@ describe 'lkp-lint depends adapted per distribution' do
     %w[amazon_linux 2023] => ['make'],
     # openSUSE names it ShellCheck and has shfmt on both releases
     %w[opensuse 15.6] => %w[ShellCheck shfmt make],
-    %w[opensuse 16.0] => %w[ShellCheck shfmt make]
+    %w[opensuse 16.0] => %w[ShellCheck shfmt make],
+    %w[opensuse 16.1] => %w[ShellCheck shfmt make]
   }.each do |(distro, version), expected|
     it "installs #{expected.join(' ')} on #{distro} #{version}" do
       expect(adapted(distro, version)).to eq(expected)

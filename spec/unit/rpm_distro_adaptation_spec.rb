@@ -25,11 +25,22 @@ describe 'package adaptation for the RPM distributions of the packages workflow'
 
   debian_only = %w[apache2-utils auditd libinih-dev libinih1 libjson-c5 libsystemd0 util-linux-extra]
 
+  # Leap 16.1 is opensuse/leap:latest; these are Leap 15 names or sonames its repositories no longer have
+  # (zlib-devel conflicts with the zlib-ng-compat-devel the image has installed)
+  opensuse_leap_latest = %w[crda ipv6toolkit java-1_8_0-openjdk-devel libasan5-32bit libevent-2_1-8 libicu60_2 libinih-dev libinih1
+                            liboop-devel liboop4 libopenssl10 libpython2_7-1_0 libpython3_12-1_0 libreadline5 libsodium23 liburcu6
+                            liburing1 msr-tools netsniff-ng ocfs2-tools openmpi2 openmpi2-devel pixz python3-csvkit python3-pyrad
+                            ruby2.5-rubygem-asciidoctor rustc xen-devel zlib-devel]
+  # openmpi5 needs an openssh the Leap 16.1 image cannot install next to its crypto-policies
+  opensuse_leap_latest += %w[openmpi openmpi-devel]
+
   {
     %w[amazon_linux 2023] => debian_only,
     %w[centos 9] => debian_only + %w[xxd],
     %w[centos 10] => debian_only + %w[libiscsi-devel teamd],
     %w[fedora 41] => debian_only,
+    %w[opensuse 15.6] => %w[auditd libinih-dev libinih1 libpython2_7-1_0 rustc util-linux-extra],
+    %w[opensuse 16.1] => opensuse_leap_latest,
     %w[oracle 9] => debian_only + %w[xxd],
     %w[rocky 9] => debian_only + %w[xxd]
   }.each do |(distro, version), unavailable|
