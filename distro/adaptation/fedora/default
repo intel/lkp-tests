@@ -1,8 +1,10 @@
 acct:
 acl-dev: libacl-devel
+apache2-utils: httpd-tools
 apache2: httpd
 apt-file:
 arping: iputils
+auditd: audit
 autopoint: gettext
 autotools-dev: autoconf
 binutils-dev: binutils-devel
@@ -184,6 +186,8 @@ libibverbs-dev: libibverbs-devel
 libibverbs1: libibverbs
 libicu-dev: libicu-devel
 libidn2-0: libidn2
+libinih-dev: inih-devel
+libinih1: inih
 libiniparser-dev:
 libiniparser: iniparser-devel
 libipc-run-perl: perl-IPC-Run
@@ -193,6 +197,7 @@ libiscsi-dev: libiscsi-devel
 libjpeg-dev: libjpeg-turbo-devel
 libjpeg62-turbo: libjpeg-turbo
 libjson-c-dev: json-c-devel
+libjson-c5: json-c
 libjson:
 libjudy-dev:
 libjudydebian1:
@@ -315,6 +320,7 @@ libssh-dev: libssh-devel
 libssl-dev: openssl-devel
 libssl: openssl-devel
 libsystemd-dev: systemd-devel
+libsystemd0: systemd-libs
 libtasn1-6:
 libteam-utils: teamd
 libtimedate-perl: perl-TimeDate
@@ -448,6 +454,7 @@ tpm-udev: tpm2-tools
 tshark: wireshark
 uidmap: shadow-utils
 update-inetd:
+util-linux-extra: util-linux
 uuid-dev: libuuid-devel
 uuid-runtime: util-linux
 wireguard: wireguard-tools

@@ -1,7 +1,9 @@
 acct:
+apache2-utils: httpd-tools
 apache2: httpd
 apt-file:
 arping: iputils
+auditd: audit
 autotools-dev: autoconf
 binutils-dev: binutils-devel
 bridge-utils:
@@ -175,6 +177,8 @@ libibverbs-dev:
 libibverbs1: libibverbs
 libicu-dev: libicu-devel
 libidn2-0: libidn2
+libinih-dev: inih-devel
+libinih1: inih
 libiniparser-dev:
 libipc-run-perl: perl-IPC-Run
 libipsec-mb-dev:
@@ -183,6 +187,7 @@ libiscsi-dev: libiscsi-devel
 libjpeg-dev: libjpeg-turbo-devel
 libjpeg62-turbo: libjpeg-turbo
 libjson-c-dev: json-c-devel
+libjson-c5: json-c
 libjson: json-glib
 libjudy-dev: Judy-devel
 libjudydebian1: Judy
@@ -297,6 +302,7 @@ libssh-4: libssh
 libssh-dev: libssh-devel
 libssl-dev: openssl-devel
 libssl: openssl-devel
+libsystemd0: systemd-libs
 libtasn1-6: libtasn1
 libteam-utils:
 libtimedate-perl: perl-TimeDate
@@ -431,6 +437,7 @@ tpm-udev: tpm2-tools
 trinity:
 udftools:
 usbutils:
+util-linux-extra: util-linux
 uuid-dev: libuuid-devel
 uuid-runtime: util-linux
 winpdb:

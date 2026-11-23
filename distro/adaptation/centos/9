@@ -31,3 +31,4 @@ python3-six:
 python3-venv: python3-virtualenv
 python: python3
 xutils-dev:
+xxd: vim-common
