@@ -204,7 +204,7 @@ describe ResultPath do
     end
 
     # commit 64291f7db5bd8150a74ad2036f1037e6a0428df2 is tagged v4.2
-    it 'substitutes the commit segment with its Linus release tag when found' do
+    it 'substitutes the commit segment with its Linus release tag when found', :needs_kernel_repo do
       result_root = '/result/testcase/tbox/rootfs/kconfig/compiler/64291f7db5bd8150a74ad2036f1037e6a0428df2/0'
       expect(described_class.with_release_tag(result_root))
         .to eq '/result/testcase/tbox/rootfs/kconfig/compiler/v4.2/0'

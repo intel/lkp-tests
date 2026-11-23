@@ -1,6 +1,7 @@
 LKP_SRC ||= ENV['LKP_SRC'] || File.expand_path('..', __dir__)
 
 require 'rspec'
+require "#{LKP_SRC}/lib/constant"
 require "#{LKP_SRC}/lib/lkp_tmpdir"
 require "#{LKP_SRC}/lib/log"
 
@@ -21,3 +22,9 @@ if ENV['GENERATE_COVERAGE'] == 'true'
 end
 
 Dir[File.join(LKP_SRC, 'spec', 'support', '**', '*.rb')].each { |f| require f }
+
+# An example tagged needs_kernel_repo reads the full history of the Linux clone that a test host has at
+# GIT_ROOT_DIR/linux. A runner that has no such clone (a GitHub Actions job) skips it, a test host runs it.
+RSpec.configure do |config|
+  config.filter_run_excluding needs_kernel_repo: true unless File.directory?(File.join(GIT_ROOT_DIR, 'linux'))
+end
