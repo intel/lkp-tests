@@ -12,6 +12,7 @@ need_kconfig:
 % if ___.group == "cgroup"
 - CGROUPS: y
 - CGROUP_CPUACCT: y
+- CGROUP_DMEM: y
 - CGROUP_FREEZER: y
 - CGROUP_SCHED: y
 - MEMCG: y
