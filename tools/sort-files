@@ -374,6 +374,13 @@ if ARGV[0]
     exit 0
   end
 
+  # A file outside LKP_SRC is judged by another tree's rules (or none), so
+  # a silent exit 0 would be a false OK: fail loudly instead.
+  unless target.start_with?("#{File.realpath(LKP_SRC)}/")
+    warn "sort-files: #{target} is outside LKP_SRC (#{LKP_SRC}); unset LKP_SRC or point it at the tree holding the file"
+    exit 2
+  end
+
   exit 0 unless target_files.include?(target)
 
   exit(sort_file(target, check: check) ? 0 : 1)
