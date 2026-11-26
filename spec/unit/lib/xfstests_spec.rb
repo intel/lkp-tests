@@ -66,6 +66,33 @@ EOF
     end
   end
 
+  %w[smbv2 smbv3].each do |ver|
+    describe "run_#{ver}_tests fcntl advisory lock exclusions" do
+      def excluded_tests(ver)
+        Bash.run(<<EOF).split
+          source #{LKP_SRC}/lib/tests/xfstests.sh
+
+          exclude_file=""
+          all_tests=""
+          test=generic-group-13
+
+          check() { :; }
+          log_cmd() { "$@"; }
+
+          cd #{Dir.mktmpdir}
+          mkdir -p tests/exclude
+          run_#{ver}_tests >/dev/null
+
+          cat tests/exclude/#{ver}
+EOF
+      end
+
+      it 'excludes the tests that always [not run] without unix extensions' do
+        expect(excluded_tests(ver)).to include('generic/131', 'generic/571')
+      end
+    end
+  end
+
   describe 'run_smbv2_tests' do
     def excludes_751?(test)
       out = Bash.run <<EOF

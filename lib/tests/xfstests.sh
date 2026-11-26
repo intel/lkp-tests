@@ -535,6 +535,12 @@ run_smbv2_tests()
 	echo "generic/484" >>tests/exclude/smbv2
 	# generic/067 also requires $SCRATCH_DEV to be a block device
 	echo "generic/067" >>tests/exclude/smbv2
+	# generic/131 and generic/571 call _require_test_fcntl_advisory_locks,
+	# which [not run]s on a cifs mount that has "nounix" in /proc/mounts
+	# and no "nobrl". SMB 2.0+ has no unix extensions, so they can never
+	# run here.
+	echo "generic/131" >>tests/exclude/smbv2
+	echo "generic/571" >>tests/exclude/smbv2
 	log_cmd ./check -E tests/exclude/smbv2 $exclude_file $all_tests
 }
 
@@ -557,6 +563,12 @@ run_smbv3_tests()
 	echo "generic/484" >>tests/exclude/smbv3
 	# generic/067 also requires $SCRATCH_DEV to be a block device
 	echo "generic/067" >>tests/exclude/smbv3
+	# generic/131 and generic/571 call _require_test_fcntl_advisory_locks,
+	# which [not run]s on a cifs mount that has "nounix" in /proc/mounts
+	# and no "nobrl". SMB 2.0+ has no unix extensions, so they can never
+	# run here.
+	echo "generic/131" >>tests/exclude/smbv3
+	echo "generic/571" >>tests/exclude/smbv3
 	# generic/013 caused last_state: OOM
 	echo "generic/013" >>tests/exclude/smbv3
 	log_cmd ./check -E tests/exclude/smbv3 $exclude_file $all_tests
