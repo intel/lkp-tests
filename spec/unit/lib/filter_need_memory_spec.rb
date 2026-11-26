@@ -4,7 +4,11 @@ require 'tmpdir'
 require "#{LKP_SRC}/lib/bash"
 require "#{LKP_SRC}/lib/job"
 
-system_free_mem_gb = Integer(Bash.run("free -g | sed -n '2, 1p' | awk '{print $7}'"))
+# The filter reads the available memory of the host with `free`, so the examples use sizes that are far below and far
+# above any host instead of deriving them from the host's free memory.
+SMALL_NEED_MEMORY = '1M'.freeze
+HUGE_NEED_MEMORY = '1000000000G'.freeze
+HUGE_NR_CPU = 1_000_000_000
 
 describe 'filters/need_memory' do
   before(:all) do
@@ -31,14 +35,23 @@ describe 'filters/need_memory' do
 
   context 'when need_memory smaller than available_memory' do
     it 'does not filter the job' do
-      job = generate_job('testcase' => 'testcase', 'need_memory' => "#{system_free_mem_gb - 1}G")
+      skip 'free is not installed' unless system('command -v free > /dev/null')
+
+      job = generate_job('testcase' => 'testcase', 'need_memory' => SMALL_NEED_MEMORY)
       expect { job.expand_params }.not_to raise_error
+    end
+  end
+
+  context 'when need_memory in GB is larger than available_memory' do
+    it 'filter the job' do
+      job = generate_job('testcase' => 'testcase', 'need_memory' => HUGE_NEED_MEMORY)
+      expect { redirect_to_string { job.expand_params } }.to raise_error Job::ParamError
     end
   end
 
   context 'when need_memory larger than available_memory' do
     it 'filter the job' do
-      job = generate_job('testcase' => 'testcase', 'need_memory' => '100%', 'nr_cpu' => system_free_mem_gb + 2)
+      job = generate_job('testcase' => 'testcase', 'need_memory' => '100%', 'nr_cpu' => HUGE_NR_CPU)
       expect { redirect_to_string { job.expand_params } }.to raise_error Job::ParamError
     end
   end
