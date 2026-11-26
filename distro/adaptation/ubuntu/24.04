@@ -37,6 +37,7 @@ liburing: liburing2
 libx32gcc-dev: libx32gcc-12-dev
 libx32gcc1: libx32gcc-s1
 mariadb-server:mariadb-server-10.6
+mysql-server: mariadb-server
 netpipe-lam:
 netpipe-mpich2:
 netpipe-openmpi:
