@@ -274,8 +274,8 @@ libtool-bin: libtool
 libtraceevent-dev: libtraceevent-devel
 libtracefs-dev: libtracefs-devel
 libudev-dev:
-libunwind: libunwind8
 libunwind-dev: libunwind-devel
+libunwind: libunwind8
 liburcu-dev: liburcu-devel
 liburcu: liburcu6
 liburing-dev: liburing-devel
@@ -353,7 +353,6 @@ php-cli:
 php-xml: php7
 po-debconf: gettext-runtime
 postmark:
-python: python3
 python3-crypto: python3-pycrypto
 python3-dbus: python3-dbus-python
 python3-dev: python3-devel
@@ -368,6 +367,7 @@ python3-pkg-resources: python3-setuptools
 python3-pypillowfight: python3-Pillow
 python3-scapy:
 python3-venv: python3-virtualenv
+python: python3
 qemu-system: qemu
 qemu-utils: qemu-tools
 qt5-default: libqt5-qtbase
