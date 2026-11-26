@@ -205,7 +205,7 @@ describe 'LKP::ChangedStat' do
 
     def git
       @git ||= instance_double(Git::Base, project: 'linux', tag_names:, commit_exist?: true, gcommit:, release_tag_order: order,
-                                          release_tags_with_order: tags_with_order, release_tags2shas: tags2shas,
+                                          release_tags_with_order: tags_with_order, release_shas_by_tag: tags2shas,
                                           first_sha: 'first')
     end
 
@@ -339,7 +339,7 @@ describe 'LKP::ChangedStat' do
 
     context 'when the order of the version is unknown' do
       def fresh_git
-        @fresh_git ||= instance_double(Git::Base, release_tags_with_order: [], release_tags2shas: {})
+        @fresh_git ||= instance_double(Git::Base, release_tags_with_order: [], release_shas_by_tag: {})
       end
 
       def fresh_commit

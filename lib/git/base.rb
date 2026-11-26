@@ -157,28 +157,28 @@ module Git
       @release_shas ||= release_tags.map { |release_tag| command('rev-list', '-1', release_tag) }
     end
 
-    def release_tags2shas
-      unless @release_tags2shas
+    def release_shas_by_tag
+      unless @release_shas_by_tag
         tags = release_tags
         shas = release_shas
 
-        @release_tags2shas = {}
-        tags.each_with_index { |tag, i| @release_tags2shas[tag] = shas[i] }
+        @release_shas_by_tag = {}
+        tags.each_with_index { |tag, i| @release_shas_by_tag[tag] = shas[i] }
       end
 
-      @release_tags2shas
+      @release_shas_by_tag
     end
 
-    def release_shas2tags
-      unless @release_shas2tags
+    def release_tags_by_sha
+      unless @release_tags_by_sha
         tags = release_tags
         shas = release_shas
 
-        @release_shas2tags = {}
-        shas.each_with_index { |sha, i| @release_shas2tags[sha] = tags[i] }
+        @release_tags_by_sha = {}
+        shas.each_with_index { |sha, i| @release_tags_by_sha[sha] = tags[i] }
       end
 
-      @release_shas2tags
+      @release_tags_by_sha
     end
 
     def release_tag_order(tag)

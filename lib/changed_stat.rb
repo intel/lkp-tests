@@ -270,7 +270,7 @@ module LKP
         matrix_file = "#{rp._result_root}/matrix.json"
         return matrix_file if File.exist? matrix_file
 
-        rp[axis] = git.release_tags2shas[tag]
+        rp[axis] = git.release_shas_by_tag[tag]
         return unless rp[axis]
 
         matrix_file = "#{rp._result_root}/matrix.json"

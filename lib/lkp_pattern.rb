@@ -12,25 +12,25 @@ module LKP
   # backing file, and cached as a Singleton keyed by that file's path (see
   # Pattern and PatternValues below).
   module KlassGenerator
-    def klass_2_path
-      @klass_2_path ||= {}
+    def path_by_klass_name
+      @path_by_klass_name ||= {}
     end
 
     def generate_klass(file_path, klass_name = nil, **new_args)
       klass_name ||= File.basename(file_path).underscore.camelize
-      return if klass_2_path.key?(klass_name)
+      return if path_by_klass_name.key?(klass_name)
 
       klass = Class.new(self) do
         include Singleton
 
         define_method(:initialize) do
-          super(self.class.superclass.klass_2_path[self.class.name], **new_args)
+          super(self.class.superclass.path_by_klass_name[self.class.name], **new_args)
         end
       end
 
       LKP.const_set klass_name, klass
 
-      klass_2_path[klass.name] = file_path
+      path_by_klass_name[klass.name] = file_path
     end
 
     # Builds a plain instance straight from file_path, bypassing

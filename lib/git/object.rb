@@ -68,7 +68,7 @@ module Git
           release_shas = @base.release_shas.to_set
           last_release_sha = command_lines('rev-list', sha).find { |commit| release_shas.include?(commit) }
 
-          last_release_sha.nil? ? nil : [@base.release_shas2tags[last_release_sha], false]
+          last_release_sha.nil? ? nil : [@base.release_tags_by_sha[last_release_sha], false]
         end
       end
 
