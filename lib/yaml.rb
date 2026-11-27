@@ -295,7 +295,7 @@ class << JSON
     if file =~ /\.json$/
       JSON.parse File.read(file, encoding: 'UTF-8')
     else
-      JSON.parse Bash.run("zcat #{file}")
+      JSON.parse File.open(file) { |f| Zlib::GzipReader.zcat(f).force_encoding(Encoding::UTF_8) }
     end
   end
 end

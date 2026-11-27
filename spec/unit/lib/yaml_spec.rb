@@ -285,3 +285,27 @@ describe 'search_file_in_paths' do
     expect(search_file_in_paths('shared.yaml', tmpdir, [tmpdir])).to eq flat_file
   end
 end
+
+describe 'JSON.parse_cached of a compressed file' do
+  let(:tmp_dir) { Dir.mktmpdir }
+
+  after { FileUtils.remove_entry(tmp_dir) }
+
+  it 'reads a json.gz file, also when only the .gz exists next to the .json name' do
+    Zlib::GzipWriter.open("#{tmp_dir}/stats.json.gz") { |gz| gz.write('{"a": 1, "b": "\u00e9"}') }
+
+    expect(JSON.parse_cached("#{tmp_dir}/stats.json")).to eq('a' => 1, 'b' => "\u00e9")
+  end
+
+  it 'reads every member of a concatenated gzip file, as zcat does' do
+    File.binwrite("#{tmp_dir}/matrix.json.gz", Zlib.gzip('{"a": ') + Zlib.gzip('1}'))
+
+    expect(JSON.parse_cached("#{tmp_dir}/matrix.json.gz")).to eq('a' => 1)
+  end
+
+  it 'raises for a file that is not gzip data, as zcat failed' do
+    File.write("#{tmp_dir}/bad.json.gz", 'not gzip')
+
+    expect { JSON.parse_cached("#{tmp_dir}/bad.json.gz") }.to raise_error(StandardError)
+  end
+end
