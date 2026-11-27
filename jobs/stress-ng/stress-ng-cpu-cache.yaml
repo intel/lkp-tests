@@ -13,6 +13,7 @@ stress-ng:
     - cache
     - cacheline
     - dekker
+    - falsesharing
     - far-branch
     - heapsort
     - hsearch

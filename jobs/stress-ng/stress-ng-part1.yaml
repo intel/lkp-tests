@@ -60,6 +60,7 @@ stress-ng:
     - exit-group
     - expmath
     - factor
+    - falsesharing
     - far-branch
     - fault
     - fd-abuse
