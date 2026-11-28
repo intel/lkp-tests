@@ -33,6 +33,7 @@ ROOT = begin
   top = IO.popen(%w[git rev-parse --show-toplevel], err: File::NULL, &:read).strip
   File.realpath(top.empty? ? Dir.pwd : top)
 end
+
 LANGUAGES = %w[ruby python shell].freeze
 EXTENSIONS = {
   'ruby' => %w[.rb .rake .gemspec],

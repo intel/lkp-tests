@@ -46,4 +46,5 @@ begin
 rescue LoadError
   nil
 end
+
 require 'active_support/time'

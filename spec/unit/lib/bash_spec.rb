@@ -34,6 +34,7 @@ describe Bash do
       # does) -- so matching on it only passes if the message truly carries
       # the captured stdout, not just the command that produced it.
       error = nil
+
       begin
         described_class.run('bash -c "echo RESULT_$((40+2)) 1>&2; exit 127" 2>&1')
       rescue Bash::BashCallError => e

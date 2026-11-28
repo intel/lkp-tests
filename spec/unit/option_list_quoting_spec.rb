@@ -194,6 +194,7 @@ describe 'option-list variable quoting' do
     rescue StandardError
       ''
     end
+
     head =~ %r{\A#!.*sh\b}
   end
 

@@ -202,11 +202,13 @@ end
 
 def load_matrix_file(matrix_file)
   matrix = nil
+
   begin
     matrix = JSON.parse_cached(matrix_file) if File.exist? matrix_file
   rescue StandardError
     return
   end
+
   matrix
 end
 
@@ -268,6 +270,7 @@ def unite_to(stats, matrix_root, max_cols = nil, delete: false)
   matrix = matrix_fill_missing_zeros(matrix)
   save_matrix_to_csv_file("#{matrix_root}/matrix.csv", matrix) if local_run?
   matrix.delete 'stats_source'
+
   begin
     avg = matrix_average(matrix)
     stddev = matrix_stddev(matrix)
@@ -281,6 +284,7 @@ def unite_to(stats, matrix_root, max_cols = nil, delete: false)
     log_error "matrix contains non-number values, move to #{matrix_file}-bad"
     FileUtils.mv matrix_file, "#{matrix_file}-bad", force: true # never raises exception
   end
+
   matrix
 end
 
@@ -477,6 +481,7 @@ def unite_stats(result_root, delete: false)
   stats['stats_source'] = "#{result_root}/stats.json"
 
   unite_to(stats, _result_root, nil, delete: delete)
+
   begin
     __matrix = unite_to(stats, __result_root, 100, delete: delete)
     check_warn_test_error __matrix, result_root

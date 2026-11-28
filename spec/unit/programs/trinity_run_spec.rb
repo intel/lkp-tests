@@ -71,6 +71,7 @@ describe 'programs/trinity/run' do
         Process.kill('KILL', runner)
         Process.wait(runner)
       end
+
       pids = %w[main child].filter_map { |name| File.read("#{dir}/#{name}.pid").to_i if File.exist?("#{dir}/#{name}.pid") }
       begin
         yield pids

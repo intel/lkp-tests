@@ -99,6 +99,7 @@ class ResultCompare
         # ArgumentError: string contains null byte
         return
       end
+
       return unless @_result_root_saved.add? _result_root
 
       @longest_dims.each do |dim|

@@ -61,6 +61,7 @@ else
 end
 
 ret = 0
+
 begin
   rts = Dir["#{result_root_dir}/**/[0-9]*/job.yaml"].map { |f| File.realpath(File.dirname(f, 2)) }.sort.uniq
   rts.each_with_index do |source, i|

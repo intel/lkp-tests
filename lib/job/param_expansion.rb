@@ -152,6 +152,7 @@ class Job
     def expand_params(run_scripts: true)
       @jobx ||= deepcopy @job
       maps, ruby_scripts, misc_scripts = param_files
+
       begin
         hash = nil
         file = nil
@@ -183,6 +184,7 @@ class Job
         log_error "#{file}: #{e.message} hash: #{hash}"
         return
       end
+
       true
     end
   end

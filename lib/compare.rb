@@ -439,6 +439,7 @@ module Compare
         rescue RegexpError
           re = Regexp.new(Regexp.escape(sre))
         end
+
         stats.select { |stat_key| re.match stat_key }
       end.flatten
     end

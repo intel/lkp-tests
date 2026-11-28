@@ -56,11 +56,13 @@ class Job
       context_hash = deepcopy(@defaults)
       revise_hash(context_hash, job, overwrite_top_keys: true)
       revise_hash(context_hash, @overrides, overwrite_top_keys: true)
+
       begin
         defaults = load_yaml(file, context_hash)
       rescue KeyError
         return false
       end
+
       if defaults.is_a?(Hash) && !defaults.empty?
         @defaults[source_file_symkey(file)] = nil
         revise_hash(@defaults, defaults, overwrite_top_keys: true)

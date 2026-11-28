@@ -69,6 +69,7 @@ module DataStore
       rescue StandardError
         elayout = {}
       end
+
       from_data elayout
     end
 

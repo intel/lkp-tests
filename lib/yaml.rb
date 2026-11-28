@@ -16,6 +16,7 @@ unless defined?(YAML)
   own_dir = File.expand_path(__dir__)
   saved_load_path = $LOAD_PATH.dup
   $LOAD_PATH.reject! { |p| File.expand_path(p) == own_dir }
+
   begin
     require 'yaml'
   ensure
@@ -94,6 +95,7 @@ def load_yaml_tail(file)
   rescue Psych::SyntaxError => e
     log_warn "#{file}: " + e.message
   end
+
   nil
 end
 
