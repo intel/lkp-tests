@@ -327,6 +327,42 @@ def target_files
   top_level_files + distro_files + depends_files + suite_include_files + etc_files + all_ruby_files + shebang_ruby_files
 end
 
+# The top-level files target_files lists, relative to the repo root.
+TOP_LEVEL_TARGETS = %w[.gitignore distro/keep-deb].freeze
+
+# Whether a repo-root-relative path is one `target_files` can list, decided from the path alone (no file is read), so a
+# caller that has only the names of a change (tools/verify/changed-languages) can tell whether there is anything to
+# sort. It may say yes for a file the sweep then skips (a script of the shebang dirs that is not Ruby), never no for one
+# it sorts: spec/unit/tools/sort_files_candidates_spec.rb checks every file of `--list` against it.
+def sort_candidate?(relative)
+  return false if path_excluded?("#{LKP_SRC}/#{relative}")
+  return true if TOP_LEVEL_TARGETS.include?(relative)
+
+  segments = relative.split('/')
+  basename = segments.last
+  return true if relative.end_with?('.rb')
+  return false if segments.drop(1).any? { |segment| segment.start_with?('.') }
+
+  top = segments.first
+  return !ETC_EXCLUDED_EXTS.include?(File.extname(basename)) if top == 'etc'
+  return basename != 'README.md' if relative.start_with?('distro/adaptation/')
+  return true if relative.start_with?('distro/adaptation-pkg/')
+  return true if top == 'programs' && (basename.start_with?('depends') || (segments.size == 3 && basename == 'include'))
+
+  RUBY_SHEBANG_DIRS.include?(top) && segments.size == 2 && !basename.include?('.')
+end
+
+# `--candidates FILE...` prints the FILEs (repo-root-relative) that sort_candidate? accepts, one per line, and exits 0;
+# `--list` prints every file the sweep would sort, relative to the repo root.
+case ARGV.first
+when '--candidates'
+  puts(ARGV.drop(1).select { |file| sort_candidate?(file) })
+  exit 0
+when '--list'
+  puts(target_files.map { |file| file.delete_prefix("#{LKP_SRC}/") })
+  exit 0
+end
+
 # --check reports (without writing) whether any file needs sorting,
 # mirroring the rake rubocop task's default-check/fix=1-to-apply split.
 check = !ARGV.delete('--check').nil?
