@@ -57,15 +57,6 @@ index 41637bea160e..1b80c378dc1b 100755
      },
      "arithoh" => {
          "logmsg" => "Arithoh",
-@@ -1003,7 +1003,7 @@ sub getSystemInfo {
-     }
- 
-     # Get graphics hardware info.
--    $info->{'graphics'} = getCmdOutput("3dinfo | cut -f1 -d\'(\'");
-+    #$info->{'graphics'} = getCmdOutput("3dinfo | cut -f1 -d\'(\'");
- 
-     # Get system run state, load and usage info.
-     $info->{'runlevel'} = getCmdOutput("who -r | awk '{print \$3}'");
 @@ -2070,7 +2070,7 @@ sub main {
      my @creatingDirectories = ( ${TMPDIR}, ${RESULTDIR} );
      createDirrectoriesIfNotExists(@creatingDirectories);
