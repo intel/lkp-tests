@@ -172,13 +172,17 @@ describe 'LKP::ChangedStat' do
   end
 
   describe '.load_base_matrix' do
-    def klass = LKP::ChangedStat
+    def klass
+      LKP::ChangedStat
+    end
 
     def tmp
       @tmp ||= Dir.mktmpdir
     end
 
-    def matrix_path = "#{tmp}/head".tap { |path| FileUtils.mkdir_p(path) }
+    def matrix_path
+      "#{tmp}/head".tap { |path| FileUtils.mkdir_p(path) }
+    end
 
     def head_matrix
       @head_matrix ||= {}
@@ -188,16 +192,29 @@ describe 'LKP::ChangedStat' do
       @options ||= { 'branch' => 'linus/master' }
     end
 
-    def version = 'v6.2-rc1'
-    def exact_match = false
-    def tag_names = ['v6.2-rc1']
-    def order = 20
+    def version
+      'v6.2-rc1'
+    end
+
+    def exact_match
+      false
+    end
+
+    def tag_names
+      ['v6.2-rc1']
+    end
+
+    def order
+      20
+    end
 
     def tags_with_order
       @tags_with_order ||= [['v6.2', 21], ['v6.2-rc1', 20], ['v6.1', 19], ['v6.1-rc8', 18], ['v6.0', 17]]
     end
 
-    def tags2shas = {}
+    def tags2shas
+      {}
+    end
 
     def gcommit
       @gcommit ||= instance_double(Git::Object::Commit, last_release_tag: [version, exact_match])
@@ -284,7 +301,9 @@ describe 'LKP::ChangedStat' do
     end
 
     context 'when the project has no tag' do
-      def tag_names = []
+      def tag_names
+        []
+      end
 
       it 'returns nil when the matrix of the first commit is missing' do
         expect(load_base_matrix).to be_nil
@@ -312,8 +331,13 @@ describe 'LKP::ChangedStat' do
     end
 
     context 'when a linux commit has no release tag' do
-      def version = nil
-      def context_dir = "#{tmp}/vmlinuz".tap { |dir| FileUtils.mkdir_p(dir) }
+      def version
+        nil
+      end
+
+      def context_dir
+        "#{tmp}/vmlinuz".tap { |dir| FileUtils.mkdir_p(dir) }
+      end
 
       it 'returns nil without the rc tag in the context of the kernel' do
         expect(load_base_matrix).to be_nil
@@ -402,9 +426,17 @@ describe 'LKP::ChangedStat' do
       end
 
       context 'with an exact match' do
-        def version = 'v6.2'
-        def exact_match = true
-        def order = 21
+        def version
+          'v6.2'
+        end
+
+        def exact_match
+          true
+        end
+
+        def order
+          21
+        end
 
         before { write_matrix('v6.2') }
 
@@ -432,7 +464,9 @@ describe 'LKP::ChangedStat' do
       end
 
       context 'with a matrix that only exists under the sha of a tag' do
-        def tags2shas = { 'v6.1' => 'sha61' }
+        def tags2shas
+          { 'v6.1' => 'sha61' }
+        end
 
         before do
           FileUtils.rm_rf("#{tmp}/base/v6.1")

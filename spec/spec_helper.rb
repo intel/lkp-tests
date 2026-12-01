@@ -10,7 +10,13 @@ require "#{LKP_SRC}/lib/log"
 # on deployed servers). This only applies when LKP_SRC resolves to a runtime
 # tree whose lib/log.rb defines the mail-integrated LKP::Log class rather than
 # this repo's own plain Log class.
-LKP::MailLogHandler.prepend(Module.new { def publish(*) = nil }) if defined?(LKP::MailLogHandler)
+if defined?(LKP::MailLogHandler)
+  LKP::MailLogHandler.prepend(Module.new do
+    def publish(*)
+      nil
+    end
+  end)
+end
 
 $LOAD_PATH.delete_if { |p| File.expand_path(p) == File.expand_path('./lib') }
 

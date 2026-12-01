@@ -1,4 +1,4 @@
-require:
+plugins:
   - rubocop-performance
   - rubocop-rspec
 
@@ -42,10 +42,6 @@ Metrics/AbcSize:
 
 Metrics/BlockLength:
   Max: 50
-  Exclude:
-    - 'Rakefile'
-    - '**/*.rake'
-    - 'spec/**/*.rb'
 
 Metrics/ClassLength:
   Max: 250
@@ -65,10 +61,6 @@ Metrics/ParameterLists:
 Metrics/PerceivedComplexity:
   Max: 30
 
-Naming/AccessorMethodName:
-  Exclude:
-    - 'lib/property.rb'
-
 Naming/HeredocDelimiterNaming:
   Enabled: false
 
@@ -78,6 +70,21 @@ Naming/MethodParameterName:
 Naming/PredicateMethod:
   Enabled: false
 
+# A predicate is named for what it asks, without an auxiliary verb in front.
+Naming/PredicatePrefix:
+  NamePrefix:
+    - can_
+    - has_
+    - have_
+    - is_
+    - should_
+  ForbiddenPrefixes:
+    - can_
+    - has_
+    - have_
+    - is_
+    - should_
+
 Performance/CollectionLiteralInLoop:
   Enabled: false
 
@@ -86,6 +93,11 @@ Performance/RegexpMatch:
 
 Performance/StringInclude:
   Enabled: false
+
+# lib/*_spec.rb files are domain classes, not RSpec examples.
+RSpec:
+  Include:
+    - '**/spec/**/*'
 
 RSpec/BeforeAfterAll:
   Enabled: false
@@ -125,18 +137,25 @@ RSpec/SpecFilePathFormat:
 Security/Eval:
   Enabled: false
 
+# Class methods go in one `class << self` block, never as `def self.name`.
+Style/ClassMethodsDefinitions:
+  Enabled: true
+  EnforcedStyle: self_class
+
 Style/DocumentDynamicEvalDefinition:
   Enabled: false
 
 Style/Documentation:
   Enabled: false
 
+# A method is `def name ... end`, also a one-line reader in a spec, never the one-line
+# `def name(arg) = expr`: it hides the method boundary in a long line.
+Style/EndlessMethod:
+  Enabled: true
+  EnforcedStyle: disallow
+
 Style/EvalWithLocation:
   Enabled: false
-
-Style/FloatDivision:
-  Exclude:
-    - 'programs/pmbench/parse'
 
 Style/FormatStringToken:
   Enabled: false
@@ -160,7 +179,4 @@ Style/RegexpLiteral:
   Enabled: false
 
 Style/OneClassPerFile:
-  Enabled: false
-
-RSpec/AnyInstance:
   Enabled: false

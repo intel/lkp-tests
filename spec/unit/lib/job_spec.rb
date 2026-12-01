@@ -263,7 +263,9 @@ describe 'Job integration with mocked filesystem' do
 
   it 'loads 1.mock.yaml and produces 1.mock.output.yaml with setup discovery' do
     # Force Job instances to use the temp directory as LKP_SRC
-    allow_any_instance_of(Job).to receive(:lkp_src).and_return(tmp_lkp_src)
+    allow(Job).to receive(:new).and_wrap_original do |m, *a, **k, &b|
+      m.call(*a, **k, &b).tap { |job| allow(job).to receive(:lkp_src).and_return(tmp_lkp_src) }
+    end
 
     # Stub Bash.run to simulate program-options output without invoking real binaries
     allow(Bash).to receive(:run).and_call_original

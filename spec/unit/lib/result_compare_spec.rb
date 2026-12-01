@@ -158,9 +158,13 @@ describe 'ResultCompare' do
   end
 
   describe '#add_stats' do
-    def dim_not_a_param = true
+    def dim_not_a_param
+      true
+    end
 
-    def params = { 'fs' => %w[ext4 xfs] }
+    def params
+      { 'fs' => %w[ext4 xfs] }
+    end
 
     def fake_result_path
       params_file = "#{tmp}/params.yaml"
@@ -256,7 +260,9 @@ describe 'ResultCompare' do
     end
 
     context 'with a dimension that is a test parameter' do
-      def dim_not_a_param = false
+      def dim_not_a_param
+        false
+      end
 
       let(:extra_options) { { dimension: 'fs' } }
 
@@ -269,7 +275,9 @@ describe 'ResultCompare' do
       end
 
       context 'when the testcase has no such parameter' do
-        def params = { 'other' => ['x'] }
+        def params
+          { 'other' => ['x'] }
+        end
 
         it 'returns nil' do
           expect(compare.send(:add_stats, write_stats('ext4-100/c1/0', 'stats.json', 'vmstat.x' => 5))).to be_nil

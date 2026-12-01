@@ -86,7 +86,13 @@ describe Compare do
   end
 
   describe '.parse_argv' do
-    let(:collection) { Struct.new(:axes) { def to_a = [axes] } }
+    let(:collection) do
+      Struct.new(:axes) do
+        def to_a
+          [axes]
+        end
+      end
+    end
 
     before do
       allow(NMResultRootCollection).to receive(:new) { |axes| collection.new(axes) }
@@ -154,7 +160,15 @@ describe Compare do
 
     context 'with job directories' do
       let(:tmp) { Dir.mktmpdir }
-      let(:node) { Struct.new(:mresult_root_path, :present) { def exist? = present } }
+
+      let(:node) do
+        Struct.new(:mresult_root_path, :present) do
+          def exist?
+            present
+          end
+        end
+      end
+
       let(:job) { Struct.new(:axes) }
 
       before do
