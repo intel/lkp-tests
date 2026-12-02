@@ -1,0 +1,7 @@
+2026-10-01 01:46:38 make -j16 -C /lib/modules/7.3.0-rc5-next-20260928+/build M=/lkp/benchmarks/ltp/testcases/kernel/device-drivers/block/block_dev_kernel KCFLAGS=-Wno-implicit-function-declaration -Wno-int-conversion
+Unknown option: --hacks=jump_label
+make[3]: *** [/usr/src/perf_selftests/scripts/Makefile.build:290: ltp_block_dev.o] Error 129
+build_module block_dev_kernel: fail
+2026-10-01 01:46:39 make -j16 -C /lib/modules/7.3.0-rc5-next-20260928+/build M=/lkp/benchmarks/ltp/testcases/kernel/device-drivers/pci/tpci_kernel KCFLAGS=-Wno-implicit-function-declaration -Wno-int-conversion
+build_module tpci_kernel: pass
+block_dev: skip | tainted  (0.011s)

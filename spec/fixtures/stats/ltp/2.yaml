@@ -1,0 +1,3 @@
+build_module_block_dev_kernel.fail: 1
+build_module_tpci_kernel.pass: 1
+block_dev.skip: 1

@@ -12,6 +12,12 @@ while (line = $stdin.gets)
 
   break if line.strip == 'LTP test details'
 
+  # build_module block_dev_kernel: fail
+  if line =~ /^build_module (\S+): (pass|fail)$/
+    stats.add "build_module_#{$1}", $2, overwrite: true
+    next
+  end
+
   # ftrace_regression01: pass | tainted  (1.585s)
   # landlock04: skip | tainted  (2m 40s)
   # cacheflush01: skip  (0.003s)

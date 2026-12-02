@@ -28,10 +28,17 @@ build_module()
 	# even for modules that don't otherwise depend on removed kernel
 	# APIs. This is upstream LTP source, not owned by LKP, so restore
 	# the pre-GCC-14 warning severity via KCFLAGS instead of patching it.
-	log_cmd make -j"${nr_cpu}" -C "$kdir" M="$benchmark_path"/"$mdir" \
-		KCFLAGS="-Wno-implicit-function-declaration -Wno-int-conversion" 2>&1
-
-	cp $benchmark_path/$mdir/*.ko $benchmark_path/testcases/bin/
+	if log_cmd make -j"${nr_cpu}" -C "$kdir" M="$benchmark_path"/"$mdir" \
+		KCFLAGS="-Wno-implicit-function-declaration -Wno-int-conversion" 2>&1; then
+		cp $benchmark_path/$mdir/*.ko $benchmark_path/testcases/bin/
+		echo "build_module ${mdir##*/}: pass"
+	else
+		# The module is built against the kernel under test, so a failure here
+		# can come from the kernel (for example a tools/objtool older than the
+		# kernel's Makefile); record it as a stat to let it be bisected instead
+		# of leaving only the later "Failed to find module" TCONF.
+		echo "build_module ${mdir##*/}: fail"
+	fi
 }
 
 # Upstream LTP renamed testcases/kernel/firmware/fw_load_kernel to
