@@ -16,7 +16,6 @@ unless defined?(YAML)
   own_dir = File.expand_path(__dir__)
   saved_load_path = $LOAD_PATH.dup
   $LOAD_PATH.reject! { |p| File.expand_path(p) == own_dir }
-
   begin
     require 'yaml'
   ensure
