@@ -2,11 +2,6 @@
 
 LKP_SRC ||= ENV['LKP_SRC'] || File.dirname(__dir__)
 
-require 'English'
-require 'fileutils'
-require 'json'
-require 'psych'
-require 'zlib'
 unless defined?(YAML)
   # Exclude our own dir from $LOAD_PATH before requiring 'yaml', so under
   # rspec (which adds 'lib' to $LOAD_PATH) this doesn't resolve back to
@@ -23,6 +18,12 @@ unless defined?(YAML)
     $LOAD_PATH.replace(saved_load_path)
   end
 end
+
+require 'English'
+require 'fileutils'
+require 'json'
+require 'psych'
+require 'zlib'
 require "#{LKP_SRC}/lib/assert"
 require "#{LKP_SRC}/lib/bash"
 require "#{LKP_SRC}/lib/cache"
