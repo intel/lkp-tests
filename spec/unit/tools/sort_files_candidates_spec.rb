@@ -29,9 +29,13 @@ describe 'tools/sort-files --candidates' do
   end
 
   it 'accepts the files of each sort rule' do
-    files = %w[.gitignore distro/keep-deb distro/adaptation/debian/10 distro/adaptation-pkg/debian/10 etc/some-list
+    files = %w[distro/keep-deb distro/adaptation/debian/10 distro/adaptation-pkg/debian/10 etc/some-list
                programs/stress-ng/depends programs/stress-ng/depends-debian programs/stress-ng/include lib/a.rb
                bin/lkp tools/some-script]
+
+    # a tree whose .gitignore is not a flat sorted list excludes it, so it is no candidate there
+    excluded = File.readlines("#{LKP_SRC}/etc/sort-files-exclude", chomp: true).include?('.gitignore')
+    files.unshift('.gitignore') unless excluded
 
     expect(sort_files_output('--candidates', *files)).to match_array(files)
   end
