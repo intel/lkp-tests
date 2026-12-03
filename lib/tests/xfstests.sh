@@ -541,6 +541,10 @@ run_smbv2_tests()
 	# run here.
 	echo "generic/131" >>tests/exclude/smbv2
 	echo "generic/571" >>tests/exclude/smbv2
+	# generic/366 needs statx() to report the direct I/O alignment
+	# (STATX_DIOALIGN); the cifs client does not, so it always [not run]
+	# with "512 byte dio alignment required"
+	echo "generic/366" >>tests/exclude/smbv2
 	log_cmd ./check -E tests/exclude/smbv2 $exclude_file $all_tests
 }
 
@@ -569,6 +573,10 @@ run_smbv3_tests()
 	# run here.
 	echo "generic/131" >>tests/exclude/smbv3
 	echo "generic/571" >>tests/exclude/smbv3
+	# generic/366 needs statx() to report the direct I/O alignment
+	# (STATX_DIOALIGN); the cifs client does not, so it always [not run]
+	# with "512 byte dio alignment required"
+	echo "generic/366" >>tests/exclude/smbv3
 	# generic/013 caused last_state: OOM
 	echo "generic/013" >>tests/exclude/smbv3
 	log_cmd ./check -E tests/exclude/smbv3 $exclude_file $all_tests

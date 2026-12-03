@@ -67,7 +67,7 @@ EOF
   end
 
   %w[smbv2 smbv3].each do |ver|
-    describe "run_#{ver}_tests fcntl advisory lock exclusions" do
+    describe "run_#{ver}_tests exclusions of tests that always [not run]" do
       def excluded_tests(ver)
         Bash.run(<<EOF).split
           source #{LKP_SRC}/lib/tests/xfstests.sh
@@ -89,6 +89,10 @@ EOF
 
       it 'excludes the tests that always [not run] without unix extensions' do
         expect(excluded_tests(ver)).to include('generic/131', 'generic/571')
+      end
+
+      it 'excludes the test that needs the direct I/O alignment from statx' do
+        expect(excluded_tests(ver)).to include('generic/366')
       end
     end
   end
