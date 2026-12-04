@@ -15,7 +15,7 @@ CFI_failure_at__seccomp_filter: 1
 message:CFI_failure_at__seccomp_filter: [  111.045934][  T104] CFI failure at __seccomp_filter+0x3f0/0x1480 (target: 0xffffffffa000269c; expected type: 0xd9421881)
 pattern:CFI_failure_at__seccomp_filter: CFI failure at __seccomp_filter
 
-signature_version: 3
+signature_version: 4
 
 timestamp:last: 111.045934
 timestamp:sysctl_could_not_get_directory: 0.861994

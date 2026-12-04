@@ -1,0 +1,17 @@
+boot_failures: 1
+
+# WARNING: possible recursive locking detected
+WARNING:possible_recursive_locking_detected: 1
+message:WARNING:possible_recursive_locking_detected: [  156.434574][  T576] WARNING: possible recursive locking detected
+pattern:WARNING:possible_recursive_locking_detected: WARNING: possible recursive locking detected
+
+# WARNING: possible recursive locking detected .* is trying to acquire lock: at: key_reject_and_link+0x
+WARNING:possible_recursive_locking_detected_trinity-c#_is_trying_to_acquire_lock:at:key_reject_and_link_but_task_is_already_holding_lock:at:key_reject_and_link: 1
+message:WARNING:possible_recursive_locking_detected_trinity-c#_is_trying_to_acquire_lock:at:key_reject_and_link_but_task_is_already_holding_lock:at:key_reject_and_link: [  156.434574][  T576] WARNING: possible recursive locking detected trinity-c2/576 is trying to acquire lock: at: key_reject_and_link+0x2ee/0x600 but task is already holding lock: at: key_reject_and_link+0x396/0x600
+pattern:WARNING:possible_recursive_locking_detected_trinity-c#_is_trying_to_acquire_lock:at:key_reject_and_link_but_task_is_already_holding_lock:at:key_reject_and_link: WARNING: possible recursive locking detected .* is trying to acquire lock: at: key_reject_and_link+0x
+
+signature_version: 4
+
+timestamp:last: 292.344445
+timestamp:WARNING:possible_recursive_locking_detected: 156.434574
+timestamp:WARNING:possible_recursive_locking_detected_trinity-c#_is_trying_to_acquire_lock:at:key_reject_and_link_but_task_is_already_holding_lock:at:key_reject_and_link: 156.434574

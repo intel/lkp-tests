@@ -1,0 +1,18 @@
+[  156.418900][  T576] 
+[  156.429480][  T576] ============================================
+[  156.434574][  T576] WARNING: possible recursive locking detected
+[  156.439877][  T576] 7.4.0-rc5-31508-g0b80cb8d0c51 #1 Not tainted
+[  156.451894][  T576] --------------------------------------------
+[  156.457034][  T576] trinity-c2/576 is trying to acquire lock:
+[  156.461737][  T576] ffff8881335edac0 (&type->lock_class#4/2){+.+.}-{4:4}, at: key_reject_and_link+0x2ee/0x600
+[  156.476310][  T576] 
+[  156.476310][  T576] but task is already holding lock:
+[  156.482523][  T576] ffff8881335edac0 (&type->lock_class#4/2){+.+.}-{4:4}, at: key_reject_and_link+0x396/0x600
+[  156.494246][  T576] 
+[  156.494246][  T576] other info that might help us debug this:
+[  156.500582][  T576]  Possible unsafe locking scenario:
+[  156.530476][  T576]  *** DEADLOCK ***
+[  156.538013][  T576]  May be due to missing lock nesting notation
+[275.690580][  T235] [kmsg] KMSG: {event:2, banner:"WARNING: possible recursive locking detected"}
+[286.636170][  T235] [kmsg] KMSG: {event:2, banner:"[kmsg] KMSG: {event:2, banner:"WARNING: possible recursive locking detected"}"}
+[292.344445][  T235] [kmsg] KMSG: {event:2, banner:"[kmsg] KMSG: {event:2, banner:"[kmsg] KMSG: {event:2, banner:"WARNING: possible recursive locking detected"}"}"}

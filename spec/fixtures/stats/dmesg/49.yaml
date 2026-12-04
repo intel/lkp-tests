@@ -15,7 +15,7 @@ invoked_oom-killer:gfp_mask=0x: 1
 message:invoked_oom-killer:gfp_mask=0x: [  836.278657] udevd invoked oom-killer: gfp_mask=0x24200ca(GFP_HIGHUSER_MOVABLE), order=0, oom_score_adj=-1000
 pattern:invoked_oom-killer:gfp_mask=0x: invoked oom-killer: gfp_mask=
 
-signature_version: 3
+signature_version: 4
 
 timestamp:last: 836.278657
 timestamp:Kernel_panic-not_syncing:Attempted_to_kill_init!exitcode=: 834.521552

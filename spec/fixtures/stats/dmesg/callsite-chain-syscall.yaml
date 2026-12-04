@@ -10,7 +10,7 @@ RIP:asswarn[xfs]: 1
 message:RIP:asswarn[xfs]: [   62.277793][ T6773] RIP: 0010:asswarn+0x24/0x30 [xfs]
 pattern:RIP:asswarn[xfs]: RIP: asswarn+0x
 
-signature_version: 3
+signature_version: 4
 callbottom:Assertion_failed@__do_sys_fsconfig/vfs_cmd_create/vfs_get_tree: 1
 callbottom:RIP:asswarn[xfs]@__do_sys_fsconfig/vfs_cmd_create/vfs_get_tree: 1
 calltop:Assertion_failed@xlog_find_verify_log_record: 1

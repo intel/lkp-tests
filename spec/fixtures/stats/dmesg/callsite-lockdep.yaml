@@ -20,7 +20,7 @@ inconsistent{IN-HARDIRQ-W}->{HARDIRQ-ON-W}usage: 1
 message:inconsistent{IN-HARDIRQ-W}->{HARDIRQ-ON-W}usage: [   10.007660][    T1] inconsistent {IN-HARDIRQ-W} -> {HARDIRQ-ON-W} usage.
 pattern:inconsistent{IN-HARDIRQ-W}->{HARDIRQ-ON-W}usage: inconsistent .* usage.
 
-signature_version: 3
+signature_version: 4
 callbottom:WARNING:at_include/linux/cpumask.h:#init_real_cpu_mask@hfi1_mod_init/node_affinity_init: 1
 callbottom:RIP:init_real_cpu_mask@hfi1_mod_init/node_affinity_init: 1
 callbottom:WARNING:inconsistent_lock_state@rds_init/rds_conn_exit/rds_info_deregister_func: 1

@@ -40,7 +40,7 @@ Kernel_panic-not_syncing:Fatal_exception: 1
 message:Kernel_panic-not_syncing:Fatal_exception: [   12.114264][    T1] Kernel panic - not syncing: Fatal exception
 pattern:Kernel_panic-not_syncing:Fatal_exception: Kernel panic - not syncing: Fatal exception
 
-signature_version: 3
+signature_version: 4
 callbottom:WARNING:at_kernel/locking/mutex.c:#__mutex_lock@rds_rdma_init/rds_ib_init/rds_ib_unregister_client: 1
 callbottom:RIP:__mutex_lock@rds_rdma_init/rds_ib_init/rds_ib_unregister_client: 1
 callbottom:WARNING:at_kernel/workqueue.c:#__flush_workqueue@rds_rdma_init/rds_ib_init/rds_ib_unregister_client: 1

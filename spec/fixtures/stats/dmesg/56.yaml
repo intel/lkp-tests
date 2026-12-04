@@ -10,7 +10,7 @@ calltrace:gcov_module_notifier: 1
 message:calltrace:gcov_module_notifier: [   30.468886]  [<ffffffffa5478162>] gcov_module_notifier+0x202/0x210
 pattern:calltrace:gcov_module_notifier: gcov_module_notifier+0x
 
-signature_version: 3
+signature_version: 4
 
 timestamp:last: 30.515170
 timestamp:WARNING:at_mm/slab_common.c:#kmalloc_slab: 30.277063

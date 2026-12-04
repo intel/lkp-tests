@@ -25,7 +25,7 @@ calltrace:usb_serial_module_init: 1
 message:calltrace:usb_serial_module_init: [    6.401395][    T1]  [<ffffffff81af8ba1>] usb_serial_module_init+0x1e/0x20
 pattern:calltrace:usb_serial_module_init: usb_serial_module_init+0x
 
-signature_version: 3
+signature_version: 4
 
 timestamp:last: 6.407623
 timestamp:BUG:KASAN:slab-out-of-bounds_in_inotify_read: 6.359904

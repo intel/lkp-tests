@@ -5,7 +5,7 @@ BUG:KCSAN:data-race_in_mutex_spin_on_owner: 1
 message:BUG:KCSAN:data-race_in_mutex_spin_on_owner: [   14.009362][  T161] BUG: KCSAN: data-race in mutex_spin_on_owner+0x14e/0x2c0
 pattern:BUG:KCSAN:data-race_in_mutex_spin_on_owner: BUG: KCSAN: data-race in mutex_spin_on_owner+0x
 
-signature_version: 3
+signature_version: 4
 callbottom:BUG:KCSAN:data-race_in_mutex_spin_on_owner@stress_inorder_work/ww_mutex_lock/__mutex_lock_common: 1
 calltop:BUG:KCSAN:data-race_in_mutex_spin_on_owner@mutex_optimistic_spin: 1
 

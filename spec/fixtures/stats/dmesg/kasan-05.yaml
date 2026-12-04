@@ -10,7 +10,7 @@ calltrace:SyS_writev: 1
 message:calltrace:SyS_writev: [    5.441593]  [<ffffffff81188d1b>] SyS_writev+0xb/0x10
 pattern:calltrace:SyS_writev: SyS_writev+0x
 
-signature_version: 3
+signature_version: 4
 
 timestamp:last: 5.449526
 timestamp:BUG:KASAN:slab-out-of-bounds_in_copy_from_iter: 5.429402

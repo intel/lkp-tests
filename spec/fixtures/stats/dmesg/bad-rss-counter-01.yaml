@@ -5,7 +5,7 @@ BUG:Bad_rss-counter_state_mm:#type:MM_ANONPAGES_val: 1
 message:BUG:Bad_rss-counter_state_mm:#type:MM_ANONPAGES_val: [   23.093962] BUG: Bad rss-counter state mm:(____ptrval____) type:MM_ANONPAGES val:-512
 pattern:BUG:Bad_rss-counter_state_mm:#type:MM_ANONPAGES_val: BUG: Bad rss-counter state mm:(____ptrval____) type:MM_ANONPAGES
 
-signature_version: 3
+signature_version: 4
 
 timestamp:last: 24.115327
 timestamp:BUG:Bad_rss-counter_state_mm:#type:MM_ANONPAGES_val: 23.093962

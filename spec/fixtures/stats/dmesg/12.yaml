@@ -5,7 +5,7 @@ page_allocation_failure:order:#,mode:#(GFP_KERNEL|__GFP_NORETRY): 1
 message:page_allocation_failure:order:#,mode:#(GFP_KERNEL|__GFP_NORETRY): [  111.628064] rb_consumer: page allocation failure: order:0, mode:0x24010c0(GFP_KERNEL|__GFP_NORETRY)
 pattern:page_allocation_failure:order:#,mode:#(GFP_KERNEL|__GFP_NORETRY): page allocation failure: order:.* mode:.*
 
-signature_version: 3
+signature_version: 4
 
 timestamp:last: 111.683752
 timestamp:page_allocation_failure:order:#,mode:#(GFP_KERNEL|__GFP_NORETRY): 111.628064

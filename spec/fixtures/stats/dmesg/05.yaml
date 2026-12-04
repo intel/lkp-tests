@@ -15,7 +15,7 @@ calltrace:mark_rodata_ro: 1
 message:calltrace:mark_rodata_ro: [   29.114540]  [<c1022445>] mark_rodata_ro+0xd0/0xd8
 pattern:calltrace:mark_rodata_ro: mark_rodata_ro+0x
 
-signature_version: 3
+signature_version: 4
 
 timestamp:last: 29.117821
 timestamp:genirq:Flags_mismatch_irq##(serial)vs.#(goldfish_pdev_bus): 29.096478

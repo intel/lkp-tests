@@ -131,6 +131,8 @@ oops_map.each do |bug_to_bisect, line|
 
   next if line =~ /[^\t\n\0[:print:]]/
 
+  next if line =~ KMSG_BANNER_ECHO_RE
+
   line.tr! "\0", ''
 
   error_id, bug_to_bisect = analyze_error_id bug_to_bisect

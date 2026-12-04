@@ -5,7 +5,7 @@ BUG:KCSAN:data-race_in_lru_gen_add_folio/print_report: 1
 message:BUG:KCSAN:data-race_in_lru_gen_add_folio/print_report: [   58.964562][ T2605] BUG: KCSAN: data-race in lru_gen_add_folio / print_report
 pattern:BUG:KCSAN:data-race_in_lru_gen_add_folio/print_report: BUG: KCSAN: data-race in lru_gen_add_folio / print_report
 
-signature_version: 3
+signature_version: 4
 calltop:BUG:KCSAN:data-race_in_lru_gen_add_folio/print_report@lru_gen_add_folio: 1
 
 timestamp:last: 59.070838

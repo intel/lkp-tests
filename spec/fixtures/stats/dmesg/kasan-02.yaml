@@ -10,7 +10,7 @@ calltrace:init_kprobes: 1
 message:calltrace:init_kprobes: [   14.954703]  [<ffffffff83d33eb3>] init_kprobes+0x3b3/0x408
 pattern:calltrace:init_kprobes: init_kprobes+0x
 
-signature_version: 3
+signature_version: 4
 
 timestamp:last: 14.966015
 timestamp:BUG:KASAN:stack-out-of-bounds_in_setjmp_pre_handler: 14.931149

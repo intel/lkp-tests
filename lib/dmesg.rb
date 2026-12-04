@@ -20,6 +20,13 @@ LKP_SRC_ETC ||= LKP::Path.etc
 LINUX_DEVICE_NAMES = File.read("#{LKP_SRC_ETC}/linux-device-names").split("\n")
 LINUX_DEVICE_NAMES_RE = /\b(#{LINUX_DEVICE_NAMES.join('|')})\d+/
 
+# The kmsg monitor's own output is read back from the kernel log and wrapped
+# once more every time it is echoed, so one report grows into
+#   [kmsg] KMSG: {event:2, banner:"[kmsg] KMSG: {event:2, banner:"WARNING: ..."}"}
+# and each nesting depth would become a stat of its own (a stat name ending in
+# a run of "~}"). The wrapped line only repeats a report printed elsewhere.
+KMSG_BANNER_ECHO_RE = /\[kmsg\] KMSG: \{event:\d+, banner:/
+
 def fixup_dmesg(line)
   line.chomp!
 
@@ -94,7 +101,7 @@ CALLBOTTOM_DEPTH = 3
 # other depth or ignore rules, from one that is current. Bump it when
 # CALLBOTTOM_DEPTH, CALLTOP_IGNORE, the generic frames (CALLTRACE_IGNORE_PATTERN)
 # or the way they are derived change.
-SIGNATURE_VERSION = 3
+SIGNATURE_VERSION = 4
 
 # frames that print the report, not code that caused it
 CALLSITE_REPORT_HELPER = /\A(dump_stack(_lvl)?|__dump_stack|show_stack|panic|oops_end|die|__die_body)\z/

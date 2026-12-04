@@ -20,7 +20,7 @@ RIP:cpuidle_enter_state: 1
 message:RIP:cpuidle_enter_state: kern  :warn  : [  445.811069] [     C15] RIP: 0010:cpuidle_enter_state+0xfb/0x2f0
 pattern:RIP:cpuidle_enter_state: RIP: cpuidle_enter_state+0x
 
-signature_version: 3
+signature_version: 4
 
 timestamp:last: 446.035467
 timestamp:WARNING:at_mm/memblock.c:#__free_reserved_area: 3.078160
